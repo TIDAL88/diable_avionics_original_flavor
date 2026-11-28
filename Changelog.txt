@@ -6,6 +6,7 @@ VERSION: Version 3.0.8 - WIP
 Bounties
 * Added SIGNAL LOST, a Diable Avionics bounty on the Velvet Glove fleet.
 * Added Rise Of The Damned, with a Tania-armed fleet when Navarchy of Tania is enabled and Diable loadouts otherwise.
+* Fixed a crash when accepting "Save the Children" from the bounty board.
 
 General Bugfixing
 * Fixed the Virtuous's left-hand Excision recoil to swing opposite to the right-hand rifle.
