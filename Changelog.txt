@@ -14,6 +14,10 @@ QOL
 * The Last Line now has a permanent campaign exclamation marker.
 * new ship names for Dead frequency boss fight
 
+Ships
+* Monthly supply upkeep now matches base deployment and recovery costs for six hulls.
+    * Shear 5 → 7, Haze 25 → 24, Storm 23 → 25, Gulf 30 → 35, Daze 22 → 24, and Maelstrom 40 → 43 supplies per month.
+
 Weapons
 * SRAB: Restored ECCM's projectile speed bonus.
 
