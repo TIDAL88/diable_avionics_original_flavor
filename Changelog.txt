@@ -10,6 +10,7 @@ Bounties
 
 General Bugfixing
 * Fixed the Virtuous's left-hand Excision recoil to swing opposite to the right-hand rifle.
+* The salvaged Virtuous now loses Broken Frame when its last D-mod repair is complete.
 
 QOL
 * The Last Line now has a permanent campaign exclamation marker.
