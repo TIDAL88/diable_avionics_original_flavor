@@ -1,33 +1,46 @@
 ===============================================================================
 DATE: WIP
-VERSION: Version 3.0.8 - WIP
+VERSION: Version 3.1.0 - WIP
 ===============================================================================
 
 Bounties
-* Added SIGNAL LOST, a Diable Avionics bounty on the Velvet Glove fleet.
-* Added Rise Of The Damned, with a Tania-armed fleet when Navarchy of Tania is enabled and Diable loadouts otherwise.
-* Fixed a crash when accepting "Save the Children" from the bounty board.
+* Added SIGNAL LOST, a Diable Avionics bounty that lets you fight the Velvet Gauntlet, a fleet that rocks a unique doctrine.
+* Added Rise Of The Damned, with a unique Tania-armed fleet when Navarchy of Tania is enabled and Diable loadouts otherwise
+* Fixed a crash when accepting "Save the Children" from the bounty board
 
 General Bugfixing
-* Fixed the Virtuous's left-hand Excision recoil to swing opposite to the right-hand rifle.
-* The salvaged Virtuous now loses Broken Frame when its last D-mod repair is complete.
+* Fixed the Virtuous's left-hand Excision recoil to swing opposite to the right-hand rifle
 
 QOL
-* The Last Line now has a permanent campaign exclamation marker.
+* The Last Line now has a permanent campaign exclamation marker
 * new ship names for Dead frequency boss fight
 
 Ships
-* Monthly supply upkeep now matches base deployment and recovery costs for six hulls.
-    * Shear 5 → 7, Haze 25 → 24, Storm 23 → 25, Gulf 30 → 35, Daze 22 → 24, and Maelstrom 40 → 43 supplies per month.
+* Monthly supply upkeep now matches base deployment and recovery costs for six hulls
+    * Shear 5 → 7, Haze 25 → 24, Storm 23 → 25, Gulf 30 → 35, Daze 22 → 24, and Maelstrom 40 → 43 supplies per month
 
 Weapons
-* SRAB: Restored ECCM's projectile speed bonus.
+* SRAB: Restored ECCM's projectile speed bonus
 
 Paintjobs
 * New paintjob : PFID, including a very special Virtuous, thanks to Yisic !
 * New paintjob : Carina Sentinel. From the Navarchy of Tania with love: A complete makeover that leaves nothing out: ships, Wanzers, weapons, and missile projectile and effects, with custom shields and engine exhaust to match. Thanks to Spectros !
-* New Virtuous paintjob : Stripeless.
-* New Virtuous paintjob : Arctic.
+* New Virtuous paintjob : Stripeless
+* New Virtuous paintjob : Arctic
+
+===============================================================================
+VERSION: Version 3.0.9 - Virtuous Restoration Hotfix
+===============================================================================
+
+General Bugfixing
+* The salvaged Virtuous now loses Broken Frame when its last D-mod repair is complete
+
+===============================================================================
+VERSION: Version 3.0.8 - Last Line Simulation Hotfix
+===============================================================================
+
+General Bugfixing
+* Fixed a crash when returning from the Last Line simulation with Nexerelin on Starsector 0.98.5a
 
 ===============================================================================
 DATE: 13/11/2026
