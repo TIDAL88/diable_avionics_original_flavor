@@ -1,65 +1,57 @@
 package data.scripts;
 
 import com.fs.starfarer.api.Global;
-import com.fs.starfarer.api.combat.*;
+import com.fs.starfarer.api.combat.BaseEveryFrameCombatPlugin;
+import com.fs.starfarer.api.combat.CombatEngineAPI;
+import com.fs.starfarer.api.combat.ShipAPI;
+import com.fs.starfarer.api.combat.ShipEngineControllerAPI;
+import com.fs.starfarer.api.combat.ShipSystemAPI;
 import com.fs.starfarer.api.graphics.SpriteAPI;
 import com.fs.starfarer.api.input.InputEventAPI;
-import com.fs.starfarer.combat.entities.Ship;
+import org.json.JSONException;
+import org.json.JSONObject;
 import org.magiclib.paintjobs.MagicPaintjobManager;
 import org.magiclib.paintjobs.MagicPaintjobSpec;
-import java.util.*;
 
-/** Named native PFID engine profiles, shared by ships and inherited fighter paintjobs. */
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/** Extends the game's existing flames while PFID ships are under forward thrust. */
 public class DAPFIDEngineVisuals extends BaseEveryFrameCombatPlugin {
-    private static final String FAILED_KEY = "diableavionics_pfid_native_failed";
-    private CombatEngineAPI engine;
-    private String defaultProfile = "bright";
-    private final Map<String, DAPFIDNativeEngines.Factory> factories = new HashMap<>();
-    private final Map<String, String> hullProfiles = new HashMap<>();
-    private final Map<ShipAPI, DAPFIDNativeEngines.Binding> bindings = new IdentityHashMap<>();
+    private static final String CONFIG = "data/config/pfid_engine_profiles.json";
+    private static final String LENGTH_EFFECT = "diableavionics_pfid_flame_length";
+    private static final float EXTEND_TIME = 0.12f;
+    private static final float RELEASE_TIME = 0.25f;
     private static final Map<String, List<MagicPaintjobSpec>> fighterPaintjobs = new HashMap<>();
     private static final Map<String, Integer> fighterTextureIds = new HashMap<>();
-    private long frame;
+    private CombatEngineAPI engine;
+    private float shipLengthBonus;
+    private float fighterLengthBonus;
 
     @Override
     public void init(CombatEngineAPI engine) {
-        bindings.clear();
-        frame = 0;
         fighterPaintjobs.clear();
         fighterTextureIds.clear();
-        factories.clear();
-        hullProfiles.clear();
-        this.engine = engine;
+        this.engine = null;
+        if (engine == null) return;
         try {
-            // Keep runtime styles beside their layouts, independent of the shared engine_styles.json path.
-            org.json.JSONObject config = Global.getSettings()
-                    .loadJSON("data/config/pfid_engine_profiles.json", "diableavionics");
-            org.json.JSONObject styles = config.getJSONObject("engineStyles");
-            defaultProfile = config.getString("defaultProfile");
-            org.json.JSONObject profiles = config.getJSONObject("profiles");
-            for (Iterator<?> names = profiles.keys(); names.hasNext();) {
-                String name = (String) names.next();
-                org.json.JSONObject profile = profiles.getJSONObject(name);
-                factories.put(name, new DAPFIDNativeEngines.Factory(
-                        styles.getJSONObject(profile.getString("engineStyle")), profile));
-            }
-            org.json.JSONObject assignments = config.getJSONObject("hullProfiles");
-            for (Iterator<?> hulls = assignments.keys(); hulls.hasNext();) {
-                String hull = (String) hulls.next();
-                String profile = assignments.getString(hull);
-                if (!factories.containsKey(profile)) throw new IllegalArgumentException("Unknown PFID profile: " + profile);
-                hullProfiles.put(hull, profile);
-            }
-            if (!factories.containsKey(defaultProfile)) throw new IllegalArgumentException("Unknown default PFID profile");
-        } catch (Exception | LinkageError ex) {
-            // Exhaust is cosmetic: a bad configuration must not prevent the title screen or combat loading.
-            this.engine = null;
-            factories.clear();
-            hullProfiles.clear();
+            JSONObject config = Global.getSettings().loadJSON(CONFIG, "diableavionics");
+            shipLengthBonus = readLengthBonus(config, "shipLengthBonus");
+            fighterLengthBonus = readLengthBonus(config, "fighterLengthBonus");
+            this.engine = engine;
+        } catch (Exception ex) {
             Global.getLogger(DAPFIDEngineVisuals.class).error(
-                    "PFID native exhaust disabled for this combat; original engines retained. "
-                            + "Check data/config/pfid_engine_profiles.json and the game libraries.", ex);
+                    "PFID exhaust disabled for this combat. Check " + CONFIG, ex);
         }
+    }
+
+    private static float readLengthBonus(JSONObject config, String key) throws JSONException {
+        float bonus = (float) config.getDouble(key);
+        if (!Float.isFinite(bonus) || bonus < 0f) {
+            throw new IllegalArgumentException("Invalid PFID flame length bonus: " + key);
+        }
+        return bonus;
     }
 
     static boolean isPFID(ShipAPI ship) {
@@ -95,39 +87,22 @@ public class DAPFIDEngineVisuals extends BaseEveryFrameCombatPlugin {
     @Override
     public void advance(float amount, List<InputEventAPI> events) {
         if (engine == null || engine.isPaused()) return;
-        long currentFrame = ++frame;
         for (ShipAPI ship : engine.getShips()) {
-            if (!ship.isAlive() || !isPFID(ship) || !(ship instanceof Ship nativeShip)) continue;
-            if (Boolean.TRUE.equals(ship.getCustomData().get(FAILED_KEY))) continue;
-            DAPFIDNativeEngines.Binding binding = bindings.get(ship);
-            if (binding == null && !nativeShip.getEngineLocations().isEmpty()) {
-                try {
-                    binding = new DAPFIDNativeEngines.Binding(DAPFIDNativeEngines.backend(nativeShip),
-                            factories.get(profileFor(ship)));
-                    bindings.put(ship, binding);
-                } catch (RuntimeException ex) {
-                    ship.setCustomData(FAILED_KEY, true);
-                    Global.getLogger(DAPFIDEngineVisuals.class).error("Native PFID exhaust could not be applied to "
-                            + ship.getHullSpec().getHullId() + "; original engines retained", ex);
-                }
+            if (!ship.isAlive() || ship.isPhased()) continue;
+            ShipEngineControllerAPI controller = ship.getEngineController();
+            if (controller == null || !controller.isAccelerating() || controller.isFlamedOut() || !isPFID(ship)) continue;
+
+            ShipSystemAPI system = ship.getSystem();
+            // Temporal Shell already shortens its flames. Let that effect take over.
+            if (system != null && system.isOn() && "diableavionics_temporalshell".equals(system.getId())) continue;
+
+            float bonus = ship.isFighter() || ship.isDrone() ? fighterLengthBonus : shipLengthBonus;
+            if (bonus > 0f) {
+                // extendFlame() also registers width and glow shifts. Submit only the length shift.
+                controller.getExtendLengthFraction().shift(LENGTH_EFFECT, bonus, EXTEND_TIME, RELEASE_TIME, 1f);
             }
-            if (binding != null) binding.lastSeenFrame = currentFrame;
-        }
-        Iterator<DAPFIDNativeEngines.Binding> iterator = bindings.values().iterator();
-        while (iterator.hasNext()) {
-            DAPFIDNativeEngines.Binding binding = iterator.next();
-            if (binding.lastSeenFrame != currentFrame) {
-                binding.restore();
-                iterator.remove();
-            }
+            // When thrust or the paintjob ends, the unrefreshed shift fades out and removes itself.
         }
     }
 
-    String profileFor(ShipAPI ship) {
-        ShipHullSpecAPI hull = ship.getHullSpec();
-        if (hull == null) return defaultProfile;
-        String profile = hullProfiles.get(hull.getHullId());
-        if (profile == null) profile = hullProfiles.get(hull.getBaseHullId());
-        return profile == null ? defaultProfile : profile;
-    }
 }
