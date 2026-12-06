@@ -37,3 +37,4 @@ Micro-Missiles Rafale,diableavionics_circus,,,,,,,,2,0.05,1.5,1.5,1.5,5,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,
 High Speed Mode,diableavionics_transitTrainer,,,,,,,,,,0.75,,0.75,0,TRUE,,,,TRUE,,,,TRUE,,,,graphics/icons/hullsys/displacer.png
+Assault Drive,diableavionics_prototypeAssault,,,0.1,,,,,,,0.15,,0.5,1,TRUE,TRUE,,,,,,,,,,,graphics/icons/hullsys/teleporter.png

@@ -1,0 +1,57 @@
+{
+    "displayName": "Prototype",
+    "fluxCapacitors": 10,
+    "fluxVents": 15,
+    "goalVariant": false,
+    "hullId": "diableavionics_prototype",
+    "hullMods": [
+        "diableavionics_prototype_head_winee"
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "variantId": "diableavionics_prototype_standard",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "SHOTGUN_L": "diableavionics_prototype_shotgun_L",
+                "SHOTGUN_R": "diableavionics_prototype_shotgun_R"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "TRACER": "diableavionics_prototype_tracer"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "ART_L": "diableavionics_artassault",
+                "ART_R": "diableavionics_artassault"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "HEAD": "diableavionics_prototype_head_winee"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "COUNTERMEASURES": "diableavionics_prototype_countermeasures"
+            }
+        }
+    ],
+    "modules": [
+        {
+            "SLAB": "diableavionics_prototype_armorslab_standard"
+        }
+    ]
+}

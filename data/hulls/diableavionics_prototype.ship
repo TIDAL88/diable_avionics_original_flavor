@@ -1,0 +1,230 @@
+{
+  "hullName": "Prototype",
+  "hullId": "diableavionics_prototype",
+  "hullSize": "DESTROYER",
+  "spriteName": "graphics/da/ships/virtuous/diableavionics_virtuous_body.png",
+  "style": "DA",
+  "height": 104,
+  "width": 120,
+  "center": [
+    60,
+    41
+  ],
+  "collisionRadius": 105,
+  "shieldCenter": [
+    11,
+    0
+  ],
+  "shieldRadius": 115,
+  "viewOffset": 0,
+  "builtInMods": [
+    "diableavionics_prototypeCore"
+  ],
+  "builtInWeapons": {
+    "SHOTGUN_L": "diableavionics_prototype_shotgun_L",
+    "SHOTGUN_R": "diableavionics_prototype_shotgun_R",
+    "BLADE": "diableavionics_prototype_blade",
+    "TRACER": "diableavionics_prototype_tracer",
+    "DRONE_MOUNT": "diableavionics_prototype_droneMount",
+    "HEAD": "diableavionics_prototype_head_winee",
+    "COUNTERMEASURES": "diableavionics_prototype_countermeasures",
+    "ART_L": "diableavionics_artassault",
+    "ART_R": "diableavionics_artassault"
+  },
+  "weaponSlots": [
+    {
+      "id": "SHOTGUN_L",
+      "size": "MEDIUM",
+      "type": "BUILT_IN",
+      "mount": "TURRET",
+      "arc": 60,
+      "angle": 0,
+      "locations": [
+        6,
+        43
+      ],
+      "renderOrderMod": -50
+    },
+    {
+      "id": "SHOTGUN_R",
+      "size": "MEDIUM",
+      "type": "BUILT_IN",
+      "mount": "TURRET",
+      "arc": 60,
+      "angle": 0,
+      "locations": [
+        6,
+        -43
+      ],
+      "renderOrderMod": -50
+    },
+    {
+      "id": "BLADE",
+      "size": "SMALL",
+      "type": "DECORATIVE",
+      "mount": "TURRET",
+      "arc": 360,
+      "angle": 0,
+      "locations": [
+        10,
+        -50
+      ],
+      "renderOrderMod": -45
+    },
+    {
+      "id": "SLAB",
+      "size": "LARGE",
+      "type": "STATION_MODULE",
+      "mount": "TURRET",
+      "arc": 0,
+      "angle": 0,
+      "locations": [
+        10,
+        43
+      ],
+      "renderOrderMod": 50
+    },
+    {
+      "id": "TRACER",
+      "size": "SMALL",
+      "type": "BUILT_IN",
+      "mount": "TURRET",
+      "arc": 90,
+      "angle": 0,
+      "locations": [
+        1,
+        37
+      ],
+      "renderOrderMod": 30
+    },
+    {
+      "id": "DRONE_MOUNT",
+      "size": "MEDIUM",
+      "type": "DECORATIVE",
+      "mount": "TURRET",
+      "arc": 0,
+      "angle": 0,
+      "locations": [
+        1,
+        -37
+      ],
+      "renderOrderMod": 30
+    },
+    {
+      "id": "HEAD",
+      "size": "SMALL",
+      "type": "BUILT_IN",
+      "mount": "TURRET",
+      "arc": 120,
+      "angle": 0,
+      "locations": [
+        21,
+        0
+      ],
+      "renderOrderMod": -5
+    },
+    {
+      "id": "COUNTERMEASURES",
+      "size": "SMALL",
+      "type": "BUILT_IN",
+      "mount": "TURRET",
+      "arc": 360,
+      "angle": 0,
+      "locations": [
+        -10,
+        0
+      ]
+    },
+    {
+      "id": "ART_L",
+      "size": "SMALL",
+      "type": "BUILT_IN",
+      "mount": "TURRET",
+      "arc": 120,
+      "angle": 0,
+      "locations": [
+        1,
+        16
+      ],
+      "renderOrderMod": 40
+    },
+    {
+      "id": "ART_R",
+      "size": "SMALL",
+      "type": "BUILT_IN",
+      "mount": "TURRET",
+      "arc": 120,
+      "angle": 0,
+      "locations": [
+        1,
+        -16
+      ],
+      "renderOrderMod": 40
+    }
+  ],
+  "engineSlots": [
+    {
+      "location": [
+        -34,
+        0
+      ],
+      "length": 16,
+      "width": 12,
+      "angle": 180,
+      "contrailSize": 8,
+      "style": "DiableAvionicsTrail"
+    },
+    {
+      "location": [
+        -33,
+        11
+      ],
+      "length": 16,
+      "width": 12,
+      "angle": 180,
+      "contrailSize": 8,
+      "style": "DiableAvionicsTrail"
+    },
+    {
+      "location": [
+        -33,
+        -11
+      ],
+      "length": 16,
+      "width": 12,
+      "angle": -180,
+      "contrailSize": 8,
+      "style": "DiableAvionicsTrail"
+    }
+  ],
+  "bounds": [
+    48.5,
+    29.5,
+    8,
+    40,
+    8,
+    51,
+    -32,
+    75,
+    -52,
+    58,
+    -27,
+    25,
+    -34,
+    0,
+    -27,
+    -25,
+    -52,
+    -58,
+    -32,
+    -75,
+    8,
+    -51,
+    8,
+    -40,
+    48.5,
+    -29.5,
+    61.5,
+    0
+  ]
+}

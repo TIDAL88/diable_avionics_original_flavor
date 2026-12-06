@@ -72,3 +72,6 @@ ordnance points,min crew,max crew,number,mass,max turn rate,turn acceleration,de
 1000,0,0,2068,3500,10,10,0,600,0,1250,0,16000,15000,,Diable Avionics,FRONT,diableavionics_module_wanzer,forgevats_station,Wanzer Facility Module,1,,4,,120,0.4,1,,,0,0,1,0,,500000,,1,,,0,0,"UNBOARDABLE, HIDE_IN_CODEX, MODULE",,,0.5,2,4,
 1000,0,0,2070,240,10,10,0,300,0,1250,0,9000,7500,,Diable Avionics,FRONT,diableavionics_module_tip,forgevats_station,Support Module,1,,,,120,0.4,1,,,0,0,1,0,,500000,,1,,,0,0,"UNBOARDABLE, HIDE_IN_CODEX, MODULE",,,1,2,2,
 1000,,,4,125,10,5,50,50,50,100,10,50,1000,Deep Strike Pod,,NONE,diableavionics_deepStrike,,,,,2,,,2,2,,,,,,,,,,,,,,,HIDE_IN_CODEX,,,,,,
+75,20,30,17,500,90,120,50,700,85,450,60,7500,4000,Prototype,Diable Avionics,FRONT,diableavionics_prototype,diableavionics_prototypeAssault,Prototype Wanzer,14,,,,150,0.2,0.8,,,0,0,3,,9,190000,7,21,300,0.2,25,25,SHIP_WITH_MODULES,"restricted, no_sell, no_dealer, no_drop, no_bp_drop, no_derelict, codex_unlockable",,0.75,2,2,
+0,,,4,125,200,400,400,0,400,600,400,0,2500,Armor Slab,,NONE,diableavionics_prototype_armorslab,,,,,,,,0,0,,,,,,,,,,,,,0,0,"HIDE_IN_CODEX, MODULE",module_hull_bar_only,,,,,
+0,,,3,55,360,720,800,150,400,150,800,2500,800,Prototype Shield Drone,Diable Avionics,FRONT,diableavionics_prototype_drone,,,,,,,150,0.2,0.8,,,,,,,,,,,,,,,HIDE_IN_CODEX,,,,,,

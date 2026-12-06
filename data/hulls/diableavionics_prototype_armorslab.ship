@@ -1,0 +1,86 @@
+{
+  "bounds": [
+    26.5,
+    4.5,
+    23,
+    8,
+    26,
+    15,
+    -4,
+    15,
+    -21,
+    17,
+    -28.5,
+    7.5,
+    -23.5,
+    0,
+    -28.5,
+    -7.5,
+    -21,
+    -17,
+    -4,
+    -15,
+    26,
+    -15,
+    23,
+    -8,
+    26.5,
+    -4.5,
+    22,
+    0
+  ],
+  "builtInMods": [
+    "reduced_explosion",
+    "always_detaches"
+  ],
+  "builtInWeapons": {
+    "ART_1": "diableavionics_artassault",
+    "ART_2": "diableavionics_artassault"
+  },
+  "builtInWings": [],
+  "center": [
+    18,
+    32
+  ],
+  "collisionRadius": 37.5,
+  "engineSlots": [],
+  "height": 60,
+  "hullId": "diableavionics_prototype_armorslab",
+  "hullName": "Armor Slab",
+  "hullSize": "FIGHTER",
+  "shieldCenter": [
+    0,
+    0
+  ],
+  "shieldRadius": 37.5,
+  "spriteName": "graphics/da/ships/diableavionics_draftarmor.png",
+  "style": "DA",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "id": "ART_1",
+      "size": "SMALL",
+      "type": "BUILT_IN",
+      "mount": "TURRET",
+      "arc": 120,
+      "angle": 0,
+      "locations": [
+        10,
+        8
+      ]
+    },
+    {
+      "id": "ART_2",
+      "size": "SMALL",
+      "type": "BUILT_IN",
+      "mount": "TURRET",
+      "arc": 120,
+      "angle": 0,
+      "locations": [
+        10,
+        -8
+      ]
+    }
+  ],
+  "width": 37
+}

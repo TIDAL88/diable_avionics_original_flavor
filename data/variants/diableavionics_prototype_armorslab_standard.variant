@@ -1,0 +1,18 @@
+{
+    "displayName": "Standard",
+    "fluxCapacitors": 0,
+    "fluxVents": 0,
+    "hullId": "diableavionics_prototype_armorslab",
+    "hullMods": [],
+    "variantId": "diableavionics_prototype_armorslab_standard",
+    "weaponGroups": [
+        {
+            "autofire": true,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "ART_1": "diableavionics_artassault",
+                "ART_2": "diableavionics_artassault"
+            }
+        }
+    ]
+}

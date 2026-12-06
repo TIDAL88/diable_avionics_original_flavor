@@ -1,0 +1,17 @@
+{
+	"id":"diableavionics_prototypeAssault",
+	"type":"STAT_MOD",
+	"statsScript":"data.shipsystems.scripts.Diableavionics_prototypeStats",
+
+	"engineGlowColor":[100,165,255,125],
+	"engineGlowContrailColor":[100,165,255,50],
+	"engineGlowLengthMult":2,
+	"engineGlowWidthMult":1.5,
+	"engineGlowGlowMult":2,
+
+	"fadeActivationSoundOnChargedown":false,
+	"useSound":"system_maneuvering_jets",
+
+	"aiHints":{
+	},
+}
