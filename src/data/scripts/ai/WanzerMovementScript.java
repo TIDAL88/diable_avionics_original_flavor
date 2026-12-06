@@ -8,7 +8,10 @@ import com.fs.starfarer.api.util.IntervalUtil;
 import org.lazywizard.lazylib.MathUtils;
 
 public class WanzerMovementScript implements AdvanceableListener {
+    private static final float STRAFE_RANGE_MULT = 0.9f;
+
     private ShipAPI ship = null;
+    private WeaponAPI grom;
     private float maxDistance = Float.MAX_VALUE;
     private IntervalUtil decelerateInterval = new IntervalUtil(0.25f, 0.5f);
     private boolean canDecelerate = true;
@@ -20,9 +23,13 @@ public class WanzerMovementScript implements AdvanceableListener {
     public WanzerMovementScript(ShipAPI ship) {
         this.ship = ship;
         for (WeaponAPI weapon : ship.getAllWeapons()) {
+            if ("diableavionics_strifegun".equals(weapon.getId())) {
+                grom = weapon;
+                return;
+            }
             if (weapon.isDecorative() || weapon.hasAIHint(WeaponAPI.AIHints.PD)) continue;
             if (weapon.getRange() < maxDistance) {
-                maxDistance = weapon.getRange() * 0.9f;
+                maxDistance = weapon.getRange() * STRAFE_RANGE_MULT;
             }
         }
         maxDistance = maxDistance * maxDistance;
@@ -37,12 +44,18 @@ public class WanzerMovementScript implements AdvanceableListener {
 
         ShipAPI target = ship.getShipTarget();
         if (target != null) {
+            float strafeDistanceSquared = maxDistance;
+            if (grom != null) {
+                float strafeDistance = grom.getRange() * STRAFE_RANGE_MULT;
+                strafeDistanceSquared = strafeDistance * strafeDistance;
+            }
+
             float distance = MathUtils.getDistanceSquared(ship, target);
-            if (distance <= maxDistance) {
+            if (distance <= strafeDistanceSquared) {
                 ship.giveCommand(strafeState, null, 0);
             }
 
-            if (distance <= maxDistance * 0.8f) {
+            if (distance <= strafeDistanceSquared * 0.8f) {
                 decelerateInterval.advance(amount);
                 if (decelerateInterval.intervalElapsed()) {
                     canDecelerate = true;

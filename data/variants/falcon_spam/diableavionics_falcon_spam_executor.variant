@@ -1,0 +1,99 @@
+{
+    "displayName": "Elite",
+    "fluxCapacitors": 19,
+    "fluxVents": 55,
+    "goalVariant": true,
+    "hullId": "executor",
+    "hullMods": [
+        "solar_shielding",
+        "coherer",
+        "hardenedshieldemitter",
+        "targetingunit",
+        "fluxbreakers",
+        "fluxdistributor",
+        "autorepair",
+        "missleracks",
+        "armoredweapons"
+    ],
+    "permaMods": [
+        "fluxdistributor",
+        "autorepair",
+        "missleracks"
+    ],
+    "sMods": [
+        "fluxdistributor",
+        "autorepair",
+        "missleracks"
+    ],
+    "sModdedBuiltIns": [],
+    "variantId": "diableavionics_falcon_spam_executor",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 017": "pdlaser",
+                "WS 016": "pdlaser"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 013": "locust",
+                "WS 012": "locust"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 000": "tachyonlance"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 001": "autopulse"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 008": "heavyac",
+                "WS 011": "shredder",
+                "WS 010": "heavyac"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 009": "hveldriver",
+                "WS 005": "hveldriver",
+                "WS 007": "gravitonbeam",
+                "WS 002": "gravitonbeam",
+                "WS 015": "taclaser",
+                "WS 014": "taclaser",
+                "WS 003": "gravitonbeam"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 006": "heavyburst",
+                "WS 004": "dualflak"
+            }
+        }
+    ],
+    "wings": [],
+    "tags": [
+        "ship_recoverable"
+    ],
+    "suppressedMods": [
+        "andrada_mods"
+    ]
+}

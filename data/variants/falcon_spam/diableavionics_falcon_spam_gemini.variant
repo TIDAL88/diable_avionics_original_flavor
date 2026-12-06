@@ -1,0 +1,56 @@
+{
+    "displayName": "Custom",
+    "fluxCapacitors": 16,
+    "fluxVents": 8,
+    "goalVariant": false,
+    "hullId": "gemini",
+    "hullMods": [
+        "hardened_subsystems",
+        "unstable_injector",
+        "frontemitter",
+        "escort_package",
+        "expanded_deck_crew",
+        "hardenedshieldemitter"
+    ],
+    "permaMods": [
+        "escort_package",
+        "expanded_deck_crew",
+        "hardenedshieldemitter"
+    ],
+    "sMods": [
+        "escort_package",
+        "expanded_deck_crew",
+        "hardenedshieldemitter"
+    ],
+    "sModdedBuiltIns": [],
+    "variantId": "diableavionics_falcon_spam_gemini",
+    "weaponGroups": [
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 002": "lightdualmg"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 003": "pilum"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 001": "dualflak"
+            }
+        }
+    ],
+    "wings": [
+        "flash_wing"
+    ],
+    "tags": [
+        "ship_recoverable"
+    ]
+}

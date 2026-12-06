@@ -99,7 +99,7 @@ public class DARiseOfTheDamned extends BaseCommandPlugin {
         }
     }
 
-    private static PersonAPI createOfficer(FactionAPI faction, JSONObject profile) throws JSONException {
+    static PersonAPI createOfficer(FactionAPI faction, JSONObject profile) throws JSONException {
         JSONObject configured = profile.getJSONObject("skills");
         Map<String, Integer> skills = new LinkedHashMap<>();
         for (Iterator<?> it = configured.keys(); it.hasNext(); ) {
@@ -118,7 +118,7 @@ public class DARiseOfTheDamned extends BaseCommandPlugin {
         return officer;
     }
 
-    private static void applySkills(PersonAPI person, int level, Map<String, Integer> skills) {
+    static void applySkills(PersonAPI person, int level, Map<String, Integer> skills) {
         MutableCharacterStatsAPI stats = person.getStats();
         stats.setSkipRefresh(true);
         try {

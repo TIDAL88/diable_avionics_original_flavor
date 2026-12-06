@@ -267,5 +267,78 @@
             "theme_hidden",
             "no_pulsar_blackhole"
         ]
+    },
+
+    "diable_normal_gear_falcon_spam": {
+        "trigger_marketFaction_any": [
+            "player",
+            "diableavionics"
+        ],
+        "trigger_player_minLevel": 15,
+        "job_name": "Normal Gear Falcon Spam",
+        "job_description": "Diable is offering a bounty on Spectros's flotilla, last seen escorting tankers and freighters through the fringe. The Executor draws the eye, but the ten XIV Battlegroup Falcons are the core of the formation. A screen of Gemini carriers and Path-pattern Hounds keeps it together. Diable wants the flotilla destroyed.",
+        "job_forFaction": "diableavionics",
+        "job_credit_reward": 1500000,
+        "job_type": "obliteration",
+        "job_show_fleet": "all",
+        "job_show_distance": "exact",
+        "job_difficultyDescription": "auto",
+        "job_pick_script": "DANormalGearFalconSpamPicked",
+        "target_first_name": "Spectros",
+        "target_gender": "MALE",
+        "target_portrait": "graphics/portraits/portrait_corporate06.png",
+        "target_rank": "spaceCommander",
+        "target_post": "fleetCommander",
+        "target_personality": "steady",
+        "target_level": 15,
+        "target_skills": {
+            "best_of_the_best": 1,
+            "cybernetic_augmentation": 1,
+            "carrier_group": 1,
+            "wolfpack_tactics": 1,
+            "navigation": 1,
+            "tactical_drills": 1,
+            "officer_training": 1,
+            "officer_management": 1,
+            "support_doctrine": 1,
+            "crew_training": 1,
+            "flux_regulation": 1,
+            "fighter_uplink": 1,
+            "sensors": 1,
+            "electronic_warfare": 1,
+            "coordinated_maneuvers": 1
+        },
+        "fleet_name": "Spectros's Flotilla",
+        "fleet_faction": "independent",
+        "fleet_flagship_variant": "diableavionics_falcon_spam_prometheus",
+        "fleet_flagship_name": "ISS Lord Scarlet",
+        "fleet_preset_ships": {
+            "diableavionics_falcon_spam_executor": 1,
+            "diableavionics_falcon_spam_falcon_xiv": 10,
+            "diableavionics_falcon_spam_gemini": 8,
+            "diableavionics_falcon_spam_hound_luddic_path": 2,
+            "diableavionics_falcon_spam_kite_hegemony": 1,
+            "diableavionics_falcon_spam_prometheus": 1,
+            "diableavionics_falcon_spam_atlas": 2
+        },
+        "fleet_flagship_autofit": false,
+        "fleet_preset_autofit": false,
+        "fleet_scaling_multiplier": 0,
+        "fleet_no_retreat": true,
+        "fleet_attitude": "HOSTILE",
+        "fleet_behavior": "ROAMING",
+        "fleet_memory_flags": [
+            "$noRepImpact"
+        ],
+        "location_distance": "CLOSE",
+        "location_themes": [
+            "procgen_no_theme_pulsar_blackhole"
+        ],
+        "location_themes_blacklist": [
+            "theme_already_occupied",
+            "theme_already_colonized",
+            "theme_hidden",
+            "no_pulsar_blackhole"
+        ]
     }
 }

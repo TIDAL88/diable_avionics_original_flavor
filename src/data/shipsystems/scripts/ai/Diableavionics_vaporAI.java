@@ -1,84 +1,125 @@
 package data.shipsystems.scripts.ai;
 
 import com.fs.starfarer.api.combat.*;
+import com.fs.starfarer.api.util.Misc;
+import org.lazywizard.lazylib.CollisionUtils;
 import org.lazywizard.lazylib.MathUtils;
 import org.lazywizard.lazylib.combat.AIUtils;
 import org.lwjgl.util.vector.Vector2f;
 
 public class Diableavionics_vaporAI implements ShipSystemAIScript {
+    private static final float REACTION_MARGIN = 0.15f;
+    private static final float MIN_UNSHIELDED_DAMAGE = 200f;
+    private static final float SHIELD_FLUX_LIMIT = 0.9f;
+    private static final float MIN_SHIELD_FLUX = 100f;
+    private static final float PURSUIT_DELAY = 2f;
+    private static final float PURSUIT_ARC = 60f;
 
-    private CombatEngineAPI engine;
     private ShipAPI ship;
     private ShipSystemAPI system;
+    private ShipwideAIFlags flags;
+    private CombatEngineAPI engine;
+    private float pursuitDelay;
 
-    private float timer = 4f;
-
-    private float getAggroRange(ShipAPI enemy) {
-        if (enemy == null) return 0f;
-
-        return switch (enemy.getHullSize()) {
-            case FRIGATE -> 500f;
-            case DESTROYER -> 600f;
-            case CRUISER -> 700f;
-            case CAPITAL_SHIP -> 800f;
-            default -> 400f;
-        };
+    @Override
+    public void init(ShipAPI ship, ShipSystemAPI system, ShipwideAIFlags flags, CombatEngineAPI engine) {
+        this.ship = ship;
+        this.system = system;
+        this.flags = flags;
+        this.engine = engine;
     }
 
     @Override
-    public void init(
-            ShipAPI shipAPI,
-            ShipSystemAPI shipSystemAPI,
-            ShipwideAIFlags shipwideAIFlags,
-            CombatEngineAPI combatEngineAPI
-    ) {
-        this.engine = combatEngineAPI;
-        this.ship = shipAPI;
-        this.system = shipSystemAPI;
+    public void advance(float amount, Vector2f missileDangerDir, Vector2f collisionDangerDir, ShipAPI target) {
+        if (engine.isPaused() || !ship.isAlive() || ship.getShipAI() == null) return;
+        if (system.getState() != ShipSystemAPI.SystemState.IDLE || !AIUtils.canUseSystemThisFrame(ship)) return;
+
+        pursuitDelay = Math.max(0f, pursuitDelay - amount);
+        if (needsEvasion() || canCloseGap(target)) {
+            ship.useSystem();
+            pursuitDelay = PURSUIT_DELAY;
+        }
     }
 
-    @Override
-    public void advance(
-            float amount,
-            Vector2f missileDangerDir,
-            Vector2f collisionDangerDir,
-            ShipAPI target
-    ) {
-        if (engine == null || ship == null || system == null || engine.isPaused()) return;
+    private boolean needsEvasion() {
+        float lookahead = system.getChargeUpDur() + REACTION_MARGIN;
+        FluxTrackerAPI flux = ship.getFluxTracker();
+        float shieldBudget = Math.max(MIN_SHIELD_FLUX, flux.getMaxFlux() * SHIELD_FLUX_LIMIT - flux.getCurrFlux());
+        ShieldAPI shield = ship.getShield();
+        boolean shieldUp = shield != null && shield.isOn();
+        float shieldCost = shieldUp ? shield.getFluxPerPointOfDamage()
+                * ship.getMutableStats().getShieldDamageTakenMult().getModifiedValue() : 0f;
+        float shieldFlux = 0f;
+        float armorDamage = 0f;
 
-        int charges = ship.getSystem().getMaxAmmo();
+        Vector2f shipPosition = ship.getLocation();
+        Vector2f shipVelocity = ship.getVelocity();
+        Vector2f end = new Vector2f();
+        for (DamagingProjectileAPI shot : engine.getProjectiles()) {
+            if (shot.getOwner() == ship.getOwner() || shot.isFading() || shot.didDamage()
+                    || shot.getCollisionClass() == CollisionClass.NONE) continue;
 
-        if (ship.getSystem().getAmmo() > charges - 1 && !ship.areAnyEnemiesInRange()) {
-            ship.giveCommand(ShipCommand.USE_SYSTEM, null, 0);
-            return;
+            Vector2f start = shot.getLocation();
+            Vector2f velocity = shot.getVelocity();
+            // Trace against the current hull in the ship's moving reference frame.
+            end.set(start.x + (velocity.x - shipVelocity.x) * lookahead,
+                    start.y + (velocity.y - shipVelocity.y) * lookahead);
+            if (!CollisionUtils.getCollides(start, end, shipPosition, ship.getCollisionRadius())
+                    || CollisionUtils.getCollisionPoint(start, end, ship) == null) continue;
+
+            Vector2f shieldImpact = shieldUp ? shieldImpact(shield, start, end) : null;
+            DamageType type = shot.getDamageType();
+            float damage = shot.getDamageAmount();
+            if (shieldImpact != null && shield.isWithinArc(shieldImpact)) {
+                shieldFlux += damage * type.getShieldMult() * shieldCost;
+            } else {
+                armorDamage += damage * type.getArmorMult();
+            }
+            if (armorDamage >= MIN_UNSHIELDED_DAMAGE || shieldFlux >= shieldBudget) return true;
         }
 
-        ShipAPI nearestEnemy = AIUtils.getNearestEnemy(ship);
-        if (nearestEnemy == null) return;
+        for (BeamAPI beam : engine.getBeams()) {
+            if (beam.getDamageTarget() != ship || !beam.didDamageThisFrame()
+                    || beam.getSource() == null || beam.getSource().getOwner() == ship.getOwner()) continue;
 
-        float aggroRange = getAggroRange(nearestEnemy);
-        float distance = MathUtils.getDistance(ship, nearestEnemy);
-
-        if (ship.getFluxTracker().getFluxLevel() >= 0.8f
-                && ship.getSystem().getAmmo() >= 1) {
-            ship.giveCommand(ShipCommand.USE_SYSTEM, null, 0);
-            return;
+            DamageAPI damage = beam.getDamage();
+            float predictedDamage = damage.getDamage() * lookahead;
+            // Endpoints can land slightly inside the shield circle due to collision precision.
+            if (shieldUp && beam.getTo() != null && shield.isWithinArc(beam.getTo())
+                    && !MathUtils.isWithinRange(shield.getLocation(), beam.getTo(), shield.getRadius() - 1f)) {
+                shieldFlux += predictedDamage * damage.getType().getShieldMult() * shieldCost;
+            } else {
+                armorDamage += predictedDamage * damage.getType().getArmorMult();
+            }
+            if (armorDamage >= MIN_UNSHIELDED_DAMAGE || shieldFlux >= shieldBudget) return true;
         }
 
-        if (ship.getSystem().getAmmo() > charges - 1
-                && distance > aggroRange
-                && timer <= 0f) {
-            ship.giveCommand(ShipCommand.USE_SYSTEM, null, 0);
-            timer = 4f;
-            return;
-        }
+        return false;
+    }
 
-        if (ship.getSystem().getAmmo() > charges - 1
-                && distance < aggroRange) {
-            ship.giveCommand(ShipCommand.USE_SYSTEM, null, 0);
-            return;
-        }
+    private Vector2f shieldImpact(ShieldAPI shield, Vector2f start, Vector2f end) {
+        Vector2f center = shield.getLocation();
+        float radius = shield.getRadius();
+        if (MathUtils.getDistanceSquared(center, start) < radius * radius) return null;
+        return Misc.intersectSegmentAndCircle(start, end, center, radius);
+    }
 
-        if (timer > 0) timer -= amount;
+    private boolean canCloseGap(ShipAPI target) {
+        int maxAmmo = system.getMaxAmmo();
+        int reserve = Math.min(maxAmmo - 1, Math.round(maxAmmo * 0.5f));
+        if (pursuitDelay > 0f || system.getAmmo() <= reserve
+                || !flags.hasFlag(ShipwideAIFlags.AIFlags.PURSUING)
+                || target == null || !target.isAlive() || target.isFighter() || target.getOwner() == ship.getOwner()
+                || !Misc.isInArc(ship.getFacing(), PURSUIT_ARC, ship.getLocation(), target.getLocation())) return false;
+
+        float distance = MathUtils.getDistance(ship.getLocation(), target.getLocation()) - target.getCollisionRadius();
+        float gunRange = 0f;
+        for (WeaponAPI weapon : ship.getAllWeapons()) {
+            if (!weapon.isDecorative() && !weapon.isDisabled() && !weapon.hasAIHint(WeaponAPI.AIHints.PD)
+                    && (weapon.getType() == WeaponAPI.WeaponType.BALLISTIC || weapon.getType() == WeaponAPI.WeaponType.ENERGY)) {
+                gunRange = Math.max(gunRange, weapon.getRange());
+            }
+        }
+        return gunRange > 0f && distance > gunRange;
     }
 }

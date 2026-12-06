@@ -1,0 +1,26 @@
+{
+    "displayName": "Standard",
+    "fluxCapacitors": 10,
+    "fluxVents": 0,
+    "goalVariant": true,
+    "hullId": "atlas",
+    "hullMods": [
+        "civgrade",
+        "augmentedengines",
+        "expanded_cargo_holds",
+        "insulatedengine"
+    ],
+    "permaMods": [
+        "expanded_cargo_holds"
+    ],
+    "sMods": [
+        "expanded_cargo_holds"
+    ],
+    "sModdedBuiltIns": [],
+    "variantId": "diableavionics_falcon_spam_atlas",
+    "weaponGroups": [],
+    "wings": [],
+    "tags": [
+        "ship_recoverable"
+    ]
+}

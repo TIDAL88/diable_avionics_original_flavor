@@ -755,7 +755,7 @@ diableavionics_frostBlade,WEAPON,"A romantic proposition newer Wanzers have larg
 # STRIFE,,,,,
 ,,,,,
 ,,,,,
-diableavionics_strifegun,WEAPON,"A high-velocity Gatling gun firing proximity-fused flechettes at a tremendous rate. The fragmentation pattern is devastating against strike craft, missiles and exposed hull, but rapidly loses effectiveness when faced with the shield or armor of a full-sized ship. The Strife can temporarily feed it from a much larger belt when restraint is no longer desirable, at which point ammunition consumption becomes somebody else's problem with remarkable speed.",Space Superiority / Fire Support,,
+diableavionics_strifegun,WEAPON,"A high-velocity Gatling gun firing proximity-fused flechettes at a tremendous rate. The fragmentation pattern is devastating against strike craft, missiles and exposed hull, but rapidly loses effectiveness when faced with the shield or armor of a full-sized ship. The Strife can temporarily feed it from a much larger belt when restraint is no longer desirable, at which point ammunition consumption becomes somebody else's problem with remarkable speed.",Space Superiority / Point Defense,,
 ,,,,,
 ,,,,,
 # BLIZZAIA,,,,,

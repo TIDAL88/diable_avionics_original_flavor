@@ -1,0 +1,49 @@
+{
+    "displayName": "Interceptor",
+    "fluxCapacitors": 7,
+    "fluxVents": 2,
+    "goalVariant": true,
+    "hullId": "kite_hegemony",
+    "hullMods": [
+        "civgrade",
+        "militarized_subsystems",
+        "pointdefenseai",
+        "extendedshieldemitter",
+        "hardenedshieldemitter",
+        "hardened_subsystems",
+        "frontemitter"
+    ],
+    "permaMods": [
+        "pointdefenseai",
+        "frontemitter",
+        "hardened_subsystems"
+    ],
+    "sMods": [
+        "pointdefenseai",
+        "frontemitter",
+        "hardened_subsystems"
+    ],
+    "sModdedBuiltIns": [],
+    "variantId": "diableavionics_falcon_spam_kite_hegemony",
+    "weaponGroups": [
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 003": "lightneedler"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 002": "heatseeker",
+                "WS 001": "heatseeker"
+            }
+        }
+    ],
+    "wings": [],
+    "tags": [
+        "ship_recoverable"
+    ]
+}

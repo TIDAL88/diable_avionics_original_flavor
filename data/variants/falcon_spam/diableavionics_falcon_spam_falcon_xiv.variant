@@ -1,0 +1,68 @@
+{
+    "displayName": "Custom",
+    "fluxCapacitors": 1,
+    "fluxVents": 5,
+    "goalVariant": false,
+    "hullId": "falcon_xiv",
+    "hullMods": [
+        "fourteenth",
+        "turretgyros",
+        "pointdefenseai",
+        "missile_autoloader",
+        "hardenedshieldemitter",
+        "magazines",
+        "advancedoptics",
+        "hardened_subsystems",
+        "targetingunit"
+    ],
+    "permaMods": [
+        "turretgyros",
+        "pointdefenseai",
+        "missile_autoloader"
+    ],
+    "sMods": [
+        "turretgyros",
+        "pointdefenseai",
+        "missile_autoloader"
+    ],
+    "sModdedBuiltIns": [],
+    "variantId": "diableavionics_falcon_spam_falcon_xiv",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 008": "hveldriver",
+                "WS 007": "hveldriver"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 002": "gazer"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 001": "breach"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 005": "irautolance",
+                "WS 006": "irautolance",
+                "WS 009": "taclaser",
+                "WS 010": "taclaser"
+            }
+        }
+    ],
+    "wings": [],
+    "tags": [
+        "ship_recoverable"
+    ]
+}

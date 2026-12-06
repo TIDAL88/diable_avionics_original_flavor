@@ -1,0 +1,371 @@
+{
+    "escorts": {
+        "diableavionics_falcon_spam_executor": [
+            {
+                "ship_name": "ISS Yodh-Windian",
+                "combat_readiness": 0.84999996,
+                "may_auto_assign_weapons": false,
+                "officer": {
+                    "first_name": "Raymond",
+                    "last_name": "Zakaria",
+                    "gender": "MALE",
+                    "portrait": "graphics/portraits/portrait17.png",
+                    "level": 6,
+                    "personality": "steady",
+                    "skills": {
+                        "target_analysis": 1,
+                        "gunnery_implants": 1,
+                        "systems_expertise": 2,
+                        "ordnance_expert": 2,
+                        "helmsmanship": 2,
+                        "polarized_armor": 1
+                    }
+                }
+            }
+        ],
+        "diableavionics_falcon_spam_falcon_xiv": [
+            {
+                "ship_name": "ISS Comet's Tail",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": false
+            },
+            {
+                "ship_name": "ISS Miday's Les",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true
+            },
+            {
+                "ship_name": "ISS Interstellaration",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true
+            },
+            {
+                "ship_name": "ISS Solstice",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true
+            },
+            {
+                "ship_name": "ISS Redshift",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true
+            },
+            {
+                "ship_name": "ISS Kosmonaut",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true
+            },
+            {
+                "ship_name": "ISS Immaculate Vessel",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true
+            },
+            {
+                "ship_name": "ISS Gravity Rental",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true
+            },
+            {
+                "ship_name": "ISS Green Moon",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true
+            },
+            {
+                "ship_name": "ISS Oph-Bellar Rock",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true
+            }
+        ],
+        "diableavionics_falcon_spam_gemini": [
+            {
+                "ship_name": "ISS Starfarer",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true,
+                "officer": {
+                    "first_name": "Kleopatra",
+                    "last_name": "Triton",
+                    "gender": "FEMALE",
+                    "portrait": "graphics/portraits/portrait27.png",
+                    "level": 6,
+                    "personality": "timid",
+                    "skills": {
+                        "systems_expertise": 2,
+                        "damage_control": 1,
+                        "combat_endurance": 1,
+                        "helmsmanship": 2,
+                        "point_defense": 2,
+                        "field_modulation": 1
+                    },
+                    "mentored": true
+                }
+            },
+            {
+                "ship_name": "ISS Rigel Flyer",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true,
+                "officer": {
+                    "first_name": "Charon",
+                    "last_name": "Hazen",
+                    "gender": "MALE",
+                    "portrait": "graphics/portraits/portrait44.png",
+                    "level": 6,
+                    "personality": "timid",
+                    "skills": {
+                        "systems_expertise": 2,
+                        "damage_control": 1,
+                        "combat_endurance": 1,
+                        "helmsmanship": 2,
+                        "point_defense": 2,
+                        "field_modulation": 1
+                    },
+                    "mentored": true
+                }
+            },
+            {
+                "ship_name": "ISS Rigel Flyer",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true,
+                "officer": {
+                    "first_name": "Ard",
+                    "last_name": "Bartlett",
+                    "gender": "FEMALE",
+                    "portrait": "graphics/portraits/portrait_mercenary05.png",
+                    "level": 6,
+                    "personality": "timid",
+                    "skills": {
+                        "systems_expertise": 2,
+                        "damage_control": 1,
+                        "combat_endurance": 1,
+                        "helmsmanship": 2,
+                        "point_defense": 2,
+                        "field_modulation": 1
+                    },
+                    "mentored": true
+                }
+            },
+            {
+                "ship_name": "ISS Hot To Trot",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true,
+                "officer": {
+                    "first_name": "Io",
+                    "last_name": "Eunomia",
+                    "gender": "FEMALE",
+                    "portrait": "graphics/portraits/portrait16.png",
+                    "level": 6,
+                    "personality": "timid",
+                    "skills": {
+                        "systems_expertise": 2,
+                        "damage_control": 1,
+                        "combat_endurance": 1,
+                        "helmsmanship": 2,
+                        "point_defense": 2,
+                        "field_modulation": 1
+                    },
+                    "mentored": true
+                }
+            },
+            {
+                "ship_name": "ISS Polaris Traveller",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true,
+                "officer": {
+                    "first_name": "Thisbe",
+                    "last_name": "Moise",
+                    "gender": "FEMALE",
+                    "portrait": "graphics/portraits/portrait_defactioned05.png",
+                    "level": 6,
+                    "personality": "timid",
+                    "skills": {
+                        "systems_expertise": 2,
+                        "damage_control": 1,
+                        "combat_endurance": 1,
+                        "helmsmanship": 2,
+                        "point_defense": 2,
+                        "field_modulation": 1
+                    },
+                    "mentored": true
+                }
+            },
+            {
+                "ship_name": "ISS Ark Matet",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true,
+                "officer": {
+                    "first_name": "Volta",
+                    "last_name": "Elysium",
+                    "gender": "MALE",
+                    "portrait": "graphics/portraits/portrait18.png",
+                    "level": 6,
+                    "personality": "timid",
+                    "skills": {
+                        "systems_expertise": 2,
+                        "damage_control": 1,
+                        "combat_endurance": 1,
+                        "helmsmanship": 2,
+                        "point_defense": 2,
+                        "field_modulation": 1
+                    },
+                    "mentored": true
+                }
+            },
+            {
+                "ship_name": "ISS Interstellar Rain",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": false,
+                "officer": {
+                    "first_name": "Jupiter",
+                    "last_name": "Heka",
+                    "gender": "MALE",
+                    "portrait": "graphics/portraits/portrait48.png",
+                    "level": 6,
+                    "personality": "timid",
+                    "skills": {
+                        "systems_expertise": 2,
+                        "damage_control": 1,
+                        "combat_endurance": 1,
+                        "helmsmanship": 2,
+                        "point_defense": 2,
+                        "field_modulation": 1
+                    },
+                    "mentored": true
+                }
+            },
+            {
+                "ship_name": "ISS Old Earth Or Bust",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true,
+                "officer": {
+                    "first_name": "Christian",
+                    "last_name": "Themis",
+                    "gender": "MALE",
+                    "portrait": "graphics/portraits/portrait13.png",
+                    "level": 6,
+                    "personality": "timid",
+                    "skills": {
+                        "systems_expertise": 2,
+                        "damage_control": 1,
+                        "combat_endurance": 1,
+                        "helmsmanship": 2,
+                        "point_defense": 2,
+                        "field_modulation": 1
+                    },
+                    "mentored": true
+                }
+            }
+        ],
+        "diableavionics_falcon_spam_hound_luddic_path": [
+            {
+                "ship_name": "ISS Stars Below",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true,
+                "officer": {
+                    "first_name": "Hathor",
+                    "last_name": "Bellis",
+                    "gender": "FEMALE",
+                    "portrait": "graphics/portraits/portrait_mercenary07.png",
+                    "level": 6,
+                    "personality": "cautious",
+                    "skills": {
+                        "gunnery_implants": 2,
+                        "damage_control": 1,
+                        "combat_endurance": 2,
+                        "helmsmanship": 1,
+                        "impact_mitigation": 2,
+                        "polarized_armor": 1
+                    },
+                    "mentored": true
+                }
+            },
+            {
+                "ship_name": "ISS Never Again Chi Pegasi",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true,
+                "officer": {
+                    "first_name": "Thisbe",
+                    "last_name": "Keid",
+                    "gender": "FEMALE",
+                    "portrait": "graphics/portraits/portrait22.png",
+                    "level": 6,
+                    "personality": "cautious",
+                    "skills": {
+                        "gunnery_implants": 2,
+                        "damage_control": 1,
+                        "combat_endurance": 2,
+                        "helmsmanship": 1,
+                        "impact_mitigation": 2,
+                        "polarized_armor": 1
+                    },
+                    "mentored": true
+                }
+            }
+        ],
+        "diableavionics_falcon_spam_kite_hegemony": [
+            {
+                "ship_name": "ISS Stardriven",
+                "combat_readiness": 1.0,
+                "may_auto_assign_weapons": true
+            }
+        ],
+        "diableavionics_falcon_spam_prometheus": [
+            {
+                "ship_name": "ISS Misirlou",
+                "combat_readiness": 0.84999996,
+                "may_auto_assign_weapons": true
+            }
+        ],
+        "diableavionics_falcon_spam_atlas": [
+            {
+                "ship_name": "ISS Shoth",
+                "combat_readiness": 0.84999996,
+                "may_auto_assign_weapons": true
+            },
+            {
+                "ship_name": "ISS Queen of Jupiter",
+                "combat_readiness": 0.84999996,
+                "may_auto_assign_weapons": true
+            }
+        ]
+    },
+    "flagship": {
+        "ship_name": "ISS Lord Scarlet",
+        "combat_readiness": 0.7,
+        "may_auto_assign_weapons": true
+    },
+    "reserve_officers": [
+        {
+            "first_name": "Orion",
+            "last_name": "Katona",
+            "gender": "MALE",
+            "portrait": "graphics/portraits/portrait40.png",
+            "level": 6,
+            "personality": "steady",
+            "skills": {
+                "target_analysis": 2,
+                "gunnery_implants": 1,
+                "systems_expertise": 1,
+                "ordnance_expert": 2,
+                "helmsmanship": 2,
+                "field_modulation": 1
+            },
+            "mentored": true
+        },
+        {
+            "first_name": "Bruce",
+            "last_name": "Hektor",
+            "gender": "MALE",
+            "portrait": "graphics/portraits/portrait_mercenary08.png",
+            "level": 6,
+            "personality": "timid",
+            "skills": {
+                "gunnery_implants": 1,
+                "systems_expertise": 2,
+                "helmsmanship": 1,
+                "combat_endurance": 2,
+                "point_defense": 2,
+                "field_modulation": 1
+            },
+            "mentored": true,
+            "inactive": true
+        }
+    ]
+}

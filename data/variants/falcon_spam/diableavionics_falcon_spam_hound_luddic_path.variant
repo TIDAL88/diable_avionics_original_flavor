@@ -1,0 +1,55 @@
+{
+    "displayName": "Attack",
+    "fluxCapacitors": 1,
+    "fluxVents": 0,
+    "goalVariant": false,
+    "hullId": "hound_luddic_path",
+    "hullMods": [
+        "rugged",
+        "shielded_holds",
+        "safetyoverrides",
+        "hardened_subsystems",
+        "blast_doors",
+        "insulatedengine",
+        "autorepair",
+        "solar_shielding",
+        "auxiliarythrusters",
+        "reinforcedhull",
+        "unstable_injector"
+    ],
+    "permaMods": [
+        "autorepair",
+        "solar_shielding",
+        "auxiliarythrusters"
+    ],
+    "sMods": [
+        "autorepair",
+        "solar_shielding",
+        "auxiliarythrusters"
+    ],
+    "sModdedBuiltIns": [],
+    "variantId": "diableavionics_falcon_spam_hound_luddic_path",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 001": "chaingun"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 002": "lightdualmg"
+            }
+        }
+    ],
+    "wings": [],
+    "tags": [
+        "ship_recoverable"
+    ],
+    "suppressedMods": [
+        "ill_advised"
+    ]
+}
