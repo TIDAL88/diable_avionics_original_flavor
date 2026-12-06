@@ -14,6 +14,7 @@ import data.scripts.prototype.Diableavionics_prototypeState;
 import data.scripts.prototype.Diableavionics_prototypeTracerSubsystem;
 import data.scripts.util.MiscUtilsKt;
 import org.lwjgl.input.Keyboard;
+import org.lwjgl.input.Mouse;
 import org.lwjgl.util.vector.Vector2f;
 import org.magiclib.subsystems.MagicSubsystemsManager;
 import org.magiclib.util.MagicIncompatibleHullmods;
@@ -46,7 +47,6 @@ public class DiableAvionicsPrototype_core extends BaseHullMod {
     private static final String RUNTIME_KEY = "diableavionics_prototype_coreRuntime";
     private static final String COUNTERMEASURES_SLOT = "COUNTERMEASURES";
 
-    private static final int BOOST_KEY = Keyboard.KEY_W;
     private static final int RECALL_KEY = Keyboard.KEY_T;
     private static final float DOUBLE_TAP_WINDOW = 0.25f;
 
@@ -94,6 +94,8 @@ public class DiableAvionicsPrototype_core extends BaseHullMod {
         float boostCooldown = 0f;
         boolean droneWasAlive = false;
         boolean droneWasOverloaded = false;
+        int boostForward = 0;
+        int boostLeft = 0;
     }
 
     @Override
@@ -171,7 +173,7 @@ public class DiableAvionicsPrototype_core extends BaseHullMod {
         }
 
         float now = engine.getTotalElapsedTime(false);
-        if (rt.boostTap.poll(Keyboard.isKeyDown(BOOST_KEY), now)) {
+        if (rt.boostTap.poll(Mouse.isButtonDown(1), now)) {
             tryStartBoost(ship, rt);
         }
         if (rt.recallTap.poll(Keyboard.isKeyDown(RECALL_KEY), now)) {
@@ -211,8 +213,8 @@ public class DiableAvionicsPrototype_core extends BaseHullMod {
             float level = Math.max(0f, rt.boostRemaining / BOOST_DURATION);
             stats.getMaxSpeed().modifyFlat(BOOST_ID, BOOST_SPEED_BONUS * level);
             stats.getAcceleration().modifyFlat(BOOST_ID, BOOST_ACCEL_BONUS * level);
-            ship.giveCommand(ShipCommand.ACCELERATE, new Vector2f(0f, 1f), -1);
-            ship.getEngineController().extendFlame(BOOST_ID, 1.5f * level, 0.5f * level, 1f * level);
+            steerBoost(ship, rt);
+            ship.getEngineController().extendFlame(BOOST_ID, 1.5f * level, 0.5f * level, level);
             Diableavionics_prototypeState.setQuickBoosting(ship, true);
         } else if (Diableavionics_prototypeState.isQuickBoosting(ship)) {
             stats.getMaxSpeed().unmodify(BOOST_ID);
@@ -230,9 +232,31 @@ public class DiableAvionicsPrototype_core extends BaseHullMod {
         rt.boostRemaining = BOOST_DURATION;
         rt.boostCooldown = BOOST_COOLDOWN;
 
-        double rad = Math.toRadians(ship.getFacing());
-        ship.getVelocity().x += (float) Math.cos(rad) * BOOST_IMPULSE;
-        ship.getVelocity().y += (float) Math.sin(rad) * BOOST_IMPULSE;
+        rt.boostForward = axis(Keyboard.KEY_W, Keyboard.KEY_S);
+        rt.boostLeft = axis(Keyboard.KEY_A, Keyboard.KEY_D) + axis(Keyboard.KEY_Q, Keyboard.KEY_E);
+        rt.boostLeft = Integer.signum(rt.boostLeft);
+        if (rt.boostForward == 0 && rt.boostLeft == 0) rt.boostForward = 1;
+
+        double forward = Math.toRadians(ship.getFacing());
+        double left = Math.toRadians(ship.getFacing() + 90f);
+        Vector2f direction = new Vector2f(
+                (float) (Math.cos(forward) * rt.boostForward + Math.cos(left) * rt.boostLeft),
+                (float) (Math.sin(forward) * rt.boostForward + Math.sin(left) * rt.boostLeft)
+        );
+        direction.normalise();
+        direction.scale(BOOST_IMPULSE);
+        Vector2f.add(ship.getVelocity(), direction, ship.getVelocity());
+    }
+
+    private static int axis(int positiveKey, int negativeKey) {
+        return (Keyboard.isKeyDown(positiveKey) ? 1 : 0) - (Keyboard.isKeyDown(negativeKey) ? 1 : 0);
+    }
+
+    private static void steerBoost(ShipAPI ship, Runtime rt) {
+        if (rt.boostForward > 0) ship.giveCommand(ShipCommand.ACCELERATE, null, 0);
+        if (rt.boostForward < 0) ship.giveCommand(ShipCommand.ACCELERATE_BACKWARDS, null, 0);
+        if (rt.boostLeft > 0) ship.giveCommand(ShipCommand.STRAFE_LEFT, null, 0);
+        if (rt.boostLeft < 0) ship.giveCommand(ShipCommand.STRAFE_RIGHT, null, 0);
     }
 
     private void fireCountermeasures(ShipAPI ship, CombatEngineAPI engine) {
