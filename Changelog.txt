@@ -10,6 +10,7 @@ Bounties
 
 General Bugfixing
 * Fixed the Virtuous's left-hand Excision recoil to swing opposite to the right-hand rifle
+* Fixed the Gulf appearing in ship markets and custom production contracts
 
 QOL
 * The Last Line now has a permanent campaign exclamation marker
