@@ -1,7 +1,10 @@
 package data.hullmods;
 
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.CampaignUIAPI;
 import com.fs.starfarer.api.campaign.CargoStackAPI;
+import com.fs.starfarer.api.campaign.CoreUITabId;
+import com.fs.starfarer.api.campaign.SectorAPI;
 import com.fs.starfarer.api.combat.BaseHullMod;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
@@ -228,6 +231,11 @@ public class DiableAvionicsVirtuous_system extends BaseHullMod {
         }
 
         if (needSync) {
+            SectorAPI sector = Global.getSector();
+            CampaignUIAPI ui = sector == null ? null : sector.getCampaignUI();
+            // Cargo renders blueprint previews through this same hullmod.
+            if (ui == null || ui.getCurrentCoreTab() != CoreUITabId.REFIT) return;
+
             FleetMemberAPI member = stats.getFleetMember();
             REFRESHING_REFIT.set(true);
             try {
