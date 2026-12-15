@@ -3,6 +3,7 @@
   "skinHullId": "diableavionics_IBBgulf_carrier",
   "hullName": "Gulf",
   "descriptionId": "diableavionics_IBBgulf",
+  "tags": ["restricted", "codex_unlockable", "no_dealer", "no_sell"],
   "systemId":"diableavionics_fluxredirection",
   "builtInMods":[
       "diableavionics_subsystem_wanzerdisruption"

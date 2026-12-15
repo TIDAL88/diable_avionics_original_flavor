@@ -3,6 +3,7 @@ package data.hullmods;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.BaseHullMod;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
+import com.fs.starfarer.api.combat.CombatUIAPI;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShieldAPI.ShieldType;
 import com.fs.starfarer.api.combat.ShipAPI;
@@ -10,6 +11,7 @@ import com.fs.starfarer.api.combat.ShipAPI.HullSize;
 import com.fs.starfarer.api.combat.ShipCommand;
 import com.fs.starfarer.api.combat.WeaponAPI;
 import data.scripts.prototype.Diableavionics_prototypeDroneSubsystem;
+import data.scripts.prototype.Diableavionics_prototypeShotguns;
 import data.scripts.prototype.Diableavionics_prototypeState;
 import data.scripts.prototype.Diableavionics_prototypeTracerSubsystem;
 import data.scripts.util.MiscUtilsKt;
@@ -88,8 +90,8 @@ public class DiableAvionicsPrototype_core extends BaseHullMod {
     }
 
     private static final class Runtime {
-        final DoubleTap boostTap = new DoubleTap();
         final DoubleTap recallTap = new DoubleTap();
+        boolean boostButtonDown = false;
         float boostRemaining = 0f;
         float boostCooldown = 0f;
         boolean droneWasAlive = false;
@@ -140,7 +142,7 @@ public class DiableAvionicsPrototype_core extends BaseHullMod {
         if (engine == null || engine.isPaused()) return;
         if (!ship.isAlive() || ship.isHulk()) return;
 
-        Runtime rt = runtime(ship);
+        Runtime rt = runtime(ship, engine);
 
         pollKeys(ship, engine, rt);
         trackDrone(ship, rt);
@@ -152,7 +154,7 @@ public class DiableAvionicsPrototype_core extends BaseHullMod {
         }
     }
 
-    private static Runtime runtime(ShipAPI ship) {
+    private static Runtime runtime(ShipAPI ship, CombatEngineAPI engine) {
         Object stored = ship.getCustomData().get(RUNTIME_KEY);
         if (stored instanceof Runtime) return (Runtime) stored;
 
@@ -161,19 +163,25 @@ public class DiableAvionicsPrototype_core extends BaseHullMod {
         ship.setShield(ShieldType.NONE, 0f, 1f, 1f);
         MagicSubsystemsManager.addSubsystemToShip(ship, new Diableavionics_prototypeDroneSubsystem(ship));
         MagicSubsystemsManager.addSubsystemToShip(ship, new Diableavionics_prototypeTracerSubsystem(ship));
+        Diableavionics_prototypeShotguns.install(ship, engine);
         return created;
     }
 
     private void pollKeys(ShipAPI ship, CombatEngineAPI engine, Runtime rt) {
-        boolean piloted = engine.getPlayerShip() == ship && engine.isUIAutopilotOn();
+        CombatUIAPI ui = engine.getCombatUI();
+        boolean piloted = engine.getPlayerShip() == ship && ui != null && !ui.isAutopilotOn()
+                && !ui.isShowingCommandUI() && !ui.isShowingDeploymentDialog() && !engine.isUIShowingDialog()
+                && !ui.isDisablePlayerShipControlOneFrame();
+        boolean boostButtonDown = Mouse.isCreated() && Mouse.isButtonDown(1);
+        boolean boostPressed = boostButtonDown && !rt.boostButtonDown;
+        rt.boostButtonDown = boostButtonDown;
         if (!piloted) {
-            rt.boostTap.clear();
             rt.recallTap.clear();
             return;
         }
 
         float now = engine.getTotalElapsedTime(false);
-        if (rt.boostTap.poll(Mouse.isButtonDown(1), now)) {
+        if (boostPressed) {
             tryStartBoost(ship, rt);
         }
         if (rt.recallTap.poll(Keyboard.isKeyDown(RECALL_KEY), now)) {

@@ -1,0 +1,17 @@
+{
+  "id": "diableavionics_prototype_shotgun_punch_shot",
+  "specClass": "projectile",
+  "onHitEffect": "data.scripts.weapons.Diableavionics_virtuous_shotgunHit",
+  "spawnType": "BALLISTIC_AS_BEAM",
+  "collisionClass": "RAY",
+  "collisionClassByFighter": "RAY_FIGHTER",
+  "hitGlowRadius": 35,
+  "length": 45,
+  "width": 18,
+  "fadeTime": 0.015,
+  "fringeColor": [230, 120, 255, 220],
+  "coreColor": [255, 230, 255, 255],
+  "glowRadius": 32,
+  "glowColor": [230, 90, 255, 160],
+  "bulletSprite": "graphics/missiles/shell_small_yellow.png"
+}

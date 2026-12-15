@@ -1,0 +1,19 @@
+{
+    "id": "diableavionics_artassault_pd_shot",
+    "specClass": "projectile",
+    "spawnType": "BALLISTIC_AS_BEAM",
+    "collisionClass": "RAY",
+    "collisionClassByFighter": "RAY_FIGHTER",
+    "length": 75.0,
+    "hitGlowRadius": 25,
+    "width": 4,
+    "fadeTime": 0.375235,
+    "fringeColor": [200, 50, 20, 125],
+    "coreColor": [255, 255, 255, 255],
+    "glowRadius": 10,
+    "glowColor": [200, 100, 0, 25],
+    "bulletSprite": "graphics/missiles/shell_hephag.png",
+    "textureType": "ROUGH",
+    "textureScrollSpeed": 5,
+    "pixelsPerTexel": 1.0
+}

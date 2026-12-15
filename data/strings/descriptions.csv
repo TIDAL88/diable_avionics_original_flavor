@@ -442,6 +442,8 @@ diableavionics_artassault,WEAPON,"A quick-bursting revolver cannon that fires hi
 
 The M66 ""Artassault"" revolver cannon is a specialized assault weapon made for hit and run tactics. With five plasma cartridges at the ready, the Artassault is nearly guaranteed to deliver a harsh message to pirates and civilians alike. To prevent wear, the gun is liquid-cooled using the recoil itself to circulate the refrigerating fluid inside a micro-tubes jacket sandwiched between the inner thin carbide barrel and the outer aluminium structural tube.",Assault,,
 ,,,,,
+diableavionics_artassault_pd,WEAPON,"A twin cannon adapted from the Artdeux for point defense. It replaces the original high-caliber, high-explosive shells with proximity-fused fragmentation rounds that burst near enemy strike craft. A larger magazine sustains fire through repeated attack runs.",Point Defense,,
+,,,,,
 diableavionics_artdeux,WEAPON,"A twin belt-fed cannon with overwhelming fire rate and decent range. This device offers a unique option to capitalize on any opening with supreme prejudice, if given enough margin in the flux grid capacity to properly deploy its full damage potential.
 
 The M266 ""Artdeux"" uses the same ammunition from the M66 ""Artassault"" revolver cannon, this time assembled in belts to increase the burst size significantly. The elongated barrels give it a significantly higher range and accuracy, albeit with slightly less punch per hit due to thermal limitations. The overwhelming impact of the Artdeux doubles as a potent psychological tool: it can drive enemy captains to fight too cautiously, giving up the initiative with deadly outcomes.",Assault,,

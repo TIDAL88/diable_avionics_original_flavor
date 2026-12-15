@@ -4,6 +4,7 @@ diableavionics_ibis_shot,projectile,25,0.25,0.1,"[10,189,255]",,,,,,25,0.25,0.1,
 diableavionics_recson_shot,projectile,100,0.3,0.3,"[255,75,75]",,100,0.3,0.75,"[255,210,40]",100,0.35,0.15,"[255,220,100]",,1,TRUE
 diableavionics_artassault_shot,projectile,80,0.25,0.2,"[255,150,80]",,100,0.35,0.75,"[255,180,125]",85,0.2,0.15,"[255,200,100]",,1,TRUE
 diableavionics_artdeux_shot,projectile,80,0.25,0.2,"[255,150,80]",,100,0.35,0.75,"[255,180,125]",85,0.2,0.15,"[255,200,100]",,1,TRUE
+diableavionics_artassault_pd_shot,projectile,80,0.25,0.2,"[255,150,80]",,100,0.35,0.75,"[255,180,125]",85,0.2,0.15,"[255,200,100]",,1,TRUE
 ,,,,,,,,,,,,,,,,,
 diableavionics_grave_shot,projectile,90,0.3,0.2,"[255,210,155]",,120,0.3,0.75,"[255,210,155]",90,0.25,0.15,"[255,210,155]",,1,TRUE
 diableavionics_glowtusk_shot,projectile,130,0.4,0.2,"[255,120,60]",,175,0.5,0.75,"[255,120,60]",150,0.3,0.2,"[255,120,60]",,1,TRUE
