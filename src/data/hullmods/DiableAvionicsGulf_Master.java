@@ -21,7 +21,6 @@ public class DiableAvionicsGulf_Master extends BaseHullMod {
     private static final String TOGGLE_HULLMOD = "gulf_deep_strike";
     private static final String WANZER_GANTRY = "diableavionics_universaldecksExtra";
     private static final String WANZER_DISRUPTION = "diableavionics_subsystem_wanzerdisruption";
-    private static final SectorAPI sector = Global.getSector();
     @Override
     public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) {
         ShipVariantAPI variant = stats.getVariant();
