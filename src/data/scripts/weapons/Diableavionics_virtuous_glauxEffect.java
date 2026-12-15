@@ -16,18 +16,13 @@ import java.util.List;
 import org.lazywizard.lazylib.FastTrig;
 import org.lazywizard.lazylib.MathUtils;
 import org.lazywizard.lazylib.VectorUtils;
-import org.lwjgl.util.vector.ReadableVector2f;
 import org.lwjgl.util.vector.Vector2f;
 import org.magiclib.util.MagicRender;
 
 public class Diableavionics_virtuous_glauxEffect implements BeamEffectPlugin {
     private boolean hasFired = false;
-    private float random = 1.0F;
-    private final float WIDTH = 25.0F;
-    private final float PARTICLES = 5.0F;
     private final IntervalUtil timer = new IntervalUtil(0.1F, 0.1F);
-    private final String id = "diableavionics_zephyr_firing";
-    private final List<Vector2f> PODS = new ArrayList();
+    private final List<Vector2f> PODS = new ArrayList<>();
 
     public Diableavionics_virtuous_glauxEffect() {
         this.PODS.add(new Vector2f(17.5F, 25.5F));
@@ -55,7 +50,7 @@ public class Diableavionics_virtuous_glauxEffect implements BeamEffectPlugin {
                     if (MagicRender.screenCheck(0.1F, start)) {
                         WeaponAPI weapon = beam.getWeapon();
                         ShipAPI ship = beam.getSource();
-                        Vector2f loc = new Vector2f((ReadableVector2f)this.PODS.get(MathUtils.getRandomNumberInRange(0, 2)));
+                        Vector2f loc = new Vector2f(this.PODS.get(MathUtils.getRandomNumberInRange(0, 2)));
                         VectorUtils.rotate(loc, weapon.getCurrAngle());
                         Vector2f.add(loc, weapon.getLocation(), loc);
                         loc = MathUtils.getRandomPointInCircle(loc, 5.0F);
@@ -76,8 +71,9 @@ public class Diableavionics_virtuous_glauxEffect implements BeamEffectPlugin {
                     }
                 }
 
-                float theWidth = 25.0F * Math.min(1.0F, (float)FastTrig.cos((double)(56.548668F * Math.min(this.timer.getElapsed(), 0.05F))) + 1.0F);
-                beam.setWidth(this.random * theWidth);
+                float theWidth = 25.0F * Math.min(1.0F, (float)FastTrig.cos(56.548668F * Math.min(this.timer.getElapsed(), 0.05F)) + 1.0F);
+                float random = 1.0F;
+                beam.setWidth(random * theWidth);
                 if (!this.hasFired) {
                     this.hasFired = true;
                     Global.getSoundPlayer().playSound("diableavionics_zephyr_firing", 0.6F + 0.20F * (float)Math.random(), 3.0F, start, beam.getSource().getVelocity());

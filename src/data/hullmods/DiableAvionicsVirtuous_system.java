@@ -24,13 +24,8 @@ import static data.scripts.util.Diableavionics_stringsManager.txt;
 
 public class DiableAvionicsVirtuous_system extends BaseHullMod {
     private static final ThreadLocal<Boolean> REFRESHING_REFIT = ThreadLocal.withInitial(() -> false);
-
-    private final Set<String> BLOCKED_HULLMODS = new HashSet<>();
-
-    {
-        // These hullmods will automatically be removed
-        // This prevents unexplained hullmod blocking
-        BLOCKED_HULLMODS.add("safetyoverrides");
+    static {
+        MagicIncompatibleHullmods.addIncompatibility("safetyoverrides","diableavionics_virtuousMasterHullmod");
     }
 
     private final Map<String, Integer> SWITCH_SYSTEM_TO = new HashMap<>();
@@ -79,10 +74,6 @@ public class DiableAvionicsVirtuous_system extends BaseHullMod {
         SWITCH_HEAD.put(2, "diableavionics_virtuous_headC");
         SWITCH_HEAD.put(3, "diableavionics_virtuous_headD");
     }
-
-    private final String leftslotID = "LEFT";
-    private final String rightslotID = "RIGHT";
-    private final String headslotID = "HEAD";
 
     @Override
     public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) {
@@ -163,6 +154,7 @@ public class DiableAvionicsVirtuous_system extends BaseHullMod {
         //remove the weapons to change and swap the hullmod for the next fire mode
         if (switchLoadoutLeft) {
             String switchWeaponTo = WEAPON_LIST.get(0) + LEFT;
+            String leftslotID = "LEFT";
             for (int i = 0; i < WEAPON_LIST.size(); i++) {
                 String weaponPrefix = WEAPON_LIST.get(i);
                 if (stats.getVariant().getWeaponId(leftslotID) != null && stats.getVariant().getWeaponId(leftslotID).startsWith(weaponPrefix)) {
@@ -183,6 +175,7 @@ public class DiableAvionicsVirtuous_system extends BaseHullMod {
         //remove the weapons to change and swap the hullmod for the next fire mode
         if (switchLoadoutRight) {
             String switchWeaponTo = WEAPON_LIST.get(0) + RIGHT;
+            String rightslotID = "RIGHT";
             for (int i = 0; i < WEAPON_LIST.size(); i++) {
                 String weaponPrefix = WEAPON_LIST.get(i);
                 if (stats.getVariant().getWeaponId(rightslotID) != null && stats.getVariant().getWeaponId(rightslotID).startsWith(weaponPrefix)) {
@@ -212,6 +205,7 @@ public class DiableAvionicsVirtuous_system extends BaseHullMod {
         //remove the weapons to change and swap the hullmod for the next fire mode
         if (switchHead) {
             int switchHeadTo = 0;
+            String headslotID = "HEAD";
             if (stats.getVariant().getWeaponId(headslotID) != null) {
                 switchHeadTo = SWITCH_HEAD_TO.get(stats.getVariant().getWeaponId(headslotID));
             }
@@ -249,22 +243,12 @@ public class DiableAvionicsVirtuous_system extends BaseHullMod {
     @Override
     public void applyEffectsAfterShipCreation(ShipAPI ship, String id) {
 
-        //blocked hullmods
-        for (String tmp : BLOCKED_HULLMODS) {
-            if (ship.getVariant().getHullMods().contains(tmp)) {
-                MagicIncompatibleHullmods.removeHullmodWithWarning(ship.getVariant(), tmp, "diableavionics_virtuousMasterHullmod");
-            }
-        }
-
         if (ship.getOriginalOwner() < 0) {
-            //undo fix for weapons put in cargo
-            if (Global.getSector() != null &&
-                    Global.getSector().getPlayerFleet() != null &&
-                    Global.getSector().getPlayerFleet().getCargo() != null &&
-                    Global.getSector().getPlayerFleet().getCargo().getStacksCopy() != null &&
-                    !Global.getSector().getPlayerFleet().getCargo().getStacksCopy().isEmpty()) {
-
-                for (CargoStackAPI s : Global.getSector().getPlayerFleet().getCargo().getStacksCopy()) {
+            var sector = Global.getSector();
+            var playerFleet = sector.getPlayerFleet();
+            if (playerFleet != null && playerFleet.getCargo() != null){
+                var cargo = playerFleet.getCargo().getStacksCopy();
+                for (CargoStackAPI s: cargo){
                     if (s.isWeaponStack() && s.getWeaponSpecIfWeapon().getWeaponId().startsWith("diableavionics_virtuous")) {
                         Global.getSector().getPlayerFleet().getCargo().removeStack(s);
                     }

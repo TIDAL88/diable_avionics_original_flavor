@@ -1,6 +1,8 @@
 package data.hullmods;
 
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.CoreUITabId;
+import com.fs.starfarer.api.campaign.SectorAPI;
 import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.combat.ShipAPI.HullSize;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
@@ -19,6 +21,7 @@ public class DiableAvionicsGulf_Master extends BaseHullMod {
     private static final String TOGGLE_HULLMOD = "gulf_deep_strike";
     private static final String WANZER_GANTRY = "diableavionics_universaldecksExtra";
     private static final String WANZER_DISRUPTION = "diableavionics_subsystem_wanzerdisruption";
+    private static final SectorAPI sector = Global.getSector();
     @Override
     public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) {
         ShipVariantAPI variant = stats.getVariant();
@@ -94,7 +97,10 @@ public class DiableAvionicsGulf_Master extends BaseHullMod {
             }
         }
         if(needSync) {
-            needSync = false;
+            if (Global.getSector() != null){
+                var ui = Global.getSector().getCampaignUI();
+                if (ui != null && ui.getCurrentCoreTab() != CoreUITabId.REFIT) return;
+            }
             FleetMemberAPI member = stats.getFleetMember();
             MiscUtilsKt.syncVariant(member,true);
         }
