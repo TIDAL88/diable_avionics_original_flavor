@@ -12,10 +12,10 @@ fun syncVariant(member: FleetMemberAPI?, rebuild: Boolean) {
     val refit = coreUI?.let { ReflectionUtils.invoke(it, "getCurrentTab") }
     val variantPanel = refit?.let { ReflectionUtils.invoke(it, "getRefitPanel") }
     if (rebuild) {
-        val index = variantPanel?.let { ReflectionUtils.invoke(it, "getFleetMemberIndex") } as Int
-        variantPanel.let { ReflectionUtils.invoke(it, "setForceSetMemberNextCall", true) }
-        variantPanel.let { ReflectionUtils.invoke(it, "setFleetMember", member, index, 90.0f) }
-        variantPanel.let { ReflectionUtils.invoke(it, "recreateUI") }
+        val index = variantPanel?.let { ReflectionUtils.invoke(it, "getFleetMemberIndex") } as? Int
+        variantPanel?.let { ReflectionUtils.invoke(it, "setForceSetMemberNextCall", true) }
+        variantPanel?.let { ReflectionUtils.invoke(it, "setFleetMember", member, index, 90.0f) }
+        variantPanel?.let { ReflectionUtils.invoke(it, "recreateUI") }
     } else {
         variantPanel?.let { ReflectionUtils.invoke(it, "syncWithCurrentVariant") }
     }
