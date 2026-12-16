@@ -1,6 +1,8 @@
 package data.hullmods;
 
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.CoreUITabId;
+import com.fs.starfarer.api.campaign.SectorAPI;
 import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.combat.ShipAPI.HullSize;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
@@ -94,7 +96,10 @@ public class DiableAvionicsGulf_Master extends BaseHullMod {
             }
         }
         if(needSync) {
-            needSync = false;
+            if (Global.getSector() != null){
+                var ui = Global.getSector().getCampaignUI();
+                if (ui != null && ui.getCurrentCoreTab() != CoreUITabId.REFIT) return;
+            }
             FleetMemberAPI member = stats.getFleetMember();
             MiscUtilsKt.syncVariant(member,true);
         }
