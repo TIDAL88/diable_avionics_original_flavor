@@ -6,9 +6,9 @@
     "hullId": "diableavionics_vapor",
     "hullMods": [
         "diableavionics_cramped",
+        "frontemitter",
         "ML_skinSwap",
         "extendedshieldemitter",
-        "frontemitter",
         "advancedoptics",
         "hardenedshieldemitter"
     ],
@@ -45,13 +45,12 @@
             "autofire": false,
             "mode": "LINKED",
             "weapons": {
-                "WS0002": "diableavionics_glaux"
+                "WS0002": "diableavionics_lazyhorn"
             }
         }
     ],
     "wings": [],
     "tags": [
-        "abyss_diable_afterimage_last_red",
-        "ML_paintjob-diableavionics_battlehardened_vapor"
+        "ML_paintjob-diableavionics_battleworn_vapor"
     ]
 }

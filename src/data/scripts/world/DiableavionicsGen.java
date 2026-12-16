@@ -25,11 +25,19 @@ import data.scripts.world.systems.Diableavionics_blackSite;
 import data.scripts.world.systems.Diableavionics_fob;
 import data.scripts.world.systems.Diableavionics_outerTerminus;
 import data.scripts.world.systems.Diableavionics_stagging;
+import data.scripts.campaign.signallost.DiableSignalLostFleetFactory;
+import org.magiclib.bounty.ActiveBounty;
+import org.magiclib.bounty.MagicBountyCoordinator;
+import org.magiclib.bounty.MagicBountySpec;
 import org.magiclib.util.MagicCampaign;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static data.scripts.util.Diableavionics_stringsManager.txt;
 
 public class DiableavionicsGen implements SectorGeneratorPlugin {
+    private static final String SIGNAL_LOST_SPAWNED = "$da_signal_lost_spawned";
     private static final String LUNALIB_ID = "lunalib";
     private static final String VIRTUOUS_CLAIMED_MEMKEY =
             "$da_lastline_virtuous_claimed";
@@ -331,6 +339,77 @@ public class DiableavionicsGen implements SectorGeneratorPlugin {
             // LunaLib is optional; the revamped handmade fleet is the default.
             return false;
         }
+    }
+
+    public static void spawnSignalLost() {
+        StarSystemAPI system = Global.getSector().getStarSystem(Diableavionics_blackSite.SYSTEM_ID);
+        MemoryAPI memory = Global.getSector().getMemoryWithoutUpdate();
+        if (system == null) return;
+        SectorEntityToken gate = system.getEntityById(Diableavionics_blackSite.RUPTURED_GATE_ID);
+        if (gate == null) return;
+        if (memory.getBoolean(SIGNAL_LOST_SPAWNED)) {
+            for (CampaignFleetAPI fleet : system.getFleets()) {
+                if (fleet.getMemoryWithoutUpdate().getBoolean(DiableSignalLostFleetFactory.FLEET_KEY)) {
+                    guardRupturedGate(fleet, gate);
+                    return;
+                }
+            }
+            return;
+        }
+
+        MagicBountyCoordinator coordinator = MagicBountyCoordinator.getInstance();
+        ActiveBounty active = coordinator == null ? null : coordinator.getActiveBounty(DiableSignalLostFleetFactory.BOUNTY_ID);
+        CampaignFleetAPI fleet;
+        if (active != null) {
+            // Keep the original fleet object referenced by intel in pre-patrol saves.
+            if (active.getStage() != ActiveBounty.Stage.Accepted
+                    && active.getStage() != ActiveBounty.Stage.NotAccepted) return;
+            fleet = active.getFleet();
+            if (active.getStage() == ActiveBounty.Stage.Accepted && !fleet.isAlive()) return;
+            MagicBountySpec saved = active.getSpec();
+            saved.existing_target_memkey = DiableSignalLostFleetFactory.FLEET_KEY;
+            saved.fleet_memory_flags = new ArrayList<>(List.of("$noRepImpact"));
+            saved.job_pick_script = null;
+            saved.fleet_behavior = FleetAssignment.ORBIT_PASSIVE;
+            if (active.getStage() == ActiveBounty.Stage.NotAccepted
+                    && !DiableSignalLostFleetFactory.configureOfficers(fleet, saved)) return;
+        } else {
+            if (memory.contains("$" + DiableSignalLostFleetFactory.BOUNTY_ID)) return;
+            fleet = DiableSignalLostFleetFactory.createFleet();
+            if (fleet == null) return;
+        }
+
+        MemoryAPI flags = fleet.getMemoryWithoutUpdate();
+        flags.set(DiableSignalLostFleetFactory.FLEET_KEY, true);
+        flags.unset(MemFlags.MEMORY_KEY_MAKE_AGGRESSIVE);
+        flags.unset(MemFlags.MEMORY_KEY_MAKE_HOSTILE);
+        flags.unset(MemFlags.MEMORY_KEY_IGNORE_PLAYER_COMMS);
+        flags.unset(MemFlags.FLEET_DO_NOT_IGNORE_PLAYER);
+        Misc.makeNonHostileToFaction(fleet, Global.getSector().getPlayerFaction().getId(), Float.MAX_VALUE);
+        flags.set(MemFlags.MEMORY_KEY_MAKE_NON_AGGRESSIVE, true);
+        flags.set(MemFlags.FLEET_IGNORES_OTHER_FLEETS, true);
+        flags.set(MemFlags.FLEET_IGNORED_BY_OTHER_FLEETS, true);
+        flags.set(MemFlags.MEMORY_KEY_NO_JUMP, true);
+        flags.set(MemFlags.MEMORY_KEY_NO_REP_IMPACT, true);
+        flags.set(MemFlags.FLEET_FIGHT_TO_THE_LAST, true);
+        fleet.setNoAutoDespawn(true);
+        if (fleet.getContainingLocation() != system) {
+            if (fleet.getContainingLocation() != null) fleet.getContainingLocation().removeEntity(fleet);
+            system.addEntity(fleet);
+            fleet.setLocation(gate.getLocation().x, gate.getLocation().y);
+        }
+        guardRupturedGate(fleet, gate);
+        memory.set(SIGNAL_LOST_SPAWNED, true);
+    }
+
+    private static void guardRupturedGate(CampaignFleetAPI fleet, SectorEntityToken gate) {
+        var assignment = fleet.getCurrentAssignment();
+        if (assignment != null && assignment.getAssignment() == FleetAssignment.ORBIT_PASSIVE
+                && assignment.getTarget() == gate) return;
+
+        fleet.getMemoryWithoutUpdate().unset(MemFlags.FLEET_PATROL_DISTANCE);
+        fleet.clearAssignments();
+        fleet.addAssignment(FleetAssignment.ORBIT_PASSIVE, gate, Float.MAX_VALUE, "Guarding the Ruptured Gate");
     }
 
     public static void spawnGulf() {

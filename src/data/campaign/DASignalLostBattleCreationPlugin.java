@@ -9,16 +9,17 @@ import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import com.fs.starfarer.api.impl.combat.BattleCreationPluginImpl;
 import com.fs.starfarer.api.mission.MissionDefinitionAPI;
-import data.campaign.rulecmd.DASignalLost;
+import data.scripts.campaign.signallost.DiableSignalLostFleetFactory;
 import data.scripts.campaign.gulf.DiableGulfPart2Music;
 import org.magiclib.bounty.ActiveBounty;
 import org.magiclib.bounty.MagicBountyCoordinator;
 
 public final class DASignalLostBattleCreationPlugin extends BattleCreationPluginImpl {
     static boolean isBountyFleet(CampaignFleetAPI fleet) {
+        if (fleet.getMemoryWithoutUpdate().getBoolean(DiableSignalLostFleetFactory.FLEET_KEY)) return true;
         MagicBountyCoordinator coordinator = MagicBountyCoordinator.getInstance();
         if (coordinator == null) return false;
-        ActiveBounty bounty = coordinator.getActiveBounty(DASignalLost.BOUNTY_ID);
+        ActiveBounty bounty = coordinator.getActiveBounty(DiableSignalLostFleetFactory.BOUNTY_ID);
         return bounty != null && bounty.getStage() == ActiveBounty.Stage.Accepted && bounty.getFleet() == fleet;
     }
 

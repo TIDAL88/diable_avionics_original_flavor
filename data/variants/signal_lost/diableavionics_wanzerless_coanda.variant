@@ -1,7 +1,7 @@
 {
     "displayName": "Timeworn",
-    "fluxCapacitors": 15,
-    "fluxVents": 11,
+    "fluxCapacitors": 16,
+    "fluxVents": 8,
     "goalVariant": false,
     "hullId": "diableavionics_coanda",
     "hullMods": [
@@ -10,20 +10,19 @@
         "targetingunit",
         "abyss_diable_afterimage_suite",
         "abyss_diable_afterimage_mode_blue",
-        "hardenedshieldemitter",
+        "turretgyros",
         "eccm",
         "escort_package",
-        "ML_skinSwap"
+        "hardenedshieldemitter"
     ],
     "permaMods": [
-        "escort_package",
         "eccm",
-        "hardenedshieldemitter",
-        "ML_skinSwap"
+        "escort_package",
+        "hardenedshieldemitter"
     ],
     "sMods": [
-        "escort_package",
         "eccm",
+        "escort_package",
         "hardenedshieldemitter"
     ],
     "sModdedBuiltIns": [],
@@ -44,20 +43,26 @@
             }
         },
         {
-            "autofire": true,
-            "mode": "LINKED",
+            "autofire": false,
+            "mode": "ALTERNATING",
             "weapons": {
-                "WS0003": "diableavionics_graveac",
-                "WS0002": "diableavionics_burchel"
+                "WS0009": "diableavionics_banishsmall",
+                "WS0008": "diableavionics_banishsmall"
             }
         },
         {
             "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS0005": "diableavionics_artassault",
-                "WS0004": "diableavionics_graveac",
-                "WS0006": "diableavionics_artassault"
+                "WS0003": "diableavionics_graveac",
+                "WS0004": "diableavionics_artassault"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0005": "diableavionics_artassault"
             }
         },
         {
@@ -71,14 +76,14 @@
             "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS0009": "diableavionics_burchel",
-                "WS0008": "diableavionics_burchel"
+                "WS0011": "diableavionics_burchel",
+                "WS0002": "diableavionics_burchel",
+                "WS0006": "diableavionics_burchel"
             }
         }
     ],
     "wings": [],
     "tags": [
-        "abyss_diable_afterimage_last_blue",
-        "ML_paintjob-diableavionics_stripleles_coanda"
+        "abyss_diable_afterimage_last_blue"
     ]
 }

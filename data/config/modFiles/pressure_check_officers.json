@@ -12,7 +12,7 @@
         }
     },
     "diableavionics_wanzerless_haze": {
-        "officer_personality": "steady",
+        "officer_personality": "aggressive",
         "officer_level": 6,
         "officer_skills": {
             "gunnery_implants": 1,

@@ -111,6 +111,7 @@ public class DAModPlugin extends BaseModPlugin {
         }
         new DiableavionicsGen().generate(Global.getSector());
         setupGulfPart2();
+        DiableavionicsGen.spawnSignalLost();
         if (!haveNexerelin || SectorManager.getManager().isCorvusMode()) {
             if (!Global.getSector().getMemoryWithoutUpdate().contains(MEMKEY_INTIALIZED)) {
                 addToOngoingGame();

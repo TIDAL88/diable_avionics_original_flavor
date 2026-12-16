@@ -74,7 +74,7 @@
         "job_show_fleet": "vanilla",
         "job_show_distance": "vanilla",
         "job_difficultyDescription": "auto",
-        "job_pick_script": "DAPressureCheckPicked",
+        "existing_target_memkey": "$da_signal_lost_fleet",
 
         "target_gender": "ANY",
         "target_portrait": "graphics/da/portraits/scary.png",
@@ -94,7 +94,7 @@
             "officer_management": 1,
             "best_of_the_best": 1,
             "support_doctrine": 1,
-            "ballistic_mastery": 2,
+            "navigation": 1,
             "electronic_warfare": 1,
             "flux_regulation": 1,
             "cybernetic_augmentation": 1
@@ -116,9 +116,9 @@
         "fleet_composition_quality": 2,
         "fleet_transponder": false,
         "fleet_no_retreat": true,
-        "fleet_behavior": "AGGRESSIVE",
-        "fleet_attitude": "HOSTILE",
-        "fleet_memory_flags": ["$ignorePlayerCommRequests", "$cfai_makeAggressive", "$noRepImpact"],
+        "fleet_behavior": "PASSIVE",
+        "fleet_attitude": "NEUTRAL",
+        "fleet_memory_flags": ["$noRepImpact"],
 
         "location_entitiesID": ["diableavionics_blacksite_ruptured_gate"],
         "location_distance": "CLOSE",
