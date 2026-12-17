@@ -1,11 +1,5 @@
-# Submod compatibility
-
-We moved Diable Avionics' Java classes into new packages. That left some submods pointing to the old class names. Even one missing weapon effect can stop Starsector from starting.
-
-The wrappers in `compat/` keep those names working for now. It's a temporary fix so you have time to update your submod without having to rush out a patch the day we release.
-
 ## If you maintain a submod
 
-When you next update your mod, check your Java imports and any DA scripts you reference in your data files. For example, if your projectile uses the Uhlan effect, change its `onHitEffect` from `data.scripts.weapons.Diableavionics_uhlanEffect` to `diable.scripts.weapons.Diableavionics_uhlanEffect`.
-
-For other classes, open the matching wrapper in `compat/`. The name after `extends` is the one to use. If you changed your Java imports, rebuild your JAR against the updated `Diable.jar`.
+* We moved DA's Java classes into new packages. Temporary wrappers keep the old class names working for the submods we checked, so you have time to update without rushing out a patch on release day.
+* When you next update your submod, check your Java imports and the DA script paths in your data files. For example, the Uhlan's onHitEffect moved from data.scripts.weapons.Diableavionics_uhlanEffect to diable.scripts.weapons.Diableavionics_uhlanEffect.
+* To find the new path for another class, open its wrapper in compat/ and look for the name after "extends". If you change your imports, rebuild your JAR against the new Diable.jar.
