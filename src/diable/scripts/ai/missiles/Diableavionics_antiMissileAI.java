@@ -89,10 +89,8 @@ public class Diableavionics_antiMissileAI implements MissileAIPlugin, GuidedMiss
                 target.getLocation(),
                 target.getVelocity()
         );
-        lead.set(point);
-        if (lead.x == 0 || lead.y == 0){
-            lead.set(target.getLocation());
-        }
+        if (point == null) lead.set(target.getLocation());
+        else lead.set(point);
         //best velocity vector angle for interception
         float correctAngle = VectorUtils.getAngle(
                 missile.getLocation(),

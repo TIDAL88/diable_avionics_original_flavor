@@ -38,7 +38,8 @@ public class Diableavionics_deepStrikeAI implements MissileAIPlugin, GuidedMissi
     private final MissileAPI missile;
     private final ShipAPI launchingShip;
     private ShipAPI target;
-    private Vector2f lead = new Vector2f(), offset= new Vector2f();
+    private static final Vector2f lead = new Vector2f();
+    private static final Vector2f offset = new Vector2f();
     private boolean launch=true, rushing=false;
     private float timer=0, check=0f, lastDist=0;
     private final float MAX_SPEED;
@@ -70,7 +71,7 @@ public class Diableavionics_deepStrikeAI implements MissileAIPlugin, GuidedMissi
         //skip the AI if the game is paused, the missile is engineless or fading
         if (engine.isPaused() || missile.isFading()) {return;}
         
-        //assigning a target if there is none or it got destroyed
+        //assigning a target if there is none, or it got destroyed
         if (((target == null || target.isHulk())) ||
                 (!engine.isEntityInPlay(target) || target.getCollisionClass() == CollisionClass.NONE)){
             ShipAPI newTarget=
@@ -94,7 +95,7 @@ public class Diableavionics_deepStrikeAI implements MissileAIPlugin, GuidedMissi
             }
             
             if(target!=null){
-                offset = MathUtils.getPoint(new Vector2f(), target.getCollisionRadius()*1.5f, VectorUtils.getAngle(missile.getLocation(), target.getLocation())); 
+                offset.set(MathUtils.getPoint(null, target.getCollisionRadius()*1.5f, VectorUtils.getAngle(missile.getLocation(), target.getLocation())));
             }
             
             return;
@@ -113,16 +114,15 @@ public class Diableavionics_deepStrikeAI implements MissileAIPlugin, GuidedMissi
                             MathUtils.getDistanceSquared(missile.getLocation(), target.getLocation())/PRECISION_RANGE)
             );
             //best intercepting point
-            lead = AIUtils.getBestInterceptPoint(
+            var point = AIUtils.getBestInterceptPoint(
                     missile.getLocation(),
                     MAX_SPEED, //if eccm is intalled the point is accurate, otherwise it's placed closer to the target (almost tailchasing)
                     target.getLocation(),
                     target.getVelocity()
             );                
             //null pointer protection
-            if (lead == null) {
-                lead = target.getLocation(); 
-            }
+            if (point == null) lead.set(target.getLocation());
+            else lead.set(point);
             
             Vector2f.add(lead, offset, lead);
             
@@ -234,7 +234,7 @@ public class Diableavionics_deepStrikeAI implements MissileAIPlugin, GuidedMissi
         // Damp angular velocity if the missile aim is getting close to the targeted angle
         //////////////////////
         //     SETTINGS     //
-        //Damping of the turn speed when closing on the desired aim. The smaller the snappier.
+        //Damping of the turn speed when closing on the desired aim. The smaller, the snappier.
         float DAMPING = 0.5f;
         if (Math.abs(aimAngle) < Math.abs(missile.getAngularVelocity()) * DAMPING) {
             missile.setAngularVelocity(aimAngle / DAMPING);

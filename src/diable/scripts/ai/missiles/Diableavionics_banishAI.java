@@ -100,11 +100,8 @@ public class Diableavionics_banishAI implements MissileAIPlugin, GuidedMissileAI
                     target.getLocation(),
                     target.getVelocity()
             );
-            lead.set(point);
-            //null pointer protection
-            if (lead.x == 0 || lead.y == 0) {
-                lead.set(target.getLocation());
-            }
+            if (point == null) lead.set(target.getLocation());
+            else lead.set(point);
         }
 
         if (MISSILE.getElapsed() > DELAY && Math.abs(MathUtils.getShortestRotation(MISSILE.getFacing(), VectorUtils.getAngle(MISSILE.getLocation(), lead))) < 1) {
