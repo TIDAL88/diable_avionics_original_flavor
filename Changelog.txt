@@ -4,7 +4,7 @@ VERSION: Version 3.1.0 - WIP
 ===============================================================================
 
 Bounties
-* Added SIGNAL LOST, a Diable Avionics bounty that lets you fight the Velvet Gauntlet, an Unknown fleet that rocks a unique doctrine.
+* Added SIGNAL LOST, a Diable Avionics bounty that lets you fight The Answer, an Unknown fleet that rocks a unique doctrine.
 * Added Rise Of The Damned, with a unique Tania-armed fleet when Navarchy of Tania is enabled and Diable loadouts otherwise
 * Fixed a crash when accepting "Save the Children" from the bounty board
 
