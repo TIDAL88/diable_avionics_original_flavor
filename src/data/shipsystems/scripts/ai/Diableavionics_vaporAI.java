@@ -9,10 +9,10 @@ import org.lwjgl.util.vector.Vector2f;
 
 public class Diableavionics_vaporAI implements ShipSystemAIScript {
     private static final float REACTION_MARGIN = 0.15f;
-    private static final float MIN_UNSHIELDED_DAMAGE = 200f;
-    private static final float SHIELD_FLUX_LIMIT = 0.9f;
+    private static final float MIN_UNSHIELDED_DAMAGE = 300f;
+    private static final float SHIELD_FLUX_LIMIT = 0.95f;
     private static final float MIN_SHIELD_FLUX = 100f;
-    private static final float PURSUIT_DELAY = 2f;
+    private static final float PURSUIT_DELAY = 1.5f;
     private static final float PURSUIT_ARC = 60f;
 
     private ShipAPI ship;
