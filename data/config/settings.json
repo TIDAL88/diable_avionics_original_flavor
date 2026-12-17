@@ -3,12 +3,12 @@
     "da_suspicious_agent_contract": 1
   },
   "ruleCommandPackages":[
-    "data.campaign.rulecmd"
+    "diable.campaign.rulecmd"
   ],
   "plugins": {
-    "DiableShieldColorCombatPlugin": "data.scripts.DiableShieldColorCombatPlugin",
-    "DACarinaSentinelVisuals": "data.scripts.DACarinaSentinelVisuals",
-    "DAPFIDEngineVisuals": "data.scripts.DAPFIDEngineVisuals"
+    "DiableShieldColorCombatPlugin": "diable.scripts.vfx.DiableShieldColorCombatPlugin",
+    "DACarinaSentinelVisuals": "diable.scripts.vfx.DACarinaSentinelVisuals",
+    "DAPFIDEngineVisuals": "diable.scripts.vfx.DAPFIDEngineVisuals"
   },
   "textGreenColor":[0,255,0,255],
   "designTypeColors": {
