@@ -17,5 +17,5 @@
 	"textureType":ROUGH,
 	"textureScrollSpeed":1.0,
 	"pixelsPerTexel":1.0,
-        "everyFrameEffect":"data.scripts.weapons.Diableavionics_virtuous_temporalEffect",	
+        "everyFrameEffect":"diable.scripts.weapons.Diableavionics_virtuous_temporalEffect",
 }

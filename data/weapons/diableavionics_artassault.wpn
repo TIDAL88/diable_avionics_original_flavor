@@ -26,5 +26,5 @@
 	"projectileSpecId":"diableavionics_artassault_shot",  # projectile that will be fired
 	#"fireSoundOne":"vulcan_cannon_intro",
 	"fireSoundTwo":"diableavionics_artassault_fire",
-        "everyFrameEffect":"data.scripts.weapons.Diableavionics_artassaultFire",
+        "everyFrameEffect":"diable.scripts.weapons.Diableavionics_artassaultFire",
 }

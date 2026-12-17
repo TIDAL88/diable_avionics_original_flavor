@@ -30,5 +30,5 @@
         },
 	"projectileSpecId":"diableavionics_srab_shot",
 	"fireSoundTwo":"diableavionics_srab_firing",
-        "everyFrameEffect":"data.scripts.weapons.Diableavionics_srabFire",
+        "everyFrameEffect":"diable.scripts.weapons.Diableavionics_srabFire",
 }

@@ -2,8 +2,8 @@
 	"id":"diableavionics_slash",
 	"type":"STAT_MOD",
 	"aiType":"CUSTOM",
-	"aiScript":"data.shipsystems.scripts.ai.Diableavionics_slashAI",
-	"statsScript":"data.shipsystems.scripts.Diableavionics_slashStats",
+	"aiScript":"diable.shipsystems.scripts.ai.Diableavionics_slashAI",
+	"statsScript":"diable.scripts.systems.Diableavionics_slashStats",
 	
 	#"jitterColor":[255,255,255,255],
 	#"jitterCopies":1,

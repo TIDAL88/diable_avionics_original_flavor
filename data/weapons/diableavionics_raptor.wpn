@@ -51,5 +51,5 @@
 					   "particleColor":[62,156,202,200]},
 	"projectileSpecId":"diableavionics_ibis_shot",  # projectile that will be fired
 	"fireSoundTwo":"diableavionics_ibis_firing",
-        "everyFrameEffect":"data.scripts.weapons.Diableavionics_sprayEffect",
+        "everyFrameEffect":"diable.scripts.weapons.Diableavionics_sprayEffect",
 }

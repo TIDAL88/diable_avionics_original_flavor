@@ -27,6 +27,6 @@
 	"pixelsPerTexel":5.0,
 	"pierceSet":[PROJECTILE_FF,PROJECTILE_NO_FF,PROJECTILE_FIGHTER],
 	#"fireSoundOne":"diableavionics_glaux_firing",
-	"beamEffect":"data.scripts.weapons.Diableavionics_fastBurstsEffect",
+	"beamEffect":"diable.scripts.weapons.Diableavionics_fastBurstsEffect",
 
 }

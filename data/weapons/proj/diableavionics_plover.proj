@@ -2,7 +2,7 @@
 	"id":"diableavionics_plover",
 	"specClass":"missile",	
 	"missileType":"ROCKET",
-        "onHitEffect":"data.scripts.weapons.Diableavionics_thunderboltEffect",			
+        "onHitEffect":"diable.scripts.weapons.Diableavionics_thunderboltEffect",
 	"sprite":"graphics/da/missiles/diableavionics_plover.png",
 	"size":[7,16],	
 	"center":[3.5,7],

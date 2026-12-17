@@ -3,9 +3,9 @@
 	"type":"STAT_MOD",
 	#"aiType":"WEAPON_BOOST",
 	"aiType":"CUSTOM",
-	"aiScript":"data.shipsystems.scripts.ai.Diableavionics_dakkaAI",
+	"aiScript":"diable.shipsystems.scripts.ai.Diableavionics_dakkaAI",
 	
-	"statsScript":"data.shipsystems.scripts.Diableavionics_berserkStats",
+	"statsScript":"diable.scripts.systems.Diableavionics_berserkStats",
 	"weaponTypes":[ENERGY],
 	"weaponGlowColor":[255,50,0,55],
 

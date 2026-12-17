@@ -27,6 +27,6 @@
   "jars": [
     "jars/Diable.jar"
   ],
-  "modPlugin": "data.scripts.DAModPlugin",
+  "modPlugin": "diable.DAModPlugin",
   "originalGameVersion": "0.98a-RC8"
 }

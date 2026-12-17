@@ -31,5 +31,5 @@
 				 "particleColor":[100,100,100,200]},
 	"projectileSpecId":"diableavionics_deepStrikeM",
 	"fireSoundOne":"diableavionics_deepStrike_launch",
-        "everyFrameEffect":"data.scripts.weapons.Diableavionics_deepStrikeEffect",	
+        "everyFrameEffect":"diable.scripts.weapons.Diableavionics_deepStrikeEffect",
 }

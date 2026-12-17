@@ -27,7 +27,7 @@
 	"pixelsPerTexel":5.0,
 	"pierceSet":[PROJECTILE_FF,PROJECTILE_NO_FF,PROJECTILE_FIGHTER],
 
-	"onHitEffect":"data.scripts.weapons.BurchelOnHitEffect",
-	"beamEffect":"data.scripts.weapons.Diableavionics_fastBurstsEffect",
+	"onHitEffect":"diable.scripts.weapons.BurchelOnHitEffect",
+	"beamEffect":"diable.scripts.weapons.Diableavionics_fastBurstsEffect",
 
 }

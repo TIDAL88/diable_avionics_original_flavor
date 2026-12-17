@@ -25,5 +25,5 @@
 				 "particleColor":[155,155,155,75]},
 	"projectileSpecId":"diableavionics_booster_proj",
 	"fireSoundTwo":"bomb_bay_fire",
-        "everyFrameEffect":"data.scripts.weapons.Diableavionics_boosterEffect",
+        "everyFrameEffect":"diable.scripts.weapons.Diableavionics_boosterEffect",
 }

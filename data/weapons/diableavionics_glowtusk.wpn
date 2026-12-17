@@ -42,6 +42,6 @@
 	"autocharge":true,  # whether the weapon will continue charging and fire if the LMB is tapped instead of held
 	"projectileSpecId":"diableavionics_glowtusk_shot",  # projectile that will be fired
 	"fireSoundTwo":"diableavionics_glowtusklinear_firing",
-        #"everyFrameEffect":"data.scripts.weapons.Diableavionics_tuskAnim",
-        "everyFrameEffect":"data.scripts.weapons.Diableavionics_ravenAnim",
+        #"everyFrameEffect":"diable.scripts.weapons.Diableavionics_tuskAnim",
+        "everyFrameEffect":"diable.scripts.weapons.Diableavionics_ravenAnim",
 }

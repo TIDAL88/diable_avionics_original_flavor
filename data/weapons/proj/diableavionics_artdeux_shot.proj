@@ -30,5 +30,5 @@
 	"textureType":"ROUGH",  # now also used for "BALLISTIC_AS_BEAM", if specified
 	"textureScrollSpeed":5,
 	"pixelsPerTexel":1.0,
-	"onHitEffect":"data.scripts.weapons.Diableavionics_artdeuxHit",
+	"onHitEffect":"diable.scripts.weapons.Diableavionics_artdeuxHit",
 }

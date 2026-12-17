@@ -3,7 +3,7 @@
   "type": "STAT_MOD",
   "aiType": "DAMPER_FIELD",
 
-  "statsScript": "data.shipsystems.scripts.Diableavionics_damperWaveStats",
+  "statsScript": "diable.scripts.systems.Diableavionics_damperWaveStats",
 
   "jitterUnderColor": [ 90,255,165,155 ],
   "jitterUnderCopies": 10,

@@ -1,7 +1,7 @@
 {
   "id": "diableavionics_prototype_shotgun_punch_shot",
   "specClass": "projectile",
-  "onHitEffect": "data.scripts.weapons.Diableavionics_virtuous_shotgunHit",
+  "onHitEffect": "diable.scripts.weapons.Diableavionics_virtuous_shotgunHit",
   "spawnType": "BALLISTIC_AS_BEAM",
   "collisionClass": "RAY",
   "collisionClassByFighter": "RAY_FIGHTER",

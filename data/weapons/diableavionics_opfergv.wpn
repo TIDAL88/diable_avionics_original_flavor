@@ -50,5 +50,5 @@
 	"projectileSpecId":"diableavionics_opfer_shot",
 
 	#"fireSoundTwo":"diableavionics_opfer_fire",
-        "everyFrameEffect":"data.scripts.weapons.Diableavionics_minigunAnimation",
+        "everyFrameEffect":"diable.scripts.weapons.Diableavionics_minigunAnimation",
 }

@@ -19,5 +19,5 @@
 	"textureScrollSpeed":1.0,
 	"pixelsPerTexel":1.0,
         #"everyFrameEffect":"data.scripts.weapons.Diableavionics_armor",
-        "everyFrameEffect":"data.scripts.weapons.Diableavionics_repairs",
+        "everyFrameEffect":"diable.scripts.weapons.Diableavionics_repairs",
 }

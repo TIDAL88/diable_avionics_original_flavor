@@ -32,5 +32,5 @@
                         "sound":"explosion_flak"
                 },
         },
-	"onHitEffect":"data.scripts.weapons.Diableavionics_avalancheHit",	
+	"onHitEffect":"diable.scripts.weapons.Diableavionics_avalancheHit",
 }

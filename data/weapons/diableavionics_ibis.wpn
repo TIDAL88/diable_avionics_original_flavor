@@ -65,5 +65,5 @@
 	"projectileSpecId":"diableavionics_ibis_shot",  # projectile that will be fired
 	#"fireSoundOne":"vulcan_cannon_intro",
 	"fireSoundTwo":"diableavionics_ibis_firing",
-        #"everyFrameEffect":"data.scripts.weapons.Diableavionics_sprayEffect",
+        #"everyFrameEffect":"diable.scripts.weapons.Diableavionics_sprayEffect",
 }

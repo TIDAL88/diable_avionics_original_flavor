@@ -1,7 +1,7 @@
 {
 	"id":"diableavionics_virtuousCarbine_shot",
 	"specClass":"projectile",
-	"onHitEffect":"data.scripts.weapons.Diableavionics_harvestEffect",
+	"onHitEffect":"diable.scripts.weapons.Diableavionics_harvestEffect",
 	"spawnType":"BALLISTIC_AS_BEAM",
 	"collisionClass":"RAY",
 	"collisionClassByFighter":"RAY_FIGHTER",

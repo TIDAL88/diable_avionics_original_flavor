@@ -1,6 +1,6 @@
 {
 	"id":"diableavionics_virtuousMinigun_shot",
-        "onHitEffect":"data.scripts.weapons.Diableavionics_virtuous_minigunHit",
+        "onHitEffect":"diable.scripts.weapons.Diableavionics_virtuous_minigunHit",
 	"specClass":"projectile",
 
 	"spawnType":"BALLISTIC_AS_BEAM",

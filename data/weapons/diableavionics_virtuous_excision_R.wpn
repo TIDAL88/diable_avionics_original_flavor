@@ -24,5 +24,5 @@
   },
   "projectileSpecId": "diableavionics_virtuousSniper_shot",
   "fireSoundTwo": "diableavionics_virtuousSniper_fire",
-  "everyFrameEffect": "data.scripts.weapons.Diableavionics_virtuous_sniperEffect",
+  "everyFrameEffect": "diable.scripts.weapons.Diableavionics_virtuous_sniperEffect",
 }

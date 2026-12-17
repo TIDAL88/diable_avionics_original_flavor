@@ -3,8 +3,8 @@
 	"type":"STAT_MOD",
 	"aiType":"CUSTOM",
 
-        "aiScript":"data.shipsystems.scripts.ai.Diableavionics_longRangeAI",	
-	"statsScript":"data.shipsystems.scripts.Diableavionics_longRangeStats",
+        "aiScript":"diable.shipsystems.scripts.ai.Diableavionics_longRangeAI",
+	"statsScript":"diable.scripts.systems.Diableavionics_longRangeStats",
 	
 	"useSound":"system_targeting_feed",
 	#"loopSound":"system_targeting_feed_loop",

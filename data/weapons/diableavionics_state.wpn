@@ -1,7 +1,7 @@
 {
 	"specClass":"beam",
 	"id":"diableavionics_state",
-	"beamEffect":"data.scripts.weapons.Diableavionics_stateEffect",
+	"beamEffect":"diable.scripts.weapons.Diableavionics_stateEffect",
 	"type":"ENERGY",
 	"size":"MEDIUM",
 	"displayArcRadius":600,

@@ -22,5 +22,5 @@
 	"pierceSet":[PROJECTILE_FF,PROJECTILE_NO_FF,PROJECTILE_FIGHTER],
 	"fireSoundOne":"diableavionics_valianthead_firing",
 	"fireSoundTwo":"phase_beam_loop",
-        "everyFrameEffect":"data.scripts.weapons.Diableavionics_valiantEffect",
+        "everyFrameEffect":"diable.scripts.weapons.Diableavionics_valiantEffect",
 }

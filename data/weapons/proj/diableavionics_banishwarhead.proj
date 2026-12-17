@@ -48,5 +48,5 @@
                         "angle":180.0
                         }
                     ],
-	"onHitEffect":"data.scripts.weapons.Diableavionics_banishEffect",	
+	"onHitEffect":"diable.scripts.weapons.Diableavionics_banishEffect",
 }

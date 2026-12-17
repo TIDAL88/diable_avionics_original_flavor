@@ -1,7 +1,7 @@
 {
     "specClass":"beam",
     "id":"diableavionics_blizzaiaNocturne",
-    "beamEffect":"data.scripts.weapons.Diableavionics_nocturneEffect",
+    "beamEffect":"diable.scripts.weapons.Diableavionics_nocturneEffect",
     "type":"ENERGY",
     "size":"SMALL",
     "turretSprite":"graphics/da/ships/blizzaia/diableavionics_blizzaia_nocturne.png",

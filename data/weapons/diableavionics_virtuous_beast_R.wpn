@@ -46,5 +46,5 @@
   },
   "projectileSpecId": "diableavionics_mostro_shot",
   "fireSoundTwo": "diableavionics_mostro_firing",
-  "everyFrameEffect": "data.scripts.weapons.Diableavionics_mostroFire",
+  "everyFrameEffect": "diable.scripts.weapons.Diableavionics_mostroFire",
 }

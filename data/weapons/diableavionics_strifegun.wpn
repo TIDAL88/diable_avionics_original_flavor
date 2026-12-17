@@ -23,7 +23,7 @@
 					   "particleColor":[199,93,76,215]},
 	"projectileSpecId":"diableavionics_strifegun_shot",
 	"fireSoundTwo":"diableavionics_strifegun_firing",
-        "everyFrameEffect":"data.scripts.weapons.Diableavionics_strifeEffect",
+        "everyFrameEffect":"diable.scripts.weapons.Diableavionics_strifeEffect",
         "specialWeaponGlowWidth":10,
         "specialWeaponGlowHeight":20,
 }

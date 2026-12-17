@@ -3,7 +3,7 @@
 	"type":"SHIELD_MOD",
 	"aiType":"FORTRESS_SHIELD",
 
-	"statsScript":"data.shipsystems.scripts.Diableavionics_shieldStats",
+	"statsScript":"diable.scripts.systems.Diableavionics_shieldStats",
 	
 	"shieldRingColor":[255,255,255,255],
 	"shieldInnerColor":[100,255,200,75],

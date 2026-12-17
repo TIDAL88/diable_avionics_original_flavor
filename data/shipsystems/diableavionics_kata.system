@@ -3,9 +3,9 @@
 	"type":"STAT_MOD",
 	#"aiType":"WEAPON_BOOST",
 	"aiType":"CUSTOM",
-	"aiScript":"data.shipsystems.scripts.ai.Diableavionics_kataAI",
+	"aiScript":"diable.shipsystems.scripts.ai.Diableavionics_kataAI",
 	
-	"statsScript":"data.shipsystems.scripts.Diableavionics_kataStats",
+	"statsScript":"diable.scripts.systems.Diableavionics_kataStats",
 	"weaponTypes":[BALLISTIC],
 	"weaponGlowColor":[255,50,0,155],
 	

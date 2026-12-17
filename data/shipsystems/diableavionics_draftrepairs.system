@@ -2,9 +2,9 @@
 	"id":"diableavionics_draftrepairs",
 	"type":"STAT_MOD",
 	"aiType":"CUSTOM",
-	"aiScript":"data.shipsystems.scripts.ai.Diableavionics_repairAI",
+	"aiScript":"diable.shipsystems.scripts.ai.Diableavionics_repairAI",
 	
-	"statsScript":"data.shipsystems.scripts.Diableavionics_repairsStats",
+	"statsScript":"diable.scripts.systems.Diableavionics_repairsStats",
 	
 	#"jitterUnderColor":[255,165,90,155],
 	#"jitterUnderCopies":25,

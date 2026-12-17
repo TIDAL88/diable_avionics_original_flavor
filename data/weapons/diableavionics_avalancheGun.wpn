@@ -25,7 +25,7 @@
                             "particleColor":[250,175,76,255]},
 	"projectileSpecId":"diableavionics_avalanche_blank",
 	"fireSoundTwo":"diableavionics_snowblast_fire",
-        "everyFrameEffect":"data.scripts.weapons.Diableavionics_avalancheEffect",
+        "everyFrameEffect":"diable.scripts.weapons.Diableavionics_avalancheEffect",
         "specialWeaponGlowWidth":10,
         "specialWeaponGlowHeight":20,
 }

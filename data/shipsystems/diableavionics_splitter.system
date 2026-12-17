@@ -2,7 +2,7 @@
 	"id":"diableavionics_splitter",
 	"type":"WEAPON",
 	"aiType":"CUSTOM",
-	"aiScript":"data.shipsystems.scripts.ai.Diableavionics_splitterAI",
+	"aiScript":"diable.shipsystems.scripts.ai.Diableavionics_splitterAI",
 	
 	"weaponDataId":"diableavionics_zephyr_chestBeam",
 	

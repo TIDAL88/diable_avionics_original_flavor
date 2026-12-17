@@ -35,5 +35,5 @@
   "autocharge": true,
   "projectileSpecId": "diableavionics_virtuousShotgun_shot",
   "fireSoundTwo": "diableavionics_virtuousShotgun_fire",
-  "everyFrameEffect": "data.scripts.weapons.Diableavionics_virtuous_shotgunEffect",
+  "everyFrameEffect": "diable.scripts.weapons.Diableavionics_virtuous_shotgunEffect",
 }

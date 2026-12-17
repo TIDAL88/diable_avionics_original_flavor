@@ -40,5 +40,5 @@
   "projectileSpecId": "diableavionics_virtuousMinigun_shot",
 
   "fireSoundTwo": "diableavionics_virtuousMinigun_fire",
-  "everyFrameEffect": "data.scripts.weapons.Diableavionics_virtuous_minigunEffect",
+  "everyFrameEffect": "diable.scripts.weapons.Diableavionics_virtuous_minigunEffect",
 }

@@ -1,5 +1,5 @@
 {
     "diableavionics_blacksite_nebula":{
-        "plugin":"data.scripts.campaign.terrain.DiableBlackSiteNebulaTerrainPlugin",
+        "plugin":"diable.scripts.campaign.terrain.DiableBlackSiteNebulaTerrainPlugin",
     },
 }

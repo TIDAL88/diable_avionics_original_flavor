@@ -2,7 +2,7 @@
 	"id":"diableavionics_prototypeAssault",
 	"type":"STAT_MOD",
 	"aiType":"PHASE_DISPLACER",
-	"statsScript":"data.shipsystems.scripts.Diableavionics_prototypeStats",
+	#"statsScript":"data.shipsystems.scripts.Diableavionics_prototypeStats",
 
 	"engineGlowColor":[100,165,255,125],
 	"engineGlowContrailColor":[100,165,255,50],

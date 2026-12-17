@@ -74,5 +74,5 @@
 	"projectileSpecId":"diableavionics_winee_shot",
 	"fireSoundOne":"diableavionics_winee_charge",
 	"fireSoundTwo":"diableavionics_winee_fire",
-        "everyFrameEffect":"data.scripts.weapons.Diableavionics_wineeFire",
+        "everyFrameEffect":"diable.scripts.weapons.Diableavionics_wineeFire",
 }

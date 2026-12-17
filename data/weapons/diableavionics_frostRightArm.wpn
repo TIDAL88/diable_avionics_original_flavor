@@ -22,5 +22,5 @@
 	"textureScrollSpeed":1.0,
 	"pixelsPerTexel":5.0,
 	"barrelMode":"LINKED", # or LINKED.  whether barrels fire at the same time or alternate
-        "everyFrameEffect":"data.scripts.weapons.Diableavionics_frostEffect",
+        "everyFrameEffect":"diable.scripts.weapons.Diableavionics_frostEffect",
 }

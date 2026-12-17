@@ -32,5 +32,5 @@
 	"projectileSpecId":"diableavionics_uhlan_shot",  # projectile that will be fired
 	"fireSoundOne":"diableavionics_uhlan_chargeup",
 	"fireSoundTwo":"diableavionics_uhlan_firing",
-        "everyFrameEffect":"data.scripts.weapons.Diableavionics_uhlanFire",
+        "everyFrameEffect":"diable.scripts.weapons.Diableavionics_uhlanFire",
 }

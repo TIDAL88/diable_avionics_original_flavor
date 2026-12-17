@@ -4,7 +4,7 @@
 	"aiType":"TEMPORAL_SHELL",
 	
 	#"statsScript":"com.fs.starfarer.api.impl.combat.TemporalShellStats",
-	"statsScript":"data.shipsystems.scripts.Diableavionics_temporalShellStats",
+	"statsScript":"diable.scripts.systems.Diableavionics_temporalShellStats",
 	
 	# handled in the script instead of here
 	#"jitterUnderColor":[90,165,255,155],

@@ -18,5 +18,5 @@
         "textureType":ROUGH,
         "textureScrollSpeed":1.0,
         "pixelsPerTexel":5.0,
-        "everyFrameEffect":"data.scripts.weapons.Diableavionics_wanzerArmEffect",
+        "everyFrameEffect":"diable.scripts.weapons.Diableavionics_wanzerArmEffect",
 }

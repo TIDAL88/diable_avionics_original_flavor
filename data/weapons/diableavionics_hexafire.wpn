@@ -56,5 +56,5 @@
         "specialWeaponGlowHeight":10,
 	"projectileSpecId":"diableavionics_hexafire_shot",
 	"fireSoundOne":"diableavionics_hexafire_firing",
-        "everyFrameEffect":"data.scripts.weapons.Diableavionics_hexafireFire",
+        "everyFrameEffect":"diable.scripts.weapons.Diableavionics_hexafireFire",
 }

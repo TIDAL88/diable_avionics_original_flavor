@@ -3,8 +3,8 @@
     "type":"STAT_MOD",
     "aiType":"CUSTOM",
 
-    "aiScript":"data.shipsystems.scripts.ai.Diableavionics_assumecontrolAI",
-    "statsScript":"data.shipsystems.scripts.Diableavionics_assumeControlStats",
+    "aiScript":"diable.shipsystems.scripts.ai.Diableavionics_assumecontrolAI",
+    "statsScript":"diable.scripts.systems.Diableavionics_assumeControlStats",
 
     "useSound":"system_high_energy_focus_activate",
     "deactivateSound":"system_high_energy_focus_deactivate",

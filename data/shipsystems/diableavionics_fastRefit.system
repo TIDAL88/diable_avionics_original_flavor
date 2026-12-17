@@ -4,8 +4,8 @@
 	"aiType":"CUSTOM",
 	#"aiType":"RESERVE_DEPLOYMENT",
 
-        "aiScript":"data.shipsystems.scripts.ai.Diableavionics_fastRefitAI",	
-	"statsScript":"data.shipsystems.scripts.Diableavionics_fastRefitStats",
+        "aiScript":"diable.shipsystems.scripts.ai.Diableavionics_fastRefitAI",
+	"statsScript":"diable.scripts.systems.Diableavionics_fastRefitStats",
 	
 	"useSound":"system_targeting_feed",
 	#"loopSound":"system_targeting_feed_loop",

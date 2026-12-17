@@ -2,9 +2,9 @@
 	"id":"diableavionics_evasion",
 	"type":"ENGINE_MOD",
 	"aiType":"CUSTOM",
-	"aiScript":"data.shipsystems.scripts.ai.Diableavionics_vaporAI",
+	"aiScript":"diable.shipsystems.scripts.ai.Diableavionics_vaporAI",
 
-	"statsScript":"data.shipsystems.scripts.Diableavionics_evasionStats",
+	"statsScript":"diable.scripts.systems.Diableavionics_evasionStats",
 	
 	"jitterColor":[255,255,255,255],
 	"jitterCopies":1,

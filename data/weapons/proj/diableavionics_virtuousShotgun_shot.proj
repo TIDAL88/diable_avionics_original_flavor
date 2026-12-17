@@ -1,6 +1,6 @@
 {
 	"id":"diableavionics_virtuousShotgun_shot",
-        "onHitEffect":"data.scripts.weapons.Diableavionics_virtuous_shotgunHit",
+        "onHitEffect":"diable.scripts.weapons.Diableavionics_virtuous_shotgunHit",
 	"specClass":"projectile",
 	"spawnType":"BALLISTIC_AS_BEAM",
 	"collisionClass":"RAY",

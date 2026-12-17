@@ -36,5 +36,5 @@
                 "angle":180.0
                 }],
         "renderTargetIndicator":false,
-        "onHitEffect":"data.scripts.weapons.Diableavionics_virtuous_missileHit",
+        "onHitEffect":"diable.scripts.weapons.Diableavionics_virtuous_missileHit",
 }

@@ -1,7 +1,7 @@
 {
 	"id":"diableavionics_miniharvest_shot",
 	"specClass":"projectile",
-	"onHitEffect":"data.scripts.weapons.Diableavionics_miniHarvestEffect",
+	"onHitEffect":"diable.scripts.weapons.Diableavionics_miniHarvestEffect",
 	"spawnType":"BALLISTIC_AS_BEAM",
 	"collisionClass":"RAY",
 	"collisionClassByFighter":"RAY_FIGHTER",

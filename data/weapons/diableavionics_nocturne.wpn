@@ -1,7 +1,7 @@
 {
 	"specClass":"beam",
 	"id":"diableavionics_nocturne",
-	"beamEffect":"data.scripts.weapons.Diableavionics_nocturneEffect",
+	"beamEffect":"diable.scripts.weapons.Diableavionics_nocturneEffect",
 	"type":"ENERGY",
 	"size":"MEDIUM",
 	"turretSprite":"graphics/da/weapons/diableavionics_nocturne_turret_base.png",

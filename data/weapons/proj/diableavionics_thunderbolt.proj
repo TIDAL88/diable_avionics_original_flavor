@@ -2,7 +2,7 @@
 	"id":"diableavionics_thunderbolt",
 	"specClass":"missile",	
 	"missileType":"MISSILE",
-        "onHitEffect":"data.scripts.weapons.Diableavionics_thunderboltEffect",			
+        "onHitEffect":"diable.scripts.weapons.Diableavionics_thunderboltEffect",
 	"sprite":"graphics/da/missiles/diableavionics_thunderbolt.png",
 	"size":[8,22],	
 	"center":[4,11],

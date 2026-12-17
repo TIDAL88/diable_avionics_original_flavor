@@ -3,9 +3,9 @@
 	"type":"SHIELD_MOD",
 	#"aiType":"FORTRESS_SHIELD",
 	"aiType":"CUSTOM",
-	"aiScript":"data.shipsystems.scripts.ai.Diableavionics_virtuousCitadelAI",
+	"aiScript":"diable.shipsystems.scripts.ai.Diableavionics_virtuousCitadelAI",
 	
-	"statsScript":"data.shipsystems.scripts.Diableavionics_citadelStats",
+	"statsScript":"diable.scripts.systems.Diableavionics_citadelStats",
 	"weaponTypes":[BALLISTIC,ENERGY,MISSILE],
 	
 	"soundFilterType":"LOWPASS",

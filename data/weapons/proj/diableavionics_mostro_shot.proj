@@ -13,6 +13,6 @@
 	"glowRadius":30,
 	"glowColor":[50,10,0,200],
 	"bulletSprite":"graphics/da/missiles/diableavionics_plover.png",
-	"onHitEffect":"data.scripts.weapons.Diableavionics_mostroHit",
+	"onHitEffect":"diable.scripts.weapons.Diableavionics_mostroHit",
 
 }
