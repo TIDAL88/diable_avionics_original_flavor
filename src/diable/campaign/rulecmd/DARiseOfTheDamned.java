@@ -82,7 +82,7 @@ public class DARiseOfTheDamned extends BaseCommandPlugin {
             data.removeOfficer(officer.getPerson());
         }
 
-        //Rodrigues commands the fleet, the Pandemonium keeps its pilot
+        //Turner commands the fleet, the Pandemonium keeps its pilot
         commander.setFaction(faction.getId());
         applySkills(commander, commanderLevel, commanderSkills);
         fleet.setCommander(commander);

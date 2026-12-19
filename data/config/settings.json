@@ -39,6 +39,7 @@
       "doorRight": "graphics/PFID/ships/station/diableavionics_deepStrikeDoorRight.png"
     },
     "characters": {
+      "da_bill_turner": "graphics/da/portraits/tania_portrait_male1.png",
       "da_subject71": "graphics/da/portraits/diableavionics_s71.png",
       "da_gulf": "graphics/da/portraits/diableavionics_gulfOwner.png",
       "da_lastline": "graphics/da/portraits/diableavionics_thelastline.png"

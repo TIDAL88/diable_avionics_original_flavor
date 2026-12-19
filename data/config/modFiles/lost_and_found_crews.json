@@ -1,7 +1,7 @@
 {
     "pandemonium": [
         {
-            "ship_name": "ISS Forever Wandering",
+            "ship_name": "NTS Flying Dutchman",
             "officer": {
                 "first_name": "Megas",
                 "last_name": "Hadar",
@@ -22,7 +22,7 @@
     ],
     "fractus": [
         {
-            "ship_name": "ISS Azimuth",
+            "ship_name": "NTS Hope of Carina",
             "officer": {
                 "first_name": "Grant",
                 "last_name": "Rasmussen",
@@ -41,7 +41,7 @@
             }
         },
         {
-            "ship_name": "ISS Cromo",
+            "ship_name": "NTS Verdict of Carina",
             "officer": {
                 "first_name": "Arinna",
                 "last_name": "Montoya",
@@ -62,7 +62,7 @@
     ],
     "vapor": [
         {
-            "ship_name": "ISS Laniakea Traveller",
+            "ship_name": "NTS Calypso",
             "officer": {
                 "first_name": "Buck",
                 "last_name": "Atkinson",
@@ -81,7 +81,7 @@
             }
         },
         {
-            "ship_name": "ISS Rigel Flyer",
+            "ship_name": "NTS Midnight Star",
             "officer": {
                 "first_name": "Lina",
                 "last_name": "Petty",
@@ -100,7 +100,7 @@
             }
         },
         {
-            "ship_name": "ISS There And Back Again",
+            "ship_name": "NTS Silver Run",
             "officer": {
                 "first_name": "Fauzi",
                 "last_name": "Quinlan",
@@ -121,7 +121,7 @@
     ],
     "draft": [
         {
-            "ship_name": "ISS Malfeasant",
+            "ship_name": "NTS Escudo",
             "officer": {
                 "first_name": "Vela",
                 "last_name": "Serian",
@@ -140,7 +140,7 @@
             }
         },
         {
-            "ship_name": "ISS Memory of Deneb",
+            "ship_name": "NTS Agulha Negra",
             "officer": {
                 "first_name": "Kelly",
                 "last_name": "Io",
@@ -159,7 +159,7 @@
             }
         },
         {
-            "ship_name": "ISS Laika",
+            "ship_name": "NTS Broken Arrow",
             "officer": {
                 "first_name": "Ryan",
                 "last_name": "Cabrakan",
@@ -180,69 +180,69 @@
     ],
     "coanda_strife": [
         {
-            "ship_name": "ISS Auster"
+            "ship_name": "NTS Hardcase"
         },
         {
-            "ship_name": "ISS Antares Bright"
+            "ship_name": "NTS Breacher"
         },
         {
-            "ship_name": "ISS Go On Take A Good Look"
+            "ship_name": "NTS Deadbolt"
         },
         {
-            "ship_name": "ISS Old Earth Or Bust"
+            "ship_name": "NTS Ramrod"
         },
         {
-            "ship_name": "ISS Ideal Parameters"
+            "ship_name": "NTS Hell on Engines"
         }
     ],
     "coanda_frost": [
         {
-            "ship_name": "ISS Moskva-Kassiopeya"
+            "ship_name": "NTS 181 Endurance"
         },
         {
-            "ship_name": "ISS Conny's Heart"
+            "ship_name": "NTS 182 Overcome"
         },
         {
-            "ship_name": "ISS Star Blazer"
+            "ship_name": "NTS Benevolente"
         },
         {
-            "ship_name": "ISS Kosmoskva"
+            "ship_name": "NTS Basilisk"
         },
         {
-            "ship_name": "ISS Gagarin's Dream"
+            "ship_name": "NTS Caboose"
         },
         {
-            "ship_name": "ISS High Moon"
+            "ship_name": "NTS Needle"
         },
         {
-            "ship_name": "ISS Nightrunner"
+            "ship_name": "NTS Rush"
         },
         {
-            "ship_name": "ISS Azimuth"
+            "ship_name": "NTS Vanguard"
         },
         {
-            "ship_name": "ISS Ideal Parameters"
+            "ship_name": "NTS Merlin"
         },
         {
-            "ship_name": "ISS Singularian"
+            "ship_name": "NTS Long Reach"
         },
         {
-            "ship_name": "ISS Hurry-scurry"
+            "ship_name": "NTS Jaguar"
         },
         {
-            "ship_name": "ISS Interstitial Breeze"
+            "ship_name": "NTS Pracinha"
         },
         {
-            "ship_name": "ISS Mu Herculis Lost"
+            "ship_name": "NTS Warlock"
         },
         {
-            "ship_name": "ISS Coeurl"
+            "ship_name": "NTS Maverick"
         },
         {
-            "ship_name": "ISS Stellarian"
+            "ship_name": "NTS Velocity"
         },
         {
-            "ship_name": "ISS Amber"
+            "ship_name": "NTS Herald of Hope"
         }
     ]
 }
