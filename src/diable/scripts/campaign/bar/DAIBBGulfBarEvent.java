@@ -18,7 +18,6 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
-// Loaded only when SWP is enabled; the persistent Diable event uses vanilla types.
 public class DAIBBGulfBarEvent extends SWP_IBBBarEvent {
 
     private final PersonAPI agent;
@@ -42,8 +41,7 @@ public class DAIBBGulfBarEvent extends SWP_IBBBarEvent {
 
     private static void initializeGulf(SWP_IBBIntel bounty) {
         FamousBountyStage stage = FamousBountyStage.STAGE_GULF;
-        // init() would replace thisStage with a random/progression-based target.
-        // Set the fields that init() fills before start(); SWP owns the fleet and reward logic.
+        //skip init() or SWP picks another bounty
         ReflectionUtils.set(bounty, "thisStage", stage, true);
         PersonAPI target = bounty.initPerson(Global.getSector().getFaction("famous_bounty"));
         ReflectionUtils.set(bounty, "person", target, true);
@@ -51,12 +49,18 @@ public class DAIBBGulfBarEvent extends SWP_IBBBarEvent {
         ReflectionUtils.set(bounty, "they", stage.they, true);
         ReflectionUtils.set(bounty, "bountyCredits", (float) stage.reward, true);
         ReflectionUtils.set(bounty, "payment", (float) stage.reward, true);
-        // SWP 1.16.6's Gulf description; the other briefing paragraphs come from SWP's bar event.
+        //Gulf description from SWP 1.16.6
         ReflectionUtils.set(bounty, "targetDescLong",
                 "%s, wanted on charges of treason by the Diable Corporation. She"
                         + " thereafter carved a war-path through allied territory, costing local polities millions in damage. As such, "
                         + "she is officially wanted dead by all IBB member polities. " + target.getName().getLast()
                         + " commands a large Diable fleet from the helm of her unique Gust.", true);
+    }
+
+    static boolean wasAccepted() {
+        SWP_IBBTracker tracker = SWP_IBBTracker.getTracker();
+        return tracker != null && (tracker.isStageBegun(FamousBountyStage.STAGE_GULF)
+                || tracker.isStageComplete(FamousBountyStage.STAGE_GULF));
     }
 
     public static boolean isAvailable() {
@@ -84,13 +88,13 @@ public class DAIBBGulfBarEvent extends SWP_IBBBarEvent {
             return;
         }
         SWP_IBBTracker.getTracker().reportStagePosted(FamousBountyStage.STAGE_GULF);
-        // The Diable introduction has already played. Start at SWP's target briefing.
+        //skip the IBB introduction
         super.optionSelected(null, OPTION_CONTINUE);
     }
 
     @Override
     protected void addStoryOption() {
-        // This contact offers only the Gulf, so omit SWP's random-target reroll.
+        //no rerolls
     }
 
     @Override
@@ -103,6 +107,7 @@ public class DAIBBGulfBarEvent extends SWP_IBBBarEvent {
         super.optionSelected(optionText, optionData);
         if (OPTION_CONFIRM.equals(optionData)
                 && SWP_IBBTracker.getTracker().isStageBegun(FamousBountyStage.STAGE_GULF)) {
+            DAGulfBountyState.recordAcceptance();
             invalidateRegularOffers();
         }
     }
@@ -120,7 +125,7 @@ public class DAIBBGulfBarEvent extends SWP_IBBBarEvent {
         for (PortsideBarEvent offer : offers) {
             if (offer == this || !(offer instanceof SWP_IBBBarEvent)) continue;
             if (ReflectionUtils.get(offer, "thisStage", null, true) != FamousBountyStage.STAGE_GULF) continue;
-            // SWP caches offers before acceptance and does not recheck them in start().
+            //otherwise the other IBB agent can still offer the Gulf
             ReflectionUtils.set(offer, "remove", true, true);
             ReflectionUtils.set(offer, "intel", null, true);
             ReflectionUtils.set(offer, "thisStage", null, true);

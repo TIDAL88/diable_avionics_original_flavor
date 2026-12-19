@@ -134,9 +134,8 @@ public class DiableGulfPart2CombatPlugin extends BaseEveryFrameCombatPlugin {
     }
 
     private void advanceArrivalEffect(CombatEngineAPI engine) {
-        // Keep the arrival zone clear while the station's deep-strike drive is charging.
-        // This mirrors Tahlan Additions' Bushwacker arrival: mass-proportional force
-        // gives ships roughly the same outward acceleration regardless of hull size.
+        //clear the landing zone while the station charges up
+        //scale the push with mass like Tahlan's Bushwacker so even capitals get out of the way
         for (CombatEntityAPI entity : CombatUtils.getEntitiesWithinRange(ARRIVAL_POINT, 1500f)) {
             CombatUtils.applyForce(
                     entity,
@@ -148,8 +147,7 @@ public class DiableGulfPart2CombatPlugin extends BaseEveryFrameCombatPlugin {
         float intensity = Math.max(0f, Math.min(1f,
                 (elapsed - ARRIVAL_START) / (ARRIVAL_FINISH - ARRIVAL_START)));
 
-        // SEEKER's ominous boss-arrival bed. Calling playLoop every frame keeps it
-        // alive only for the telegraph and lets it stop naturally when the station arrives.
+        //loop SEEKER's sound until the station jumps in
         Global.getSoundPlayer().playLoop(
                 "diableavionics_gulf_arrival_shadow",
                 this,
@@ -303,9 +301,9 @@ public class DiableGulfPart2CombatPlugin extends BaseEveryFrameCombatPlugin {
                         0f
                 );
             } catch (RuntimeException ex) {
-                // GraphicsLib is optional;
+                //GraphicsLib is optional
             } catch (LinkageError ex) {
-                // Handles a missing or incompatible optional GraphicsLib installation.
+                //missing or incompatible GraphicsLib
             }
         }
 

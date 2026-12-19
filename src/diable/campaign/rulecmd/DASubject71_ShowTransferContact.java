@@ -12,7 +12,6 @@ import com.fs.starfarer.api.util.Misc;
 import java.util.List;
 import java.util.Map;
 
-/** Displays the contact used by the post-simulation transfer sequence. */
 public class DASubject71_ShowTransferContact extends BaseCommandPlugin {
     @Override
     public boolean execute(

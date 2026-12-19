@@ -20,11 +20,9 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Creates and maintains the real campaign fleet used by the Gulf Part II encounter.
+ * The station starts the dialog. The escorts are a regular campaign fleet.
  * <p>
- * The station is only the quest interaction point. The save-authored escort is a normal campaign
- * fleet,
- * while the Classic station continues to enter the battle through DiableGulfPart2CombatPlugin.
+ * DiableGulfPart2CombatPlugin jumps the Classic station in later.
  */
 public final class DiableGulfPart2FleetFactory {
 
@@ -256,10 +254,7 @@ public final class DiableGulfPart2FleetFactory {
         fleet.getMemoryWithoutUpdate().set("$nex_noKeepSMods", true);
     }
 
-    /**
-     * This person commands the campaign fleet and an equivalent copy pilots the station
-     * when it arrives, ensuring the delayed combat spawn receives the same profile.
-     */
+    //give the station a copy of the fleet commander when it jumps in
     public static PersonAPI createStationCommander() {
         PersonAPI commander = createOfficer(STATION_CAPTAIN_KEY, true);
         applySkills(commander, getOfficerConfig().optJSONObject(FLEET_SKILLS_KEY));
@@ -267,10 +262,7 @@ public final class DiableGulfPart2FleetFactory {
         return commander;
     }
 
-    /**
-     * A one JSON captain template per hull, instantiated as a
-     * new person for every ship.
-     */
+    //one template per hull, a fresh pilot for each ship
     private static PersonAPI createOfficer(String specKey, boolean fleetCommander) {
         JSONObject config = getOfficerConfig().optJSONObject(specKey);
         if (config == null) {

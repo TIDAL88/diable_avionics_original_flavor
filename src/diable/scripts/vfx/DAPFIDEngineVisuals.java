@@ -17,7 +17,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Extends the game's existing flames while PFID ships are under forward thrust. */
 public class DAPFIDEngineVisuals extends BaseEveryFrameCombatPlugin {
     private static final String CONFIG = "data/config/pfid_engine_profiles.json";
     private static final String LENGTH_EFFECT = "diableavionics_pfid_flame_length";
@@ -80,7 +79,7 @@ public class DAPFIDEngineVisuals extends BaseEveryFrameCombatPlugin {
     private static Integer getLoadedTextureId(String spriteId) {
         SpriteAPI sprite = Global.getSettings().getSprite(spriteId);
         int textureId = sprite == null ? 0 : sprite.getTextureId();
-        // A texture that isn't ready yet should be checked again next time.
+        //don't cache a zero, the texture may load later
         return textureId == 0 ? null : textureId;
     }
 
@@ -93,15 +92,15 @@ public class DAPFIDEngineVisuals extends BaseEveryFrameCombatPlugin {
             if (controller == null || !controller.isAccelerating() || controller.isFlamedOut() || !isPFID(ship)) continue;
 
             ShipSystemAPI system = ship.getSystem();
-            // Temporal Shell already shortens its flames. Let that effect take over.
+            //let Temporal Shell shorten the flames
             if (system != null && system.isOn() && "diableavionics_temporalshell".equals(system.getId())) continue;
 
             float bonus = ship.isFighter() || ship.isDrone() ? fighterLengthBonus : shipLengthBonus;
             if (bonus > 0f) {
-                // extendFlame() also registers width and glow shifts. Submit only the length shift.
+                //extendFlame() would also change the width and glow
                 controller.getExtendLengthFraction().shift(LENGTH_EFFECT, bonus, EXTEND_TIME, RELEASE_TIME, 1f);
             }
-            // When thrust or the paintjob ends, the unrefreshed shift fades out and removes itself.
+            //the shift fades on its own once we stop refreshing it
         }
     }
 

@@ -42,9 +42,11 @@ public class DASuspiciousAgentBarEvent extends BaseBarEventWithPerson {
     public static final int STORY_POINT_COST = 1;
 
     private String stationedAt;
+    private boolean declinedSignalLost;
     private transient JSONObject dialogue;
     private transient boolean contractOpened;
     private transient boolean ibbConversation;
+    private transient boolean signalLostConversation;
     private transient PortsideBarEvent preparedBounty;
     private transient PortsideBarEvent activeBounty;
 
@@ -67,15 +69,20 @@ public class DASuspiciousAgentBarEvent extends BaseBarEventWithPerson {
         return stationedAt != null;
     }
 
+    public boolean isReturningContact(MarketAPI market) {
+        return hasBeenApproached() || DAMagicGulfBarEvent.canOfferSignalLost(market);
+    }
+
     @Override
     public boolean shouldShowAtMarket(MarketAPI market) {
-        if (market == null || !FACTION_ID.equals(market.getFactionId())) return false;
+        if (market == null) return false;
+        if (DAMagicGulfBarEvent.canOfferSignalLost(market)) return true;
+        if (!FACTION_ID.equals(market.getFactionId())) return false;
         if (hasBeenApproached()) {
             if (!stationedAt.equals(market.getId())) return false;
         } else if (Global.getSector().getPlayerStats().getLevel() < DISCOVERY_LEVEL) {
             return false;
         }
-        // The discovery rule applies the monthly 30% roll before adding the option.
         return useIBB() ? DAIBBGulfBarEvent.isAvailable() : DAMagicGulfBarEvent.canOfferAt(market);
     }
 
@@ -112,10 +119,13 @@ public class DASuspiciousAgentBarEvent extends BaseBarEventWithPerson {
 
     public void addToBar(MarketAPI market) {
         if (!shouldShowAtMarket(market)) return;
-        BarEventData entry = new BarEventData(APPROACH_OPTION, line("approachOption"), line("barDescription"));
+        boolean returning = DAMagicGulfBarEvent.canOfferSignalLost(market);
+        BarEventData entry = new BarEventData(APPROACH_OPTION,
+                line(returning ? "signalLostApproach" : "approachOption"),
+                line(returning ? "signalLostDescription" : "barDescription"));
         entry.optionColor = Misc.getHighlightColor();
         Map<String, BarEventData> events = AddBarEvent.getTempEvents(market).events;
-        // Reserve a visible slot ahead of ordinary bar events; keep other entries in order.
+        //put him first in case the bar is full
         Map<String, BarEventData> others = new LinkedHashMap<>(events);
         others.remove(APPROACH_OPTION);
         events.clear();
@@ -131,17 +141,22 @@ public class DASuspiciousAgentBarEvent extends BaseBarEventWithPerson {
         contractOpened = false;
         preparedBounty = null;
         activeBounty = null;
-        ibbConversation = useIBB();
         regen(dialog.getInteractionTarget().getMarket());
         if (!shouldShowAtMarket(market)) {
             done = true;
             noContinue = true;
             return;
         }
-        stayAtMarket();
+        signalLostConversation = DAMagicGulfBarEvent.canOfferSignalLost(market);
+        ibbConversation = !signalLostConversation && useIBB();
+        if (!signalLostConversation) stayAtMarket();
 
         dialog.getVisualPanel().showPersonInfo(person, true);
-        JSONArray opening = dialogue().optJSONArray(ibbConversation ? "opening" : "magicOpening");
+        String openingKey = ibbConversation ? "opening" : "magicOpening";
+        if (signalLostConversation) {
+            openingKey = declinedSignalLost ? "signalLostReturning" : "signalLostOpening";
+        }
+        JSONArray opening = dialogue().optJSONArray(openingKey);
         if (opening == null) throw new IllegalStateException("Missing suspicious agent opening dialogue");
         for (int i = 0; i < opening.length(); i++) {
             text.addPara(opening.optString(i), Misc.getHighlightColor(),
@@ -152,14 +167,14 @@ public class DASuspiciousAgentBarEvent extends BaseBarEventWithPerson {
 
     private void showOptions() {
         options.clearOptions();
-        options.addOption(line("contractOption"), CONTRACT_OPTION);
+        options.addOption(line(signalLostConversation ? "signalLostContractOption" : "contractOption"), CONTRACT_OPTION);
 
-        // Prepare the selected offer before enabling acceptance.
         if (isBountyAvailable()) {
             try {
-                preparedBounty = createGulfOffer();
+                preparedBounty = signalLostConversation
+                        ? DAMagicGulfBarEvent.createSignalLost(market, dialogue()) : createGulfOffer();
             } catch (RuntimeException | LinkageError ex) {
-                Global.getLogger(DASuspiciousAgentBarEvent.class).error("Unable to prepare the Gulf contract", ex);
+                Global.getLogger(DASuspiciousAgentBarEvent.class).error("Unable to prepare the agent contract", ex);
             }
         }
 
@@ -205,7 +220,7 @@ public class DASuspiciousAgentBarEvent extends BaseBarEventWithPerson {
     private void openContract(boolean paid) {
         if (done || contractOpened || preparedBounty == null || !isBountyAvailable()) return;
         if (!paid && !hasContractAccess()) return;
-        // The story-option UI handles payment; do not check the remaining SP here.
+        //already paid the SP
         if (paid) Global.getSector().getMemoryWithoutUpdate().set(ACCESS_PAID_KEY, true);
         contractOpened = true;
         options.clearOptions();
@@ -225,6 +240,7 @@ public class DASuspiciousAgentBarEvent extends BaseBarEventWithPerson {
             return;
         }
         if (LEAVE_OPTION.equals(optionData)) {
+            if (signalLostConversation) declinedSignalLost = true;
             done = true;
             noContinue = true;
         } else if (CONTRACT_OPTION.equals(optionData) && hasContractAccess()) {
@@ -233,11 +249,11 @@ public class DASuspiciousAgentBarEvent extends BaseBarEventWithPerson {
     }
 
     protected boolean useIBB() {
-        // An unavailable IBB stage does not switch the player to the standalone contract.
         return DAGulfBountyState.useIBB();
     }
 
     protected boolean isBountyAvailable() {
+        if (signalLostConversation) return DAMagicGulfBarEvent.canOfferSignalLost(market);
         if (ibbConversation != useIBB()) return false;
         return ibbConversation ? DAIBBGulfBarEvent.isAvailable() : DAMagicGulfBarEvent.canOfferAt(market);
     }

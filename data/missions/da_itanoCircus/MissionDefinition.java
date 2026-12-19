@@ -1,5 +1,5 @@
 package data.missions.da_itanoCircus;
 
-// Starsector loads missions by their mission_list.csv ID.
+//the mission package has to match the id in mission_list.csv
 public class MissionDefinition extends diable.missions.MissionDefinition {
 }

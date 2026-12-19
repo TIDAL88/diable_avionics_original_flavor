@@ -1,8 +1,7 @@
 {
 	#CHECK CHECK CHECK CHECK CHECK CHECK CHECK CHECK CHECK CHECK CHECK CHECK CHECK CHECK
 
-	# Explicit selectors for DA's custom hull styles. Without these, 0.98a's
-	# hull-size fallback pools can select Threat or Dweller ship sounds.
+	#give DA its own sounds or 0.98a can pick Threat or Dweller sounds by hull size
 	"engine_loop":{
 		"DA":{"sounds":[0,1,2,3,4], "pitch":0.8, "volume":0.9},
 		"DA_WANZER":{"sounds":[0,1,2,3,4], "pitch":0.8, "volume":0.9},

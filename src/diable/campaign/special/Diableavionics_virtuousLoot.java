@@ -39,8 +39,7 @@ public class Diableavionics_virtuousLoot implements FleetEventListener {
     public void reportBattleOccurred(CampaignFleetAPI fleet, CampaignFleetAPI primaryWinner, BattleAPI battle) {
         boolean classicMode = DiableavionicsGen.useClassicLastLineFleet();
 
-        // Escort losses after the claim belong to Sivie's support system
-        // and must never produce another Virtuous reward.
+        //killing the escorts again shouldn't drop another Virtuous
         if (!classicMode && Global.getSector().getMemoryWithoutUpdate().getBoolean(
                 VIRTUOUS_CLAIMED_MEMKEY
         )) {
@@ -57,7 +56,6 @@ public class Diableavionics_virtuousLoot implements FleetEventListener {
             return;
         }
 
-        // Remove surviving escorts after the Virtuous is lost.
         if (!fleet.getMembersWithFightersCopy().isEmpty()) {
             SectorEntityToken source = fleet.getCurrentAssignment() == null
                     ? fleet.getStarSystem().getCenter()
@@ -73,8 +71,7 @@ public class Diableavionics_virtuousLoot implements FleetEventListener {
             );
         }
 
-        // NPC victories, including a battle where the player supported The
-        // Last Line, must not consume or create the one-time player reward.
+        //only drop the wreck if the player fought against The Last Line
         if (!classicMode && (battle == null
                 || !battle.isPlayerInvolved()
                 || battle.onPlayerSide(fleet))) {
@@ -146,8 +143,7 @@ public class Diableavionics_virtuousLoot implements FleetEventListener {
         }
 
         if (!classicMode) {
-            // Virtuous is permanently gone from The Last Line whether Tart's
-            // existing ownership check created or suppressed a duplicate wreck.
+            //the Virtuous is gone for good even if Tart's ownership check skipped the wreck
             Global.getSector().getMemoryWithoutUpdate().set(
                     VIRTUOUS_CLAIMED_MEMKEY,
                     true

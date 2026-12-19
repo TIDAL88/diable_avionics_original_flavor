@@ -80,7 +80,7 @@ public class Diableavionics_blackSite {
     private static final Color WELL_COLOR = new Color(205, 82, 72);
 
     private static final GateWreckSpec[] GATE_WRECKS = {
-            // Capital wrecks clumped between the ruptured gate and the black hole.
+            //pile up the capital wrecks between the gate and the black hole
             new GateWreckSpec(
                     "pandemonium_1", "diableavionics_pandemonium_willBreaker", -4f, -160f
             ),
@@ -440,8 +440,7 @@ public class Diableavionics_blackSite {
                 float distanceFromArm = armDistance * Math.max(distance, 1f);
                 float cloudNoise = cloudNoise(x, y);
 
-                // Four logarithmic arms: narrow tips at the collapsed star,
-                // broad cloud banks at the map edge, with coherent raggedness.
+                //four arms, thin near the star and wider at the edges
                 float armPhysicalHalfWidth = interpolate(
                         1f,
                         7f,
@@ -453,8 +452,7 @@ public class Diableavionics_blackSite {
                 );
                 float mainArm = smoothStep(armBody) * (0.78f + 0.42f * cloudNoise);
 
-                // A thinner trailing filament beside each main arm produces
-                // natural-looking spurs instead of four mechanically clean bands.
+                //give each arm a thinner trailing spur
                 float spurOffset = 0.16f
                         + 0.05f * (float) Math.sin(distance * 0.11f + angle * 2f);
                 float spurPhase = positiveModulo(spiralPhase + spurOffset, armSpacing);
@@ -472,7 +470,7 @@ public class Diableavionics_blackSite {
                         * (0.38f + 0.42f * cloudNoise)
                         * smoothStep((distance - 15f) / 18f);
 
-                // The basin remains empty; tiny detached outer wisps soften the silhouette.
+                //leave the middle clear, scatter a few wisps outside
                 float innerFade = smoothStep((distance - innerRadius) / 4f);
                 float outerHaze = smoothStep((distance - 50f) / 45f) * 0.01f;
                 float fillChance = clamp01((mainArm + spur) * innerFade + outerHaze);
@@ -521,23 +519,18 @@ public class Diableavionics_blackSite {
     }
 
 
-    /**
-     * A close, thick envelope of individually placed rocks around FOB-01. This
-     * deliberately uses asteroid tokens rather than debris-field terrain: the
-     * rocks have no map interaction boxes, and the broad radial scatter keeps
-     * them from reading as another neat planetary ring.
-     */
+    //loose rocks around FOB-01, debris fields get in the way of clicks on the map
     private void addFobDebrisEnvelope(StarSystemAPI system, PlanetAPI planet) {
         float innerRadius = PLANET_RADIUS + 24f;
         float outerRadius = PLANET_RADIUS + 155f;
 
         for (int i = 0; i < FOB_DEBRIS_COUNT; i++) {
-            // Independent deterministic samples create natural gaps and small clumps.
+            //leave a few gaps and clumps
             float orbitAngle = 360f * unitNoise(i, 104.7f);
             float radialSample = (float) Math.pow(unitNoise(i, 117.3f), 0.72f);
             float orbitRadius = interpolate(innerRadius, outerRadius, radialSample);
 
-            // Break up the circular boundary with two broad, irregular shelves.
+            //break up the circle
             orbitRadius += 15f * (float) Math.sin(Math.toRadians(orbitAngle * 2.3f + 17f));
             orbitRadius += 8f * (float) Math.sin(Math.toRadians(orbitAngle * 5.7f + 91f));
             orbitRadius = Math.max(innerRadius, Math.min(outerRadius, orbitRadius));
@@ -553,8 +546,7 @@ public class Diableavionics_blackSite {
             chunk.addTag(FOB_DEBRIS_TAG);
             makeDecorativeAsteroid(chunk);
 
-            // Nearby fragments complete an orbit sooner, giving the envelope
-            // subtle internal movement while keeping every rock bound to FOB-01.
+            //let the inner rocks go around faster
             float orbitDays = interpolate(13f, 25f,
                     (orbitRadius - innerRadius) / (outerRadius - innerRadius));
             orbitDays *= 0.92f + 0.16f * unitNoise(i, 176.3f);
@@ -563,15 +555,11 @@ public class Diableavionics_blackSite {
     }
 
 
-    /**
-     * A loose tidal-transfer stream from FOB-01 to the inner asteroid belt.
-     * Its planet-side cloud is broad and feathered, contracts into an irregular
-     * neck, then opens and curves under apparent orbital shear. Every chunk has
-     * the planet's period, keeping the overall silhouette rigid and permanent.
-     */
+    //trail of rocks from FOB-01 to the inner belt
+    //give them all the planet's period or the stream winds up around the star
     private void addPlanetToBeltStream(StarSystemAPI system, PlanetAPI star) {
         float neckProgress = 0.42f;
-        // Both mouths flare broadly; only the middle contracts into a tidal neck.
+        //pinch the middle
         float sourceHalfWidth = PLANET_RADIUS + 175f;
         float neckHalfWidth = 105f;
         float beltHalfWidth = 335f;
@@ -591,12 +579,11 @@ public class Diableavionics_blackSite {
                 float beltT = smoothStep((progress - neckProgress) / (1f - neckProgress));
                 halfWidth = interpolate(neckHalfWidth, beltHalfWidth, beltT);
             }
-            // Uneven boundaries stop the stream from reading as a drawn geometric funnel.
             halfWidth *= 1f
                     + 0.17f * (float) Math.sin(progress * 8.7f + 0.4f)
                     + 0.10f * (float) Math.sin(progress * 21.3f + 1.7f);
 
-            // Most fragments stay in the body; a minority forms sparse, ragged side wisps.
+            //keep most of the rocks in the stream
             float centralAcross = (
                     unitNoise(i, 1.3f)
                             + unitNoise(i, 7.7f)
@@ -611,8 +598,7 @@ public class Diableavionics_blackSite {
             } else {
                 across = centralAcross * 0.94f;
             }
-            // A wandering centre line and sparse over-width wisps make the two
-            // flared mouths look torn and accidental instead of mirrored.
+            //let the middle of the stream wander a bit
             float centreDrift = halfWidth * (
                     0.10f * (float) Math.sin(progress * 10.1f + 1.2f)
                             + 0.055f * (float) Math.sin(progress * 25.7f + 4.3f)
@@ -636,7 +622,7 @@ public class Diableavionics_blackSite {
                     radialDistance * radialDistance + transverseOffset * transverseOffset
             );
 
-            // Mostly gravel, with a few belt-scale rocks and no old giant boulders.
+            //mostly gravel, a few bigger rocks
             float chunkRadius = 2.2f
                     + 5.2f * (float) Math.pow(unitNoise(i, 73.3f), 2.2f);
             if (unitNoise(i, 88.7f) > 0.88f) {

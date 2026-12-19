@@ -9,17 +9,17 @@ import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.impl.campaign.intel.bar.PortsideBarEvent;
 import com.fs.starfarer.api.impl.campaign.intel.bar.events.BaseBarEvent;
 import com.fs.starfarer.api.util.Misc;
+import diable.scripts.campaign.signallost.DiableSignalLostFleetFactory;
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.lwjgl.input.Keyboard;
 import org.magiclib.bounty.ActiveBounty;
 import org.magiclib.bounty.MagicBountyCoordinator;
 import org.magiclib.bounty.MagicBountyLoader;
 import org.magiclib.bounty.MagicBountySpec;
-import org.magiclib.util.MagicCampaign;
 
 import java.util.Map;
 
-/** Offers the existing standalone Gulf contract through MagicLib's public API. */
 public class DAMagicGulfBarEvent extends BaseBarEvent {
     public static final String BOUNTY_ID = "diable_gulf";
     public static final String ACCEPT_OPTION = "da_magic_gulf_accept";
@@ -29,6 +29,7 @@ public class DAMagicGulfBarEvent extends BaseBarEvent {
     private final ActiveBounty bounty;
     private final JSONObject dialogue;
     private boolean accessKeyGiven;
+    private boolean briefingShown;
 
     private DAMagicGulfBarEvent(ActiveBounty bounty, JSONObject dialogue) {
         this.bounty = bounty;
@@ -45,7 +46,6 @@ public class DAMagicGulfBarEvent extends BaseBarEvent {
         if (active != null && active.getStage() != ActiveBounty.Stage.NotAccepted) return false;
         if (DAGulfBountyState.playerAcquiredGulf()) return false;
         if (active != null) {
-            // MagicLib already retains the target. Validate it locally instead of searching the sector again.
             CampaignFleetAPI target = active.getFleet();
             return isTarget(target) && target.getContainingLocation() != null
                     && target.getContainingLocation().getFleets().contains(target);
@@ -70,34 +70,35 @@ public class DAMagicGulfBarEvent extends BaseBarEvent {
     }
 
     public static boolean canOfferAt(MarketAPI market) {
-        if (market == null) return false;
-        MagicBountySpec spec = MagicBountyLoader.getBountyData(BOUNTY_ID);
-        if (spec == null) return false;
-        return MagicCampaign.isAvailableAtMarket(market, spec.trigger_market_id, spec.trigger_marketFaction_any,
-                spec.trigger_marketFaction_alliedWith, spec.trigger_marketFaction_none,
-                spec.trigger_marketFaction_enemyWith, spec.trigger_market_minSize)
-                && MagicCampaign.isAvailableToPlayer(spec.trigger_player_minLevel, spec.trigger_min_days_elapsed,
-                spec.trigger_min_fleet_size, spec.trigger_memKeys_all, spec.trigger_memKeys_any,
-                spec.trigger_memKeys_none, spec.trigger_playerRelationship_atLeast, spec.trigger_playerRelationship_atMost)
-                && isAvailable();
+        return DABarBounties.meetsRequirements(market, MagicBountyLoader.getBountyData(BOUNTY_ID)) && isAvailable();
+    }
+
+    static boolean canOfferSignalLost(MarketAPI market) {
+        String id = DiableSignalLostFleetFactory.BOUNTY_ID;
+        MagicBountySpec spec = MagicBountyLoader.getBountyData(id);
+        if (spec == null || !DiableSignalLostFleetFactory.FLEET_KEY.equals(spec.existing_target_memkey)
+                || !DABarBounties.meetsRequirements(market, spec) || !DAGulfBountyState.acceptedGulf()) return false;
+        return DABarBounties.hasLiveTarget(id, spec);
     }
 
     public static PortsideBarEvent create(MarketAPI market, JSONObject dialogue) {
         if (!canOfferAt(market)) throw new IllegalStateException("Standalone Gulf contract is not available");
-        MagicBountyCoordinator coordinator = MagicBountyCoordinator.getInstance();
-        ActiveBounty active = coordinator.getActiveBounty(BOUNTY_ID);
-        if (active == null) {
-            // existing_target_memkey is checked above: this attaches to the existing fleet.
-            active = coordinator.createActiveBounty(BOUNTY_ID, MagicBountyLoader.getBountyData(BOUNTY_ID));
-        }
-        if (active == null || active.getStage() != ActiveBounty.Stage.NotAccepted) {
-            throw new IllegalStateException("Unable to prepare standalone Gulf contract");
-        }
+        return prepare(BOUNTY_ID, dialogue);
+    }
+
+    static PortsideBarEvent createSignalLost(MarketAPI market, JSONObject dialogue) {
+        if (!canOfferSignalLost(market)) throw new IllegalStateException("SIGNAL LOST is unavailable");
+        return prepare(DiableSignalLostFleetFactory.BOUNTY_ID, dialogue);
+    }
+
+    private static PortsideBarEvent prepare(String id, JSONObject dialogue) {
+        ActiveBounty active = DABarBounties.prepare(id);
         return new DAMagicGulfBarEvent(active, dialogue);
     }
 
     private boolean canAccept(MarketAPI market) {
-        return canOfferAt(market) && MagicBountyCoordinator.getInstance().getActiveBounty(BOUNTY_ID) == bounty;
+        boolean available = BOUNTY_ID.equals(bounty.getKey()) ? canOfferAt(market) : canOfferSignalLost(market);
+        return available && MagicBountyCoordinator.getInstance().getActiveBounty(bounty.getKey()) == bounty;
     }
 
     @Override
@@ -106,6 +107,7 @@ public class DAMagicGulfBarEvent extends BaseBarEvent {
         done = false;
         noContinue = false;
         accessKeyGiven = false;
+        briefingShown = false;
         if (!canAccept(dialog.getInteractionTarget().getMarket())) {
             finishUnavailable();
         }
@@ -126,7 +128,7 @@ public class DAMagicGulfBarEvent extends BaseBarEvent {
         dialog.getVisualPanel().showMapMarker(bounty.getFleetSpawnLocation(), null, null, false, null, null, null);
         text.addPara(line("magicBriefingEnd"));
         options.clearOptions();
-        options.addOption(line("leaveOption"), LEAVE_OPTION);
+        options.addOption(line("magicBriefingExit"), LEAVE_OPTION);
         options.setShortcut(LEAVE_OPTION, Keyboard.KEY_ESCAPE, false, false, false, true);
     }
 
@@ -136,10 +138,10 @@ public class DAMagicGulfBarEvent extends BaseBarEvent {
         if (LEAVE_OPTION.equals(optionData)) {
             done = true;
             noContinue = true;
-        } else if (POSTING_OPTION.equals(optionData) && accessKeyGiven) {
+        } else if (POSTING_OPTION.equals(optionData) && accessKeyGiven && !briefingShown) {
+            //setting done here turns Leave into Continue
+            briefingShown = true;
             showBriefing();
-            done = true;
-            noContinue = false;
         } else if (ACCEPT_OPTION.equals(optionData)) {
             if (accessKeyGiven) return;
             if (!canAccept(dialog.getInteractionTarget().getMarket())) {
@@ -149,8 +151,16 @@ public class DAMagicGulfBarEvent extends BaseBarEvent {
             MagicBountySpec spec = bounty.getSpec();
             bounty.acceptBounty(dialog.getInteractionTarget(), spec.job_reputation_reward, spec.job_forFaction);
             accessKeyGiven = true;
-            text.addPara(line("magicAccessKey"));
             options.clearOptions();
+            if (BOUNTY_ID.equals(bounty.getKey())) {
+                DAGulfBountyState.recordAcceptance();
+                text.addPara(line("magicAccessKey"));
+            } else {
+                JSONArray acceptance = dialogue.optJSONArray("signalLostAcceptance");
+                for (int i = 0; i < acceptance.length(); i++) {
+                    text.addPara(acceptance.optString(i));
+                }
+            }
             options.addOption(line("magicOpenPosting"), POSTING_OPTION);
         }
     }

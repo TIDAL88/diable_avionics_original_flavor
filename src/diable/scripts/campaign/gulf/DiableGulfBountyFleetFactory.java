@@ -29,7 +29,7 @@ import java.util.Random;
 
 import static diable.scripts.util.Diableavionics_stringsManager.txt;
 
-/** Standalone Gulf fleet, using the combat parameters of SWP's Gulf IBB stage. */
+//standalone Gulf, same combat settings as SWP's IBB stage
 public final class DiableGulfBountyFleetFactory {
     private static final int ESCORT_COMBAT_FP = 245;
     private static final float ESCORT_QUALITY = 1.5f;
@@ -90,7 +90,7 @@ public final class DiableGulfBountyFleetFactory {
 
     private static FleetParamsV3 createEscortParams(PersonAPI captain) {
         FactionDoctrineAPI doctrine = Global.getSector().getFaction(Factions.TRITACHYON).getDoctrine().clone();
-        // Match IBB's preference for larger hulls at this combat budget.
+        //favor bigger ships like IBB does at this budget
         if (doctrine.getShipSize() <= 2) doctrine.setShipSize(doctrine.getShipSize() + 1);
         FleetParamsV3 params = new FleetParamsV3(null, null, Factions.TRITACHYON,
                 ESCORT_QUALITY, FleetTypes.TASK_FORCE, ESCORT_COMBAT_FP, 0f, 0f, 0f, 0f, 0f, 0f);
@@ -126,7 +126,7 @@ public final class DiableGulfBountyFleetFactory {
     }
 
     private static void addCommanderSkills(PersonAPI captain, Random random) {
-        // The vanilla skill pool used by SWP's famous_bounty doctrine.
+        //vanilla skills from SWP's famous_bounty doctrine
         List<String> skills = new ArrayList<>(Arrays.asList(Skills.CREW_TRAINING, Skills.COORDINATED_MANEUVERS,
                 Skills.ELECTRONIC_WARFARE, Skills.FIGHTER_UPLINK, Skills.CARRIER_GROUP, Skills.FLUX_REGULATION));
         Collections.shuffle(skills, random);

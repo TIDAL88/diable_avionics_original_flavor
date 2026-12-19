@@ -5,7 +5,7 @@
 
 	"statsScript":"diable.scripts.systems.Diableavionics_shieldStats",
 	
-	# Shield colors are blended by the stats script over 0.5 seconds.
+	#let the script fade the shield colors over 0.5s
 	"shieldThicknessMult":1,
 	"shieldFluctuationMult":0,
 	

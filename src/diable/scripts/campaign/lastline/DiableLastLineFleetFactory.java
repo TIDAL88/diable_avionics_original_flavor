@@ -37,12 +37,8 @@ import java.util.Set;
 
 import static diable.scripts.util.Diableavionics_stringsManager.txt;
 
-/**
- * Builds the save-authored version of The Last Line as a normal campaign fleet.
- *
- * The source save is an authoring tool only. Every variant, officer template, and
- * fleet skill used at runtime is stored in this mod.
- */
+//the save was just for setting up the fleet
+//the mod has all the variants, officers and skills
 public final class DiableLastLineFleetFactory {
 
     public static final String FLEET_ID = "diableavionics_last_line_fleet";
@@ -61,9 +57,8 @@ public final class DiableLastLineFleetFactory {
     private static final int SUBJECT_71_LEVEL = 8;
     private static final String NEX_AUTORESOLVE_STRENGTH_MULT_KEY =
             "$nex_autoresolve_strMult";
-    // Keep this unique roaming encounter near 1,000 effective FP in Nex
-    // autoresolve. NPC losses are handled by Sivie's hidden respawn industry;
-    // player combat is unchanged.
+    //about 1000 FP for Nex autoresolve only
+    //Sivie replaces NPC losses
     private static final float NEX_AUTORESOLVE_STRENGTH_MULT = 6f;
     private static final String NEX_NO_KEEP_SMODS_KEY = "$nex_noKeepSMods";
     private static final String ESCORT_PORTRAIT =
@@ -193,11 +188,7 @@ public final class DiableLastLineFleetFactory {
         return fleet;
     }
 
-    /**
-     * Creates the fixed Virtuous preset through the same flagship path used by
-     * Tartiflette's classic Last Line builder. The fleet remains unspawned until
-     * the handmade escorts and officers have been installed.
-     */
+    //start with Tartiflette's flagship, add our escorts and officers before spawning
     private static CampaignFleetAPI createMagicFlagshipFleet(
             PersonAPI subject71
     ) {
@@ -221,8 +212,8 @@ public final class DiableLastLineFleetFactory {
             );
         }
 
-        // MagicFleetBuilder generates commander skills and may generate officers.
-        // Restore the save-authored Subject 71 build and retain no generated officers.
+        //MagicFleetBuilder rolls skills and sometimes officers too
+        //put Subject 71's skills back and clear the random officers
         configureSubject71Skills(subject71);
         for (OfficerDataAPI officer : fleet.getFleetData().getOfficersCopy()) {
             if (officer.getPerson() != subject71) {
@@ -256,11 +247,8 @@ public final class DiableLastLineFleetFactory {
         );
     }
 
-    /**
-     * Converts the managed encounter into its post-simulation guardian state.
-     * The Virtuous and its special interaction hooks are removed permanently,
-     * while the authored escorts remain under Sivie's fleet manager.
-     */
+    //after the simulation Sivie keeps replacing the escorts
+    //the Virtuous and its special interactions are gone for good
     public static void convertToGuardianFleet(CampaignFleetAPI fleet) {
         if (fleet == null) return;
 
@@ -310,7 +298,6 @@ public final class DiableLastLineFleetFactory {
         }
     }
 
-    /** Removes boss-only hooks after Virtuous leaves either fleet mode. */
     public static void removeVirtuousEncounterHooks(CampaignFleetAPI fleet) {
         if (fleet == null) return;
 
@@ -326,7 +313,6 @@ public final class DiableLastLineFleetFactory {
         );
     }
 
-    /** Removes manager-only memory flags from a fleet when classic mode wins. */
     public static void removeManagedStateForClassicFleet(
             CampaignFleetAPI fleet
     ) {
@@ -372,11 +358,7 @@ public final class DiableLastLineFleetFactory {
         }
     }
 
-    /**
-     * Creates an exact clone of an authored variant and protects it from the
-     * fleet autofit/quality pass. This is the same protection MagicFleetBuilder
-     * applies to preset ships when support autofit is disabled.
-     */
+    //clone the preset and keep autofit and quality rolls off it
     private static FleetMemberAPI createAuthoredMember(String variantId) {
         ShipVariantAPI variant = Global.getSettings().getVariant(variantId);
         if (variant == null) {
@@ -409,7 +391,6 @@ public final class DiableLastLineFleetFactory {
         fleet.getMemoryWithoutUpdate().set(FLEET_VERSION_MEMKEY, FLEET_VERSION);
     }
 
-    /** Checks whether a managed authored fleet is missing an escort. */
     public static boolean hasMissingAuthoredEscorts(
             CampaignFleetAPI fleet
     ) {
@@ -439,10 +420,7 @@ public final class DiableLastLineFleetFactory {
         return false;
     }
 
-    /**
-     * Restores destroyed authored escorts to either form of the managed fleet.
-     * Ship names are the stable serial identifiers for repeated variants.
-     */
+    //several escorts use the same variant, tell them apart by name
     public static boolean restoreMissingAuthoredEscorts(
             CampaignFleetAPI fleet
     ) {
@@ -541,7 +519,7 @@ public final class DiableLastLineFleetFactory {
         return true;
     }
 
-    /** Makes the Maelstrom's D1 unit the guardian's permanent admiral. */
+    //the Maelstrom's D1 takes over for good
     private static void configureGuardianCommander(CampaignFleetAPI fleet) {
         FleetMemberAPI maelstrom = null;
         for (FleetMemberAPI member
@@ -586,8 +564,8 @@ public final class DiableLastLineFleetFactory {
         if (virtuous == null) return;
 
         PersonAPI pilot = virtuous.getCaptain();
-        // Comms use the commander's local memory for the Subject 71 rules.
-        // Reuse the pilot object so a simulation's D1 identity is preserved.
+        //comm rules check the commander's memory
+        //reuse the same pilot so the sim keeps its D1
         if (pilot != null && pilot.getMemoryWithoutUpdate().getBoolean("$virtuous")
                 && fleet.getCommander() != pilot) {
             fleet.setCommander(pilot);
@@ -611,11 +589,8 @@ public final class DiableLastLineFleetFactory {
         return null;
     }
 
-    /**
-     * Subject 71 dies at the end of a successful fleet simulation. Keep the
-     * commander object required by the encounter, but permanently present it
-     * as the Maelstrom's D1 unit from this point onward.
-     */
+    //Subject 71 dies at the end of the sim
+    //keep the commander object for the encounter and turn it into the Maelstrom's D1
     public static void convertSubject71ToD1(CampaignFleetAPI fleet) {
         PersonAPI subject71 = findSubject71(fleet);
         if (subject71 == null) {
@@ -632,10 +607,7 @@ public final class DiableLastLineFleetFactory {
         );
     }
 
-    /**
-     * Replaces the generated build with the level-eight DATA save build.
-     * The existing authored admiral skills remain unchanged.
-     */
+    //level 8 build from the DATA save, leave the fleet skills alone
     private static void configureSubject71Skills(PersonAPI subject71) {
         JSONObject fleetSkills = getOfficerConfig().optJSONObject(FLEET_SKILLS_KEY);
         JSONObject combatSkills = getOfficerConfig().optJSONObject(COMBAT_SKILLS_KEY);
@@ -662,8 +634,8 @@ public final class DiableLastLineFleetFactory {
     }
 
     private static void prepareMember(FleetMemberAPI member) {
-        // MagicFleetBuilder preserves enemy S-mods by default. Last Line boss
-        // S-mods are combat-only and must be stripped by normal recovery.
+        //MagicFleetBuilder normally lets us keep enemy S-mods
+        //lose these on recovery
         member.getVariant().removeTag(
                 Tags.VARIANT_ALWAYS_RETAIN_SMODS_ON_SALVAGE
         );
@@ -671,9 +643,7 @@ public final class DiableLastLineFleetFactory {
         member.getRepairTracker().setCR(member.getRepairTracker().getMaxCR());
     }
 
-    /**
-     * Instantiates one independent officer from the hull's save-authored template.
-     */
+    //separate pilot per ship even when they share a template
     private static PersonAPI createOfficer(String specKey, String serialName) {
         JSONObject config = getOfficerConfig().optJSONObject(specKey);
         if (config == null) {

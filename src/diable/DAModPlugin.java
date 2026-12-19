@@ -168,7 +168,7 @@ public class DAModPlugin extends BaseModPlugin {
 
     @Override
     public PluginPick<MissileAIPlugin> pickMissileAI(MissileAPI missile, ShipAPI launchingShip) {
-        // This callback also runs for scripted spawns and child missiles, once per missile.
+        //once per missile, even for scripted launches and submunitions
         DAPaintjobMissileSprites.apply(missile, launchingShip);
         return switch (missile.getProjectileSpecId()) {
             case SCATTER_MISSILE_ID ->

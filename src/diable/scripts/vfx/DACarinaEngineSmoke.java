@@ -17,7 +17,7 @@ import java.util.Iterator;
 import java.util.List;
 
 final class DACarinaEngineSmoke {
-    // Spectrinho: system engine smoke only; normal exhaust and body effects are separate.
+    //Spectrinho, system smoke only here, exhaust and hull effects are separate
     private static final boolean SKIRMISHER_SYSTEM_ENGINE_SMOKE = false;
     private static final boolean BRAWLER_SYSTEM_ENGINE_SMOKE = true;
     private static final boolean GUARDIAN_SYSTEM_ENGINE_SMOKE = false;
@@ -46,7 +46,7 @@ final class DACarinaEngineSmoke {
                 && "diableavionics_unlockedFlicker".equals(ship.getHullSpec().getShipSystemId());
     }
 
-    /// Ship-centred Virtuous effects. Create ONE of these per ship, not per engine.
+    //once per Virtuous or we get a puff for every engine
 
     static final class VirtuousEffects {
         private static final Color DEFENDER_SMOKE = new Color(155, 202, 255, 13);
@@ -73,7 +73,7 @@ final class DACarinaEngineSmoke {
             defenderWasOn = defenderOn;
             boolean skirmisher = isSkirmisher(ship);
             boolean skirmisherOn = skirmisher && systemOn;
-            // Flicker's falling edge is after arrival; emit once at the ship's current position.
+            //wait for Flicker to end so the puff lands where we arrive
             if (skirmisher && skirmisherWasOn && !skirmisherOn) emitSkirmisherArrival(ship);
             skirmisherWasOn = skirmisherOn;
             if (!systemOn || systemId == null) return;
@@ -123,14 +123,14 @@ final class DACarinaEngineSmoke {
                 float dirY = (float) Math.sin(theta);
                 float r = (float) Math.random() * spawnRadius;
                 loc.set(point.x+dirX*r,point.y+dirY*r);
-                // Keep the main puff compact, with a few slow wisps left at the arrival point.
+                //leave a few wisps behind
                 float outwardSpeed = wisp ? 15f + 30f * (float) Math.random()
                         : 110f + 90f * (float) Math.random();
                 vel.set(shipVel.x+dirX*outwardSpeed,shipVel.y+dirY*outwardSpeed);
                 Vector2f.add(vel, Misc.getPointWithinRadius(rad, 8f), vel);
                 float duration = wisp ? 0.875f + 0.4375f * (float) Math.random()
                         : 0.475f + 0.2125f * (float) Math.random();
-                // The native nebula API picks its own layer. Render the same 4x4 smoke atlas below ships.
+                //vanilla picks the layer for us, draw the 4x4 smoke sheet under the ships
                 SpriteAPI sprite = Global.getSettings().getSprite("misc", "nebula_particles");
                 float tileWidth = sprite.getTextureWidth() / 4f;
                 float tileHeight = sprite.getTextureHeight() / 4f;
@@ -153,11 +153,11 @@ final class DACarinaEngineSmoke {
         }
 
         private void advanceBrawler(float amount, CombatEngineAPI engine, ShipAPI ship) {
-            // Spectros: Temporal Shell effects go here. Give this mode its own timer if needed.
+            //Spectros, Temporal Shell goes here, add a separate timer if needed
         }
 
         private void advanceScout(float amount, CombatEngineAPI engine, ShipAPI ship) {
-            // Spectros: Itano Circus effects go here.
+            //Spectros, Itano Circus goes here
         }
     }
 
@@ -349,7 +349,7 @@ final class DACarinaEngineSmoke {
             //likewise avoid new vector allocations
             Location.set(exhaust.getLocation().x+x,exhaust.getLocation().y+y);
             Velocity.set(ship.getVelocity().x + x, ship.getVelocity().y + y);
-            // Apply randomized drift independently of the narrow emission cone.
+            //let the smoke drift outside the cone
             double driftAngle = Math.random() * Math.PI * 2;
             float driftRadius = (float) Math.sqrt(Math.random()) * length * 0.5f;
             // explicit cast instead of implicit

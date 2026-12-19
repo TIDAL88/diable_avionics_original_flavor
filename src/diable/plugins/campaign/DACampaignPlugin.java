@@ -65,9 +65,8 @@ public class DACampaignPlugin extends BaseCampaignPlugin {
                 DiableLastLineFleetFactory.GUARDIAN_FLEET_MEMKEY
         );
         if (isLastLineInteraction) {
-            // MagicLib's bounty dialog also uses MOD_SPECIFIC and has no
-            // simulation reset callback. Last Line must own this dialog even
-            // while a bounty is tracking its flagship.
+            //MagicLib also uses MOD_SPECIFIC for bounties
+            //we need our own dialog to reset the sim even if there's a bounty on the flagship
             if (Global.getSettings().getModManager().isModEnabled("nexerelin")) {
                 return new PluginPick<InteractionDialogPlugin>(new DANexVirtuousFleetInteractionDialogPluginImpl(), PickPriority.HIGHEST);
             } else {

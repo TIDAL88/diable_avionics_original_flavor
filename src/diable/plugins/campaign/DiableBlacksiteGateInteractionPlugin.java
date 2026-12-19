@@ -8,12 +8,8 @@ import com.fs.starfarer.api.combat.EngagementResultAPI;
 import java.util.Collections;
 import java.util.Map;
 
-/**
- * Reserved interaction hook for the ruptured gate.
- *
- * The entity is currently non-clickable. If interaction is enabled before this plugin receives
- * its future content, close the empty dialog instead of falling through to vanilla gate logic.
- */
+//the ruptured gate isn't clickable yet
+//if that changes, close the dialog before vanilla treats it like a working gate
 public class DiableBlacksiteGateInteractionPlugin implements InteractionDialogPlugin {
 
     @Override

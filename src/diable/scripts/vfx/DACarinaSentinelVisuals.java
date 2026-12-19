@@ -22,7 +22,7 @@ public class DACarinaSentinelVisuals extends BaseEveryFrameCombatPlugin {
     static final String FX = "graphics/carinasentinel/fx/";
     static final Color SHIELD_INNER = new Color(171, 226, 255, 75);
     private CombatEngineAPI engine;
-    // Cache definitions by hull, never combat ship instances.
+    //cache the hull data, never the ships
     private static final Map<String, List<MagicPaintjobSpec>> fighterPaintjobs = new HashMap<>();
     public static boolean isCarina(ShipAPI ship) {
         if (ship == null) return false;
@@ -32,7 +32,7 @@ public class DACarinaSentinelVisuals extends BaseEveryFrameCombatPlugin {
             MagicPaintjobSpec paintjob = MagicPaintjobManager.getCurrentShipPaintjob(ship.getVariant());
             if (paintjob != null && FAMILY.equals(paintjob.getPaintjobFamily())) return true;
         }
-        // MagicLib's carrier inheritance paints the combat fighter without tagging its variant.
+        //MagicLib paints the fighter without tagging its variant
         if (!ship.isFighter() || ship.getHullSpec() == null) return false;
         SpriteAPI sprite = ship.getSpriteAPI();
         if (sprite == null || sprite.getTextureId() == 0) return false;
@@ -59,7 +59,7 @@ public class DACarinaSentinelVisuals extends BaseEveryFrameCombatPlugin {
         if (engine == null || engine.isPaused()) return;
         for (ShipAPI ship : engine.getShips()) {
             DAPaintjobDroneSprites.update(ship);
-            // Fighters may inherit the carrier's paintjob after their first combat frame.
+            //give the carrier a chance to paint its fighters
             boolean carina = ship.isAlive() && isCarina(ship);
             DAPaintjobMissileSprites.updateLoaded(ship, carina);
             if (!carina) continue;
@@ -129,7 +129,7 @@ public class DACarinaSentinelVisuals extends BaseEveryFrameCombatPlugin {
             }
             shield.setInnerColor(SHIELD_INNER);
             shield.setRingColor(Color.WHITE);
-            // Derive from the original rates, rather than multiplying them every frame.
+            //use the original rates or this stacks every frame
             shield.setInnerRotationRate(innerRotation * 0.5f);
             shield.setRingRotationRate(ringRotation * 1.5f);
         }
@@ -139,15 +139,15 @@ public class DACarinaSentinelVisuals extends BaseEveryFrameCombatPlugin {
             CombatEngineAPI engine = Global.getCombatEngine();
             if (entity != null) entity.getLocation().set(ship.getLocation());
             if (engine == null || engine.isPaused() || isExpired()) return;
-            // Body effects run once, including while Guardian has no active engine thrust.
+            //once per ship, even with Guardian sitting still
             if (virtuousEffects != null) virtuousEffects.advance(amount, engine, ship);
             if (ship.getEngineController() == null) return;
             for (ShipEngineAPI exhaust : ship.getEngineController().getShipEngines()) {
                 EngineSlotAPI slot = exhaust.getEngineSlot();
                 originalGlow.putIfAbsent(slot, slot.getGlowSizeMult());
-                // Keep the native flame and timed smoke, without an additional static halo.
+                //keep the flame and smoke, ditch the halo
                 slot.setGlowSizeMult(0f);
-                // Keep mode edges while idle, so resuming thrust does not retrigger the system-entry burst.
+                //keep track while idle or we get another puff when we accelerate
                 smokeEmitters.computeIfAbsent(exhaust, key -> new DACarinaEngineSmoke())
                         .advance(amount, engine, ship, exhaust, canEmitSmoke(ship, exhaust));
             }

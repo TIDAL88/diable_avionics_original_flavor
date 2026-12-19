@@ -173,7 +173,7 @@ public class Diableavionics_assumeControlStats extends BaseShipSystemScript {
         for (ShipAPI fighter : getFighters(ship)) {
             removePlayerControlDamageReduction(fighter);
 
-            // Return control before the hulk check.
+            //give control back before checking for a hulk
             CombatEngineAPI engine = Global.getCombatEngine();
             if (engine != null
                     && engine.getPlayerShip() == fighter

@@ -17,12 +17,8 @@ import diable.scripts.campaign.lastline.DiableLastLineFleetFactory;
 
 import java.util.List;
 
-/**
- * Leashes the Last Line Virtuous to a deployed Coanda, falling back to a Gust,
- * for the opening of combat
- * begins with the first enemy deployment and advances only while combat is
- * unpaused.
- */
+//have the Virtuous escort a Coanda, or a Gust if there's no Coanda
+//count from the first enemy deployment, skip paused time
 public final class DALastLineOpeningEscortPlugin
         extends BaseEveryFrameCombatPlugin {
 
@@ -211,8 +207,7 @@ public final class DALastLineOpeningEscortPlugin
                 && current.getTarget() == target;
 
         if (escortOrderIsCurrent && !targetChanged) {
-            // Keep the live task-manager reference so cleanup removes the
-            // actual active escort task even if Vanilla replaced its object.
+            //vanilla can replace the order, keep the current one so we can cancel it
             escortAssignment = current;
             return;
         }

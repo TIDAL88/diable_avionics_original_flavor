@@ -16,8 +16,7 @@ public class Diableavionics_hexafireFire implements EveryFrameWeaponEffectPlugin
 
     @Override
     public void advance(float amount, CombatEngineAPI engine, WeaponAPI weapon) {
-        // The weapon spec registers this plugin through everyFrameEffect.
-        // Apply projectile effects only in onFire, once for each pellet.
+        //the wpn needs everyFrameEffect but we only want onFire, once per pellet
     }
 
     @Override
@@ -30,9 +29,8 @@ public class Diableavionics_hexafireFire implements EveryFrameWeaponEffectPlugin
 
         p.getVelocity().scale(MathUtils.getRandomNumberInRange(0.9f, 1.05f));
 
-        // Total flux, including soft flux; cap the bonus at +100%.
-        // setDamageAmount also changes getBaseDamageAmount, so never
-        // repeat this multiplication in the per-frame callback.
+        //double damage at 75% flux, soft flux counts too
+        //setDamageAmount changes the base damage too, don't do this every frame
         p.setDamageAmount(p.getBaseDamageAmount() * (1 + fluxBoost));
 
         if (MagicRender.screenCheck(0.25f, weapon.getLocation())) {

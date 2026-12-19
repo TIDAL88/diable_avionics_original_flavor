@@ -16,11 +16,10 @@ import diable.scripts.world.DiableavionicsGen;
 import org.magiclib.bounty.MagicBountyCoordinator;
 
 /**
- * Hidden Sivie infrastructure that owns The Last Line campaign fleet.
+ * Sivie looks after The Last Line.
  *
- * NPC Virtuous losses are rebuilt after thirty days. A simulation transfer or
- * player-created Virtuous wreck instead leaves a renewable escort-only
- * guardian fleet behind.
+ * If NPCs kill the Virtuous, Sivie replaces it after 30 days.
+ * If the player gets the wreck or the transfer, only the escorts come back.
  *
  * @author After/Aero
  */
@@ -198,8 +197,7 @@ public class DALastLineFleetIndustry extends BaseIndustry
                 && battle.isPlayerInvolved()
                 && !battle.onPlayerSide(reportedFleet);
         if (playerDestroyedLastLine) {
-            // If the loot listener creates the unique wreck, it switches the
-            // manager to the renewable escort-only guardian state.
+            //if we dropped the wreck, Sivie only replaces the escorts
             scheduleRespawn(false);
             return;
         }
@@ -358,8 +356,7 @@ public class DALastLineFleetIndustry extends BaseIndustry
 
     private void synchronizeResolvedState() {
         if (isVirtuousClaimed()) {
-            // Guardian support remains renewable after the unique ship is claimed.
-            // Preserve the one-time wreck/drop flag.
+            //let the escorts respawn, leave the wreck flag alone
             Global.getSector().getMemoryWithoutUpdate().unset(RESOLVED_MEMKEY);
             resetBountyOnNextSpawn = false;
             return;

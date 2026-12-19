@@ -5,7 +5,7 @@ import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.impl.combat.BattleCreationPluginImpl;
 import diable.scripts.campaign.gulf.DiableGulfPart2CombatPlugin;
 
-/** Installs the First Relay arrival sequence only for its authored battle. */
+//only jump the First Relay in for this fight
 public final class DiableGulfPart2BattleCreationPlugin
         extends BattleCreationPluginImpl {
 

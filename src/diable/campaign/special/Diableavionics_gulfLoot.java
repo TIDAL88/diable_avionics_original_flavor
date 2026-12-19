@@ -95,7 +95,7 @@ public class Diableavionics_gulfLoot implements FleetEventListener{
                 Global.getSector().getMemoryWithoutUpdate().set(GULF_DROP_ALREADY,true); 
             }
 
-            // Part II is a persistent Important-intel quest and begins as soon as Gulf is dealt with.
+            //check if we can start part II now that the Gulf is dealt with
             DiableGulfPart2Intel.ensureStarted();
         }
     }

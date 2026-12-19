@@ -6,10 +6,7 @@ import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.ViewportAPI;
 import org.lwjgl.opengl.GL11;
 
-/**
- * Lightweight, screen-locked simulator display treatment.
- * Uses only fixed-function alpha blending: no shaders, stencil, or libraries.
- */
+//draw the simulator scanlines in screen space, no shaders needed
 public class DASimulacrumScanlineOverlay
         extends BaseEveryFrameCombatPlugin {
 
@@ -65,12 +62,10 @@ public class DASimulacrumScanlineOverlay
 
         GL11.glBegin(GL11.GL_QUADS);
 
-        // A restrained dark teal wash ties the combat scene to the display.
         GL11.glColor4f(TINT_RED, TINT_GREEN, TINT_BLUE, TINT_ALPHA);
         drawQuad(left, bottom, right, top);
 
-        // UI coordinates keep the pattern fixed to the physical display;
-        // camera zoom and movement cannot alter its width or spacing.
+        //use screen pixels so the lines don't grow when we zoom in
         GL11.glColor4f(LINE_RED, LINE_GREEN, LINE_BLUE, LINE_ALPHA);
         for (float pixelY = 0f;
              pixelY < top;

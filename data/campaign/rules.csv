@@ -11,6 +11,14 @@ RollProbability 0.3",DASuspiciousAgentCMD add,,,
 daGulfAgentStationed,AddBarEvents,DASuspiciousAgentCMD isStationed,DASuspiciousAgentCMD add,,,
 daGulfAgentApproach,DialogOptionSelected,$option == da_suspicious_agent_approach,DASuspiciousAgentCMD open,,,
 ,,,,,,
+# Save the Children bar contact,,,,,,
+daCharityDiscovery,AddBarEvents,"DACharityCMD canDiscover
+RollProbability 0.3","AddBarEvent da_charity_approach ""Talk to the woman with the charity pin"" ""A woman in an immaculate suit is practicing a smile in the dark glass of her TriPad. A little enamel sun, the sort you get for donating to a charity, is pinned to her lapel. She looks up and smiles at you, her eyes crinkling with delight. Even having seen the rehearsal, you find yourself smiling back."" highlight",,,
+daCharityStationed,AddBarEvents,DACharityCMD isStationed,"AddBarEvent da_charity_approach ""Rejoin the charity representative"" ""The woman from Brighter Future For Everyone gives you a small wave from her table."" highlight",,,
+daCharityApproach,DialogOptionSelected,$option == da_charity_approach,DACharityCMD open,,,
+daCharityAccept,DialogOptionSelected,$option == da_charity_accept,DACharityCMD accept,,,
+daCharityExit,DialogOptionSelected,$option == da_charity_exit,BarCMD returnFromEvent false,,,
+,,,,,,
 # Diable Avionics fleet greeting lines,,,,,,
 greetingDAFriendly,OpenCommLink,"$faction.id == diableavionics
 $faction.friendlyToPlayer","$menuState = fleetConvMain 0

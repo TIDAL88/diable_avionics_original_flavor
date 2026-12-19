@@ -73,7 +73,7 @@ public class Diableavionics_shieldStats extends BaseShipSystemScript {
             float step = amount / SHIELD_COLOR_FADE_TIME;
             colorLevel = active ? Math.min(1f, colorLevel + step) : Math.max(0f, colorLevel - step);
             if (!active && colorLevel > 0f) {
-                // Keep the native 0.1-second shield-effect reset from interrupting this fade.
+                //vanilla resets the shield effect every 0.1s, keep the fade going
                 shield.applyShieldEffects(null, null, 0f, 0f, 0f);
             }
             shield.setInnerColor(blendColor(originalInnerColor, SHIELD_INNER_COLOR, colorLevel));

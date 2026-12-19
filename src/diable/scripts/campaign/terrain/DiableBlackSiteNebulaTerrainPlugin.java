@@ -6,11 +6,7 @@ import org.lwjgl.opengl.GL11;
 
 import java.awt.Color;
 
-/**
- * Visual-only amber nebula used at the perimeter of the Black Site. It keeps
- * the vanilla tiled-nebula renderer, but deliberately has no campaign effects,
- * tooltip, AI avoidance flag, or music suppression.
- */
+//just scenery, use the vanilla nebula tiles and skip the campaign effects
 public class DiableBlackSiteNebulaTerrainPlugin extends NebulaTerrainPlugin {
 
     private static final Color SYSTEM_COLOR = new Color(255, 190, 105, 145);
@@ -21,7 +17,7 @@ public class DiableBlackSiteNebulaTerrainPlugin extends NebulaTerrainPlugin {
         return SYSTEM_COLOR;
     }
 
-    /** Keeps the distant system-map spiral legible without over-brightening flight view. */
+    //keep the spiral visible on the map without lighting up the whole system in flight
     @Override
     public void preMapRender(float alphaMult) {
         GL11.glEnable(GL11.GL_BLEND);
@@ -37,7 +33,6 @@ public class DiableBlackSiteNebulaTerrainPlugin extends NebulaTerrainPlugin {
 
     @Override
     public void applyEffect(SectorEntityToken entity, float days) {
-        // Cosmetic terrain: do not alter sensor range or maximum burn.
     }
 
     @Override

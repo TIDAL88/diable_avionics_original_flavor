@@ -4,7 +4,7 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.graphics.SpriteAPI;
 
-/** Source-paintjob inheritance for system-launched Snap Drones, shared by Carina Sentinel and PFID. */
+//Carina Sentinel and PFID Snap Drones
 final class DAPaintjobDroneSprites {
     private static final String KEY = "diableavionics_carina_snap_drone";
     private static final String HULL = "diableavionics_warlust_drone";
@@ -27,7 +27,7 @@ final class DAPaintjobDroneSprites {
     static void update(ShipAPI drone) {
         if (!drone.isAlive() || drone.getHullSpec() == null || !HULL.equals(drone.getHullSpec().getHullId())) return;
         ShipAPI source = drone.getDroneSource();
-        // The engine may assign the source after the drone's first combat frame.
+        //the drone may not have a source on the first frame
         if (source == null || source == drone) return;
         Original original = (Original) drone.getCustomData().get(KEY);
         String family = DACarinaSentinelVisuals.isCarina(source) ? "carinasentinel"
@@ -54,7 +54,7 @@ final class DAPaintjobDroneSprites {
         painted.setAlphaMult(current.getAlphaMult());
         painted.setAngle(current.getAngle());
         painted.setColor(current.getColor());
-        // Touch only the combat instance; system drones can share a stored variant.
+        //drones can share a variant, only paint this one
         drone.setSprite(painted);
         drone.setCustomData(KEY, new Original(stock, family));
     }

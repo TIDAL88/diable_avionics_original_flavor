@@ -54,8 +54,7 @@ public class Diableavionics_calmEffect implements EveryFrameWeaponEffectPlugin {
         }
 
 
-        // Apply the Calm's current MagicLib paintjob family
-        // to newly-deployed system drones.
+        //give the new drones the Calm's paintjob
         syncDronePaintjobs();
 
 
@@ -184,7 +183,7 @@ public class Diableavionics_calmEffect implements EveryFrameWeaponEffectPlugin {
         MagicPaintjobSpec calmPaintjob =
                 MagicPaintjobManager.getCurrentShipPaintjob(ship.getVariant());
 
-        // Normal/unpainted Calm: nothing to propagate.
+        //no paintjob
         if (calmPaintjob == null) {
             return;
         }
@@ -202,7 +201,6 @@ public class Diableavionics_calmEffect implements EveryFrameWeaponEffectPlugin {
                 continue;
             }
 
-            // This particular drone has already been handled.
             if (drone.getCustomData().containsKey(DRONE_PAINTJOB_KEY)) {
                 continue;
             }

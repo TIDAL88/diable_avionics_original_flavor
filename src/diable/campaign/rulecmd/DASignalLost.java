@@ -11,7 +11,7 @@ import org.magiclib.bounty.MagicBountyCoordinator;
 import java.util.List;
 import java.util.Map;
 
-/** Compatibility for older bounty offers that still fire DAPressureCheckPicked. */
+//old offers still call DAPressureCheckPicked
 public class DASignalLost extends BaseCommandPlugin {
     @Override
     public boolean execute(String ruleId, InteractionDialogAPI dialog,

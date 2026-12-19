@@ -2,9 +2,7 @@ package diable;
 
 import lunalib.lunaSettings.LunaSettings;
 
-/**
- * Isolated optional LunaLib access. This class is only loaded when LunaLib is enabled.
- */
+//only load this if LunaLib is enabled
 public final class DAOptionalLunaSettings {
 
     private static final String MOD_ID = "diableavionics";

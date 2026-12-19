@@ -1,0 +1,22 @@
+{
+    "opening": [
+        "\"Captain, could I trouble you for a moment? I'm with Brighter Future For Everyone.\" She offers you a seat.",
+        "The left corner of her mouth lifts a fraction before the right. It gives her smile a disarming hint of mischief. You wonder how long it took her to get the timing right.",
+        "\"You can put your credit chip away. We're quite well funded.\"",
+        "She turns her TriPad around. A little girl in an oversized flight suit beams up at you from the cockpit of a Wanzer.",
+        "\"They took this at a Diable Avionics recruitment fair. The children got to sit in a real Wanzer and take a picture home.\"",
+        "She swipes to a grainy still of a row of uniformed pilots standing at attention. One face has been circled.",
+        "\"Here she is again, eighteen months later.\"",
+        "\"We'd like to put a stop to that.\"",
+        "The next image is a remarkably detailed order of battle.",
+        "\"This is The Last Line. We're offering a reward for the destruction of its flagship, the Virtuous. Would you be interested, Captain?\""
+    ],
+    "returning": "There's that warm smile again. \"Have you given our proposal some thought, Captain?\" She brings up the fleet roster for The Last Line. The Virtuous is circled in red.",
+    "payment": "Payment on completion is %s.",
+    "deadline": "You have %s from acceptance.",
+    "accept": "\"I'll take the contract.\"",
+    "decline": "Decline the offer and leave",
+    "accepted": "\"Thank you, Captain. On behalf of the children, of course.\" She sends the full posting to your TriPad.",
+    "unavailable": "The charity has withdrawn its offer.",
+    "leave": "Leave"
+}

@@ -4,7 +4,7 @@ import com.fs.starfarer.api.EveryFrameScript;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.util.IntervalUtil;
 
-/** Watches for the player acquiring a Gulf after a save has already been loaded. */
+//in case we picked up a Gulf after loading the save
 public class DiableGulfPart2TriggerScript implements EveryFrameScript {
 
     private final IntervalUtil checkInterval = new IntervalUtil(0.05f, 0.05f);

@@ -19,12 +19,7 @@ import diable.scripts.campaign.gulf.DiableGulfPart2Music;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Starts Gulf Part II as a normal fleet encounter.
- *
- * This intentionally does not extend SalvageDefenderInteraction: that class owns the probe and
- * automated-defense copy which kept leaking into the quest presentation.
- */
+//SalvageDefenderInteraction gives us the probe and automated defenses text
 public class DiableGulfPart2DefenderInteraction extends BaseCommandPlugin {
 
     private static final String ENGAGE_TEXT = "\"Action stations.\"";
@@ -104,7 +99,7 @@ public class DiableGulfPart2DefenderInteraction extends BaseCommandPlugin {
                     FleetEncounterContext context,
                     CargoAPI salvage
             ) {
-                // The quest's guaranteed hullmod is awarded by the station dialog after victory.
+                //the station gives out the hullmod after the fight
             }
         };
 
@@ -128,8 +123,7 @@ public class DiableGulfPart2DefenderInteraction extends BaseCommandPlugin {
         public void advance(float amount) {
             super.advance(amount);
 
-            // Other campaign listeners may append commander skill panels on the first frame after
-            // the interaction target becomes a fleet. Wait one additional frame so this stays last.
+            //give the other listeners a frame to add the commander's skills first
             if (!postSkillReportTextAdded && ++advanceCount >= 2) {
                 postSkillReportTextAdded = true;
                 addPostSkillReportText(dialog);

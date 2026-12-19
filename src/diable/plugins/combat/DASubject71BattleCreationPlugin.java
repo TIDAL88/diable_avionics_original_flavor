@@ -8,9 +8,7 @@ import com.fs.starfarer.api.impl.combat.BattleCreationPluginImpl;
 import com.fs.starfarer.api.mission.MissionDefinitionAPI;
 import diable.plugins.campaign.DALastLineOpeningEscortPlugin;
 
-/**
- * Combat setup shared by the normal-mode Last Line encounter and simulator.
- */
+//shared by the regular Last Line fight and the simulator
 public class DASubject71BattleCreationPlugin extends BattleCreationPluginImpl {
     public static final String SIMULATION_RUNNING_KEY = "$simulationRunning";
     private static final String SIMULACRUM_BACKGROUND =
@@ -23,11 +21,7 @@ public class DASubject71BattleCreationPlugin extends BattleCreationPluginImpl {
 
     private boolean simulation;
 
-    /**
-     * Must be called before InteractionDialogAPI.startBattle(). Vanilla's
-     * battle builder copies the containing location's background during
-     * combat definition creation.
-     */
+    //swap the background before startBattle() copies the old one
     public static void prepareSimulationBattle(
             BattleCreationContext context,
             LocationAPI location
@@ -50,9 +44,7 @@ public class DASubject71BattleCreationPlugin extends BattleCreationPluginImpl {
     }
 
     public static boolean isSimulationBattleActive(CampaignFleetAPI fleet) {
-        // The fleet flag survives combat setup and is also consumed by the
-        // post-simulation dialog rules. Background cleanup must not disable
-        // the ship/reputation reset in backFromEngagement().
+        //leave the sim flag alone, backFromEngagement() still needs it to reset ships and rep
         return fleet != null && fleet.getMemoryWithoutUpdate().getBoolean(SIMULATION_RUNNING_KEY);
     }
 
@@ -66,7 +58,7 @@ public class DASubject71BattleCreationPlugin extends BattleCreationPluginImpl {
         context.objectivesAllowed = true;
         simulation = isSimulationBattleActive(context.getOtherFleet());
         if (!simulation) {
-            // Clean up any swap left behind by an interrupted simulation.
+            //in case the last sim got interrupted
             restoreSimulationBackground();
         }
         super.initBattle(context, loader);

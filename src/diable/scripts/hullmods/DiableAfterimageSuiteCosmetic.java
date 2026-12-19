@@ -172,7 +172,7 @@ public class DiableAfterimageSuiteCosmetic extends BaseHullMod {
         public void advance(float amount) {
             if (ship == null || !ship.isAlive() || ship.getEngineController() == null) return;
 
-            // Keep the listener so changing paintjobs can resume the selected aesthetics mode.
+            //keep listening in case we switch paintjobs again
             if (hasPaintjobEngineEffects(ship)) {
                 if (engineEffectLevel > 0f) {
                     ship.getEngineController().fadeToOtherColor(this, ENGINE_COLOR, EMPTY_COLOR, 0f, 0.33f);

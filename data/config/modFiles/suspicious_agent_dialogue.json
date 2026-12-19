@@ -13,6 +13,27 @@
         "\"The engineers wanted to take the ship apart. The admirals wanted to keep it. Neither got quite what they wanted.\" He smiles briefly, then checks the entrance. \"Now the Corporation wants it gone, and they're willing to pay an outsider to do the job. Interested?\"",
         "\"I'll be on this station for the time being... Do me a favor and don't take too long, all right? I'd rather not spend another night here.\""
     ],
+    "signalLostDescription": "A familiar face catches your eye across the room. The thin man in the worn civilian jacket is already halfway out of his seat, beckoning you over.",
+    "signalLostApproach": "Join the familiar man at his table",
+    "signalLostOpening": [
+        "\"Remember me?\" He manages a smile. \"How about another job?\"",
+        "An access key lies on the table between you, his knee is working away beneath it.",
+        "A pair of DSF officers passes your table. For a fraction of a second, his back straightens.",
+        "\"Same client as last time. Considerably better pay.\" He glances at his TriPad. \"I'd give you the usual sales pitch, Captain, but I've been sitting on this one for three days and I'd very much like to get some sleep.\"",
+        "He slides the key towards you.",
+        "\"One small courtesy, if you wouldn't mind. Whatever you see on there, I'd rather you didn't ask me about it.\""
+    ],
+    "signalLostReturning": [
+        "He hasn't moved. Neither has the access key.",
+        "\"Changed your mind, Captain?\"",
+        "His knee is still going."
+    ],
+    "signalLostContractOption": "\"I'll take it.\"",
+    "signalLostAcceptance": [
+        "For the first time since you sat down, his knee stops moving.",
+        "\"Thank you, Captain.\"",
+        "He seems to mean it."
+    ],
     "contractOption": "\"I'll take the contract.\"",
     "leaveOption": "Excuse yourself and leave",
     "contractUnavailable": "The agent keeps the contract sealed for now.",
@@ -24,5 +45,6 @@
     "magicReputation": "The Admiralty will look kindly on a job well done.",
     "magicAccessKey": "He slides an access key across the table. \"Restricted listings. That'll get you in. You didn't get it from me.\"",
     "magicOpenPosting": "Open the restricted posting",
-    "magicBriefingEnd": "You look up from your TriPad. His chair is empty."
+    "magicBriefingEnd": "You look up from your TriPad. His chair is empty.",
+    "magicBriefingExit": "Leave"
 }

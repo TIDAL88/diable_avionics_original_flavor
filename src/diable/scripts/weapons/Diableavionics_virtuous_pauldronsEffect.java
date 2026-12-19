@@ -91,7 +91,7 @@ public class Diableavionics_virtuous_pauldronsEffect implements EveryFrameWeapon
             return;
         }
         
-        // Large battle-setup updates must not overshoot the sway target.
+        //clamp the sway or the pauldrons overshoot on long frames during setup
         float mult=Math.min(1f, SNAPINESS*amount);
         
         //acceleration sway

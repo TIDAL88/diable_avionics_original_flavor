@@ -61,7 +61,7 @@ public class Diableavionics_vaporAI implements ShipSystemAIScript {
 
             Vector2f start = shot.getLocation();
             Vector2f velocity = shot.getVelocity();
-            // Trace against the current hull in the ship's moving reference frame.
+            //subtract our velocity so we can test against the hull where it is now
             end.set(start.x + (velocity.x - shipVelocity.x) * lookahead,
                     start.y + (velocity.y - shipVelocity.y) * lookahead);
             if (!CollisionUtils.getCollides(start, end, shipPosition, ship.getCollisionRadius())
@@ -84,7 +84,7 @@ public class Diableavionics_vaporAI implements ShipSystemAIScript {
 
             DamageAPI damage = beam.getDamage();
             float predictedDamage = damage.getDamage() * lookahead;
-            // Endpoints can land slightly inside the shield circle due to collision precision.
+            //allow a pixel for beams that stop just inside the shield
             if (shieldUp && beam.getTo() != null && shield.isWithinArc(beam.getTo())
                     && !MathUtils.isWithinRange(shield.getLocation(), beam.getTo(), shield.getRadius() - 1f)) {
                 shieldFlux += predictedDamage * damage.getType().getShieldMult() * shieldCost;

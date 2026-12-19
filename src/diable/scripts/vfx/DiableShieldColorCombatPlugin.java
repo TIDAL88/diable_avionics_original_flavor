@@ -11,12 +11,9 @@ import java.awt.Color;
 import java.util.List;
 
 /**
- * Applies the optional LunaLib shield color to live Diable ships.
+ * Apply the LunaLib color once the ship has a shield.
  * <p>
- * This follows the same reliable pattern used by faction shield hullmods:
- * correct the live shield after combat initialization. The color comparison
- * keeps the per-frame work negligible, and the Virtuous Citadel is allowed to
- * control its own temporary shield effect while active.
+ * Only touch it if the color changed. Citadel handles its own shield while active.
  */
 public class DiableShieldColorCombatPlugin extends BaseEveryFrameCombatPlugin {
 
@@ -58,7 +55,7 @@ public class DiableShieldColorCombatPlugin extends BaseEveryFrameCombatPlugin {
             if (SHIELD_COLOR_RED.equals(mode)) return RED_SHIELD_INNER_COLOR;
             if (SHIELD_COLOR_CYAN.equals(mode)) return CYAN_SHIELD_INNER_COLOR;
         } catch (Throwable ignored) {
-            // LunaLib is optional; retain stock colors if its setting is unavailable.
+            //stick with the stock colors
         }
         return null;
     }

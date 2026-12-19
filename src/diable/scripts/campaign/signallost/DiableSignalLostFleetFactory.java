@@ -96,7 +96,7 @@ public final class DiableSignalLostFleetFactory {
             }
         }
 
-        // Replace MagicLib's generated escorts and any extra doctrine skills on the commander.
+        //replace MagicLib's escorts and strip any extra doctrine skills
         for (OfficerDataAPI officer : data.getOfficersCopy()) {
             if (officer.getPerson() != commander) {
                 data.removeOfficer(officer.getPerson());

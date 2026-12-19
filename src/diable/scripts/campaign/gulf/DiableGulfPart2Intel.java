@@ -17,9 +17,6 @@ import java.awt.Color;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-/**
- * Important-intel entry and campaign location for the second Gulf encounter.
- */
 public class DiableGulfPart2Intel extends BaseIntelPlugin {
 
     public static final String STARTED_MEMKEY = "$da_gulf_part2_started";
@@ -49,11 +46,8 @@ public class DiableGulfPart2Intel extends BaseIntelPlugin {
         setImportant(true);
     }
 
-    /**
-     * Starts Part II once when the player possesses a Gulf and reaches the minimum level.
-     * STARTED_MEMKEY is a permanent latch: losing the ship, acquiring another one, or using the
-     * console cannot start a second copy.
-     */
+    //start part II when we have a Gulf and the required level
+    //never clear STARTED_MEMKEY or we can get the quest twice
     public static void ensureStarted() {
         if (Global.getSector() == null) return;
 

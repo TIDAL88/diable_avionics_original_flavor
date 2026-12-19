@@ -25,7 +25,7 @@ public final class DASignalLostBattleCreationPlugin extends BattleCreationPlugin
     @Override
     public void initBattle(BattleCreationContext context, MissionDefinitionAPI loader) {
         super.initBattle(context, loader);
-        // Preserve the battle settings applied by MagicLib's bounty plugin.
+        //keep MagicLib's bounty settings
         if (context.getOtherFleet().getMemoryWithoutUpdate().getBoolean(MemFlags.FLEET_FIGHT_TO_THE_LAST)) {
             context.aiRetreatAllowed = false;
             context.fightToTheLast = true;
@@ -35,7 +35,7 @@ public final class DASignalLostBattleCreationPlugin extends BattleCreationPlugin
     @Override
     public void afterDefinitionLoad(CombatEngineAPI engine) {
         super.afterDefinitionLoad(engine);
-        // The campaign calls this immediately before switching to the combat state.
+        //last chance before combat
         Global.getSector().addTransientScript(new RestoreCampaignMusic());
         DiableGulfPart2Music.start();
     }

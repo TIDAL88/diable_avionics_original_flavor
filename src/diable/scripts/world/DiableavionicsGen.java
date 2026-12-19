@@ -60,8 +60,7 @@ public class DiableavionicsGen implements SectorGeneratorPlugin {
 
         SharedData.getData().getPersonBountyEventData().addParticipatingFaction("diableavionics");
 
-        // The generator is also called on game load to maintain DA's campaign content. Starting
-        // relationships must only be applied once or they overwrite live diplomacy every load.
+        //this also runs on load, don't reset everybody's relations
         MemoryAPI memory = sector.getMemoryWithoutUpdate();
         if (memory.getBoolean(RELATIONSHIPS_INITIALIZED_MEMKEY)) return;
 
@@ -178,7 +177,6 @@ public class DiableavionicsGen implements SectorGeneratorPlugin {
         spawnVirtuous(target);
     }
 
-    /** Creates one managed Last Line fleet at the supplied source. */
     public static CampaignFleetAPI spawnVirtuous(SectorEntityToken target) {
         if (target == null) return null;
 
@@ -247,9 +245,7 @@ public class DiableavionicsGen implements SectorGeneratorPlugin {
         }
     }
 
-    /**
-     * Applies the quest and recovery hooks shared by both Last Line modes.
-     */
+    //both versions of The Last Line need the same quest and recovery flags
     private static void configureVirtuousEncounter(
             CampaignFleetAPI virtuous,
             PersonAPI virtuousCaptain
@@ -289,10 +285,7 @@ public class DiableavionicsGen implements SectorGeneratorPlugin {
         }
     }
 
-    /**
-     * Tartiflette's original procedurally reinforced The Last Line encounter.
-     * Keep this builder unchanged: LunaLib's easy-mode setting points here.
-     */
+    //Tartiflette's original fleet with random reinforcements, used for easy mode
     private static CampaignFleetAPI createClassicLastLineFleet(
             SectorEntityToken target,
             PersonAPI virtuousCaptain,
@@ -317,9 +310,6 @@ public class DiableavionicsGen implements SectorGeneratorPlugin {
                     .create();
     }
 
-    /**
-     * Entry point for the save-authored default encounter.
-     */
     private static CampaignFleetAPI createHandmadeLastLineFleet(
             SectorEntityToken target,
             PersonAPI virtuousCaptain
@@ -335,7 +325,7 @@ public class DiableavionicsGen implements SectorGeneratorPlugin {
         try {
             return DAOptionalLunaSettings.useClassicLastLineFleet();
         } catch (Throwable ignored) {
-            // LunaLib is optional; the revamped handmade fleet is the default.
+            //no LunaLib, use the handmade fleet
             return false;
         }
     }
@@ -360,7 +350,7 @@ public class DiableavionicsGen implements SectorGeneratorPlugin {
         ActiveBounty active = coordinator == null ? null : coordinator.getActiveBounty(DiableSignalLostFleetFactory.BOUNTY_ID);
         CampaignFleetAPI fleet;
         if (active != null) {
-            // Keep the original fleet object referenced by intel in pre-patrol saves.
+            //old saves still have intel pointing at this fleet
             if (active.getStage() != ActiveBounty.Stage.Accepted
                     && active.getStage() != ActiveBounty.Stage.NotAccepted) return;
             fleet = active.getFleet();
@@ -436,7 +426,7 @@ public class DiableavionicsGen implements SectorGeneratorPlugin {
             gulf.addEventListener(new Diableavionics_gulfLoot());
 
             gulf.getMemoryWithoutUpdate().set("$gulf", true);
-            // Match MagicLib's bounty protection from the moment this existing target spawns.
+            //protect the target as soon as it spawns, like MagicLib does
             gulf.getMemoryWithoutUpdate().set(MemFlags.FLEET_IGNORES_OTHER_FLEETS, true);
             gulf.getMemoryWithoutUpdate().set(MemFlags.FLEET_IGNORED_BY_OTHER_FLEETS, true);
             gulf.getMemoryWithoutUpdate().set(MemFlags.FLEET_DO_NOT_IGNORE_PLAYER, true);

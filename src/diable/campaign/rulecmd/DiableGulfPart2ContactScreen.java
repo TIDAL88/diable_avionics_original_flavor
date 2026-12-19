@@ -14,9 +14,7 @@ import diable.scripts.campaign.gulf.DiableGulfPart2Music;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Locked contact screen shown after the player commits to investigating the Blacksite signal.
- */
+//Blacksite contact after we follow the signal
 public class DiableGulfPart2ContactScreen extends BaseCommandPlugin {
 
     public static final String ATTEMPT_CONTACT_OPTION_ID = "DAGulfPart2AttemptContact";
@@ -34,7 +32,7 @@ public class DiableGulfPart2ContactScreen extends BaseCommandPlugin {
                 DiableGulfPart2FleetFactory.getOrCreateFleet(dialog.getInteractionTarget());
 
         if (defenderFleet == null) {
-            // Do not soft-lock a save if another mod prevents the campaign fleet from spawning.
+            //let the player leave if the fleet failed to spawn
             dialog.getTextPanel().addPara(
                     "The drive signatures disappear before your sensors can resolve the contact."
             );
@@ -50,14 +48,14 @@ public class DiableGulfPart2ContactScreen extends BaseCommandPlugin {
             contact = Global.getFactory().createPerson();
             defenderFleet.setCommander(contact);
         }
-        // This is deliberately still the station's rules dialog: only the contact portrait and
-        // scarydacrest faction crest are shown here, with no fleet-comparison panel.
+        //stay in the station dialog for the portrait and scarydacrest
+        //otherwise we also get the fleet comparison
         contact.setFaction(DiableGulfPart2Intel.ENEMY_FACTION_ID);
         contact.setPortraitSprite(DiableGulfPart2Intel.ENEMY_PORTRAIT);
         dialog.showVisualPanel();
         dialog.getVisualPanel().showPersonInfo(contact);
 
-        // From this point onward there is deliberately no leave or back option.
+        //no going back from here
         dialog.getOptionPanel().clearOptions();
         dialog.getOptionPanel().addOption(
                 "\"Recall the survey team. Now.\"",

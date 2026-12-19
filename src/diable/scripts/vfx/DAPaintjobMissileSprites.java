@@ -63,7 +63,7 @@ public final class DAPaintjobMissileSprites {
         }
         for (WeaponAPI weapon : weapons) {
             if (!state.weapons.add(weapon)) continue;
-            // These sprites live in a separate list, outside MagicLib's weapon sprite mappings.
+            //MagicLib's weapon paintjobs miss these sprites
             List<MissileRenderDataAPI> loaded = weapon.getMissileRenderData();
             if (loaded == null) continue;
             for (MissileRenderDataAPI data : loaded) {

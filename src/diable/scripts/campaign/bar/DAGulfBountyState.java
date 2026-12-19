@@ -7,6 +7,8 @@ import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.util.Misc;
 import diable.scripts.campaign.gulf.DiableGulfPart2Intel;
+import org.magiclib.bounty.ActiveBounty;
+import org.magiclib.bounty.MagicBountyCoordinator;
 
 final class DAGulfBountyState {
     private static final String ACQUIRED_KEY = "$da_ibb_gulf_acquired";
@@ -15,6 +17,27 @@ final class DAGulfBountyState {
 
     static boolean useIBB() {
         return Global.getSettings().getModManager().isModEnabled("swp") && DAIBBGulfBarEvent.isIBBEnabled();
+    }
+
+    private static final String ACCEPTED_KEY = "$da_gulf_contract_accepted";
+
+    static void recordAcceptance() {
+        Global.getSector().getMemoryWithoutUpdate().set(ACCEPTED_KEY, true);
+    }
+
+    static boolean acceptedGulf() {
+        MemoryAPI memory = Global.getSector().getMemoryWithoutUpdate();
+        if (memory.getBoolean(ACCEPTED_KEY)) return true;
+
+        //old save or picked up the bounty elsewhere
+        MagicBountyCoordinator coordinator = MagicBountyCoordinator.getInstance();
+        ActiveBounty gulf = coordinator == null ? null : coordinator.getActiveBounty(DAMagicGulfBarEvent.BOUNTY_ID);
+        boolean accepted = (gulf != null && gulf.acceptedBountyTimestamp != null)
+                || memory.getBoolean("$diable_gulf_succeeded")
+                || memory.getBoolean("$diable_gulf_failed")
+                || (Global.getSettings().getModManager().isModEnabled("swp") && DAIBBGulfBarEvent.wasAccepted());
+        if (accepted) recordAcceptance();
+        return accepted;
     }
 
     static boolean isGulf(FleetMemberAPI ship) {

@@ -22,9 +22,9 @@ public class DASuspiciousAgentCMD extends BaseCommandPlugin {
         DASuspiciousAgentBarEvent agent = DASuspiciousAgentBarEvent.getInstance();
         switch (params.get(0).getString(memoryMap)) {
             case "canDiscover":
-                return !agent.hasBeenApproached() && agent.shouldShowAtMarket(market);
+                return !agent.isReturningContact(market) && agent.shouldShowAtMarket(market);
             case "isStationed":
-                return agent.hasBeenApproached() && agent.shouldShowAtMarket(market);
+                return agent.isReturningContact(market) && agent.shouldShowAtMarket(market);
             case "add":
                 agent.addToBar(market);
                 return true;

@@ -140,7 +140,7 @@ public class DANexVirtuousFleetInteractionDialogPluginImpl extends NexFleetInter
     }
 
     public void refreshFleetsAfterTransfer() {
-        // Rebuild the display after the handover without recruiting nearby patrols.
+        //refresh the display after the transfer without dragging in nearby patrols
         BattleAPI battle = context.getBattle();
         battle.join(Global.getSector().getPlayerFleet());
         battle.genCombined();
@@ -150,11 +150,8 @@ public class DANexVirtuousFleetInteractionDialogPluginImpl extends NexFleetInter
         showFleetInfo();
     }
 
-    /**
-     * Vanilla redraws the fleet commander after OpenCommLink rules finish.
-     * Suppress that redraw only for this call so the transfer contact selected
-     * by the rules remains visible, then restore the original memory state.
-     */
+    //vanilla puts the commander back after OpenCommLink
+    //skip it just this once so we keep the transfer contact
     private void openPostSimulationTransferComm() {
         MemoryAPI memory = dialog.getInteractionTarget().getMemoryWithoutUpdate();
         boolean hadPreviousValue = memory.contains(DO_NOT_AUTO_SHOW_FC_PORTRAIT);

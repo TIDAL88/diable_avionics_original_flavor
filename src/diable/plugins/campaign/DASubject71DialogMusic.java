@@ -8,10 +8,7 @@ import com.fs.starfarer.api.campaign.InteractionDialogAPI;
 import com.fs.starfarer.api.impl.campaign.FleetInteractionDialogPluginImpl.BaseFIDDelegate;
 import com.fs.starfarer.api.impl.campaign.FleetInteractionDialogPluginImpl.FIDConfig;
 
-/**
- * Plays The Last Line's interaction music through Starsector's native music
- * engine and restores normal music when the fleet dialog is dismissed.
- */
+//switch back to the usual music when we close the fleet dialog
 public final class DASubject71DialogMusic implements EveryFrameScript {
 
     private static final String MUSIC_SET_ID =
@@ -44,8 +41,7 @@ public final class DASubject71DialogMusic implements EveryFrameScript {
                 .getCampaignUI().getCurrentInteractionDialog();
         if (!isLastLineDialog(dialog)) return;
 
-        // Clear before calling the sound engine so an audio error cannot turn
-        // this transient script into an every-frame retry loop.
+        //clear it first or a failed sound call retries every frame
         playRequested = false;
         SoundPlayerAPI soundPlayer = Global.getSoundPlayer();
         if (soundPlayer == null) return;
@@ -77,14 +73,13 @@ public final class DASubject71DialogMusic implements EveryFrameScript {
 
     @Override
     public boolean isDone() {
-        // Registered once per game load as a transient (non-save-persistent)
-        // campaign service; individual playback requests are one-shot.
+        //register once per load, each request only plays once
         return false;
     }
 
     @Override
     public boolean runWhilePaused() {
-        // Interaction dialogs pause campaign time.
+        //dialogs pause the campaign
         return true;
     }
 

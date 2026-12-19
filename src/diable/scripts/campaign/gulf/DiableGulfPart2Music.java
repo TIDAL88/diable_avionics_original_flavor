@@ -3,9 +3,7 @@ package diable.scripts.campaign.gulf;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.SoundPlayerAPI;
 
-/**
- * Keeps the Gulf Part II battle track continuous from the commitment dialog into combat.
- */
+//keep the music going from the dialog into battle
 public final class DiableGulfPart2Music {
 
     private static final String COMBAT_MUSIC_SET = "diableavionics_blacksite_combat";

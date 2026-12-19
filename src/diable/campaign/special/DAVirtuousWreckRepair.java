@@ -20,8 +20,8 @@ public final class DAVirtuousWreckRepair implements DModRepairListener {
             return;
         }
 
-        // The built-in damage can prevent the D-mod count from reaching zero.
-        // Even at zero, vanilla can restore the generated D-hull to the wreck skin.
+        //destroyed mounts count as a D-mod
+        //even with all D-mods gone vanilla can still give us the wreck skin back
         int builtInDamage = variant.hasHullMod(DESTROYED_MOUNTS) ? 1 : 0;
         if (DModManager.getNumDMods(variant) > builtInDamage) {
             return;

@@ -82,14 +82,14 @@ public class DARiseOfTheDamned extends BaseCommandPlugin {
             data.removeOfficer(officer.getPerson());
         }
 
-        // Rodrigues commands the fleet while the Pandemonium keeps its saved combat pilot.
+        //Rodrigues commands the fleet, the Pandemonium keeps its pilot
         commander.setFaction(faction.getId());
         applySkills(commander, commanderLevel, commanderSkills);
         fleet.setCommander(commander);
         for (Map.Entry<FleetMemberAPI, String> entry : names.entrySet()) {
             FleetMemberAPI member = entry.getKey();
             member.setShipName(entry.getValue());
-            // MagicLib's optional-variant loader does not copy JSON variant tags.
+            //MagicLib skips the variant tags when loading optional variants
             member.getVariant().addTag(PAINTJOB_PREFIX + member.getHullId().substring("diableavionics_".length()));
             PersonAPI officer = officers.get(member);
             if (officer != null) {

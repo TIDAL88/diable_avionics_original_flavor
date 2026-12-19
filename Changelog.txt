@@ -4,9 +4,11 @@ VERSION: Version 3.1.0 - WIP
 ===============================================================================
 
 Bounties
-* Added SIGNAL LOST, a Diable Avionics bounty that lets you fight The Answer, an Unknown fleet that rocks a unique doctrine.
-* Added Rise Of The Damned, with a unique Tania-armed fleet when Navarchy of Tania is enabled and Diable loadouts otherwise
+* Added SIGNAL LOST, a Diable Avionics bounty that makes you fight The Answer, an Unknown fleet that rocks a unique doctrine.
+    * If you've accepted the IBB or standalone Gulf bounty, the suspicious agent returns with another job from level 13 onward. Look for him in bars on Diable worlds or your own colonies.
+* Added Rise Of The Damned (opt-in crossmod), will have a unique Tania-armed fleet when Navarchy of Tania is enabled, and Diable loadouts otherwise.
 * Fixed a crash when accepting "Save the Children" from the bounty board
+* A representative of Brighter Future For Everyone now offers "Save the Children" in Tri-Tachyon bars once your fleet reaches 200 fleet points. If you turn her down, you can find her at the same bar later. The magicbounty board is unchanged, this is just an extra way to access the bounty, or a reminder.
 
 General Bugfixing
 * Fixed the Virtuous's left-hand Excision recoil to swing opposite to the right-hand rifle
@@ -20,15 +22,19 @@ Ships
 * Monthly supply upkeep now matches base deployment and recovery costs for six hulls
     * Shear 5 → 7, Haze 25 → 24, Storm 23 → 25, Gulf 30 → 35, Daze 22 → 24, and Maelstrom 40 → 43 supplies per month
 
-Wanzers
-* The Grom Gatling Gun now qualifies for point-defense skill and hullmod bonuses, no behavior change, it was a hybrid PD weapon before, nothing changed targeting wise.
+Wanzers rebalance around the 0.98.5 vanilla carrier skill buffs
+* Increased base refit times for six Wanzer wings
+    * Frost 10 → 12s, Strife 13 → 14s, Hoar 13 → 15s, Valiant 16 → 18s, Avalanche and Blizzaia 20 → 22.5s, for a start.
+* Avalanche's Berserker no longer boosts Snow Ball pellet damage, was at +12% before.
+* Reduced damage per shot for Blizzaia's Grave LAC from 45 to 35, further reinforcing its dependence on allies for kinetic dmg.
+* The Grom Gatling Gun now qualifies for point-defense skill and hullmod bonuses, no behavior change, it was a hybrid PD weapon already, nothing changed targeting wise.
 
 Weapons
-* SRAB: Restored ECCM's projectile speed bonus
+* SRAB partial nerf revert: Restored ECCM's projectile speed bonus
 
 Paintjobs
 * New paintjob : Carina Sentinel. From the Navarchy of Tania with love: A complete makeover that leaves nothing out: ships, Wanzers, weapons, and missile projectile and effects, with custom shields and engine exhaust to match. Thanks to Spectros !
-* New paintjob : PFID, including a custom engine effect, thanks to Yisic !
+* New paintjob : PFID, including a custom engine effect,will be updated in the future, thanks to Yisic !
 * New Virtuous paintjob : Stripeless
 * New Virtuous paintjob : Arctic
 

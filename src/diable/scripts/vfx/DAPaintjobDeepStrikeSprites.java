@@ -7,7 +7,7 @@ import com.fs.starfarer.api.graphics.SpriteAPI;
 import org.magiclib.paintjobs.MagicPaintjobManager;
 import org.magiclib.paintjobs.MagicPaintjobSpec;
 
-/** Combat-instance paintjob inheritance for Deep Strike pods, doors and their Wanzers. */
+//Deep Strike pods, doors and Wanzers
 public final class DAPaintjobDeepStrikeSprites {
     private static final String POD_KEY = "diableavionics_deep_strike_paintjob_family";
     private static final String FIGHTER_KEY = "diableavionics_deep_strike_fighter_family";
@@ -35,7 +35,7 @@ public final class DAPaintjobDeepStrikeSprites {
         if (family == null) return;
         MagicPaintjobSpec paintjob = MagicPaintjobManager.getPaintjob("diableavionics_" + family + "_deepStrike");
         if (paintjob == null) return;
-        // Spawned pods share stored variants. Apply only to this combat instance.
+        //pods share variants, only paint this one
         MagicPaintjobManager.applyPaintjob(pod, paintjob);
         pod.setCustomData(POD_KEY, family);
         advancePod(pod);

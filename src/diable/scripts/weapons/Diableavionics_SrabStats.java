@@ -14,7 +14,7 @@ import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.combat.entities.Missile;
 
-/** Blocks missile stat bonuses on SRAB except ECCM speed, maneuverability, and flare resistance. */
+//strip missile bonuses except ECCM's speed, maneuverability and flare resistance
 public final class Diableavionics_SrabStats implements WeaponRangeModifier {
     private static final String WEAPON_ID = "diableavionics_srab";
 
@@ -24,7 +24,7 @@ public final class Diableavionics_SrabStats implements WeaponRangeModifier {
         }
     }
 
-    /** Called once at creation, before the guidance AI caches the missile's speed. */
+    //once at launch, before the AI caches the speed
     public static void normalizeProjectile(MissileAPI missile) {
         MutableShipStatsAPI engines = missile.getEngineStats();
         retainEccmModifier(engines.getMaxSpeed());
@@ -35,8 +35,7 @@ public final class Diableavionics_SrabStats implements WeaponRangeModifier {
         missile.updateMaxSpeed();
 
         float hitpoints = missile.getSpec().getHullSpec().getHitpoints();
-        // MissileAPI exposes only the current-HP setter; the engine's public
-        // setter also keeps maximum HP and hull level consistent.
+        //MissileAPI only sets current HP, we also need the max for the hull level
         if (missile instanceof Missile) {
             ((Missile) missile).setMaxHitpoints(hitpoints);
         }
@@ -46,9 +45,8 @@ public final class Diableavionics_SrabStats implements WeaponRangeModifier {
         ShipAPI ship = missile.getSource();
         if (weapon != null && ship != null) {
             install(ship);
-            // Rebuild the normal missile lifetime using energy range bonuses only.
-            // Our range listener compensates the launcher's speed-derived range;
-            // that compensation must not shorten the projectile's lifetime.
+            //use energy range bonuses for flight time
+            //the launcher speed correction would cut the flight short
             StatBonus range = ship.getMutableStats().getEnergyWeaponRangeBonus();
             float mult = range.getMult() * otherRangeMult(ship, weapon);
             float percent = range.getPercentMod()
@@ -60,13 +58,11 @@ public final class Diableavionics_SrabStats implements WeaponRangeModifier {
                     + flat * mult / Math.max(1f, missile.getMaxSpeed()));
             missile.setMaxRange(weapon.getRange());
         }
-        // Guidance and ECCM chance are deliberately untouched: flares still work
-        // normally, including ECCM's protection against distraction.
+        //leave guidance alone so flares and ECCM still work
     }
 
     private static void retainEccmModifier(MutableStat stat) {
-        // Preserve the actual hullmod modifiers rather than duplicating ECCM's
-        // tuning values. This only changes this projectile's engine stats.
+        //keep ECCM's actual modifiers on this missile
         StatMod flat = stat.getFlatStatMod(HullMods.ECCM);
         StatMod percent = stat.getPercentStatMod(HullMods.ECCM);
         StatMod mult = stat.getMultStatMod(HullMods.ECCM);
@@ -107,9 +103,8 @@ public final class Diableavionics_SrabStats implements WeaponRangeModifier {
                 .computeEffective(speed) / speed;
         if (speedMult <= 0f || speedMult == 1f) return 1f;
 
-        // The engine multiplies missile-launcher range by missile speed even for
-        // ENERGY weapons. Cancel only that factor, preserving energy range mods
-        // and the range threshold used by hullmods such as ITU.
+        //missile speed adds range even on ENERGY launchers
+        //cancel just that part or we mess up ITU's range threshold
         StatBonus range = ship.getMutableStats().getEnergyWeaponRangeBonus();
         float base = Misc.getAdjustedBaseRange(weapon.getSpec().getMaxRange(), ship, weapon);
         float percent = range.getPercentMod()
