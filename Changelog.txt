@@ -23,6 +23,7 @@ Performance improvements
 * Reorganized DA's Java code and reduced the number of temporary objects created by the anti-missile, Banish and Deep Strike AIs in combat
 
 QOL
+* Updated the Unknown's portrait and crest.
 * The Last Line now has a permanent campaign exclamation marker
 * new ship names for Dead frequency boss fight
 
