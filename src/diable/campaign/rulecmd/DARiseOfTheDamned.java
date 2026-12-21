@@ -12,14 +12,17 @@ import com.fs.starfarer.api.characters.OfficerDataAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Ranks;
+import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.impl.campaign.rulecmd.BaseCommandPlugin;
 import com.fs.starfarer.api.util.Misc;
+import diable.scripts.util.ReflectionUtils;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.magiclib.bounty.ActiveBounty;
 import org.magiclib.bounty.MagicBountyCoordinator;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -46,8 +49,7 @@ public class DARiseOfTheDamned extends BaseCommandPlugin {
         String variantPrefix = "diableavionics_damned_" + edition + "_";
         try {
             JSONObject crews = Global.getSettings().loadJSON(CREW_CONFIG, "diableavionics");
-            configureFleet(bounty.getFleet(), bounty.getCaptain(), bounty.getSpec().target_level,
-                    bounty.getSpec().target_skills, crews, variantPrefix);
+            configureFleet(bounty, crews, variantPrefix);
             return true;
         } catch (IOException | JSONException ex) {
             Global.getLogger(DARiseOfTheDamned.class).error("Unable to load Rise Of The Damned crews", ex);
@@ -55,12 +57,13 @@ public class DARiseOfTheDamned extends BaseCommandPlugin {
         }
     }
 
-    static void configureFleet(CampaignFleetAPI fleet, PersonAPI commander, int commanderLevel,
-                               Map<String, Integer> commanderSkills, JSONObject crews, String variantPrefix)
-            throws JSONException {
+    static void configureFleet(ActiveBounty bounty, JSONObject crews, String variantPrefix) throws JSONException {
+        CampaignFleetAPI fleet = bounty.getFleet();
+        PersonAPI commander = bounty.getCaptain();
         FleetDataAPI data = fleet.getFleetData();
         FactionAPI faction = fleet.getFaction();
         List<FleetMemberAPI> members = data.getMembersListCopy();
+        List<FleetMemberAPI> coandas = new ArrayList<>();
         Map<FleetMemberAPI, String> names = new LinkedHashMap<>();
         Map<FleetMemberAPI, PersonAPI> officers = new LinkedHashMap<>();
         Map<String, Integer> crewIndices = new LinkedHashMap<>();
@@ -68,6 +71,8 @@ public class DARiseOfTheDamned extends BaseCommandPlugin {
             String variantId = member.getVariant().getHullVariantId();
             if (!variantId.startsWith(variantPrefix)) continue;
             String fit = variantId.substring(variantPrefix.length());
+            if (fit.startsWith("coanda_")) coandas.add(member);
+            if (fit.equals("pandemonium")) member.getVariant().addTag(Tags.VARIANT_ALWAYS_RECOVERABLE);
             int index = crewIndices.getOrDefault(fit, 0);
             JSONObject crew = crews.getJSONArray(fit).getJSONObject(index);
             crewIndices.put(fit, index + 1);
@@ -78,13 +83,17 @@ public class DARiseOfTheDamned extends BaseCommandPlugin {
             }
         }
 
+        if (coandas.isEmpty()) throw new JSONException("No Coanda for Turner");
+        FleetMemberAPI flagship = coandas.get(Misc.random.nextInt(coandas.size()));
+        //MagicLib remembers the flagship from before the job was accepted
+        ReflectionUtils.set(bounty, "flagshipId", flagship.getId(), false);
         for (OfficerDataAPI officer : data.getOfficersCopy()) {
             data.removeOfficer(officer.getPerson());
         }
 
-        //Turner commands the fleet, the Pandemonium keeps its pilot
         commander.setFaction(faction.getId());
-        applySkills(commander, commanderLevel, commanderSkills);
+        applySkills(commander, bounty.getSpec().target_level, bounty.getSpec().target_skills);
+        data.setFlagship(flagship);
         fleet.setCommander(commander);
         for (Map.Entry<FleetMemberAPI, String> entry : names.entrySet()) {
             FleetMemberAPI member = entry.getKey();
@@ -95,7 +104,7 @@ public class DARiseOfTheDamned extends BaseCommandPlugin {
             if (officer != null) {
                 data.addOfficer(officer);
             }
-            member.setCaptain(officer);
+            member.setCaptain(member == flagship ? commander : officer);
         }
     }
 

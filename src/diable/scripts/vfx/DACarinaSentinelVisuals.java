@@ -28,9 +28,13 @@ public class DACarinaSentinelVisuals extends BaseEveryFrameCombatPlugin {
         if (ship == null) return false;
         if (DAPaintjobDeepStrikeSprites.isCarinaPod(ship)) return true;
         if (DAPaintjobDroneSprites.isCarinaDrone(ship)) return true;
+        return hasPaintjob(ship, FAMILY);
+    }
+
+    static boolean hasPaintjob(ShipAPI ship, String family) {
         if (ship.getVariant() != null) {
             MagicPaintjobSpec paintjob = MagicPaintjobManager.getCurrentShipPaintjob(ship.getVariant());
-            if (paintjob != null && FAMILY.equals(paintjob.getPaintjobFamily())) return true;
+            if (paintjob != null && family.equals(paintjob.getPaintjobFamily())) return true;
         }
         //MagicLib paints the fighter without tagging its variant
         if (!ship.isFighter() || ship.getHullSpec() == null) return false;
@@ -41,7 +45,7 @@ public class DACarinaSentinelVisuals extends BaseEveryFrameCombatPlugin {
         List<MagicPaintjobSpec> candidates = fighterPaintjobs.computeIfAbsent(hullId,
                 id -> MagicPaintjobManager.getPaintjobsForHull(id, true, true));
         for (MagicPaintjobSpec candidate : candidates) {
-            if (!FAMILY.equals(candidate.getPaintjobFamily())) continue;
+            if (!family.equals(candidate.getPaintjobFamily())) continue;
             SpriteAPI painted = Global.getSettings().getSprite(candidate.getSpriteId());
             if (painted != null && painted.getTextureId() == sprite.getTextureId()) return true;
         }

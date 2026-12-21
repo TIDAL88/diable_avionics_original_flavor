@@ -41,14 +41,14 @@ public class DAPFIDEngineVisuals extends BaseEveryFrameCombatPlugin {
             this.engine = engine;
         } catch (Exception ex) {
             Global.getLogger(DAPFIDEngineVisuals.class).error(
-                    "PFID exhaust disabled for this combat. Check " + CONFIG, ex);
+                    "Recompilers exhaust disabled for this combat. Check " + CONFIG, ex);
         }
     }
 
     private static float readLengthBonus(JSONObject config, String key) throws JSONException {
         float bonus = (float) config.getDouble(key);
         if (!Float.isFinite(bonus) || bonus < 0f) {
-            throw new IllegalArgumentException("Invalid PFID flame length bonus: " + key);
+            throw new IllegalArgumentException("Invalid Recompilers flame length bonus: " + key);
         }
         return bonus;
     }

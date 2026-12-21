@@ -135,7 +135,7 @@ public class DiableAfterimageSuiteCosmetic extends BaseHullMod {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize,
                                           ShipAPI ship, float width, boolean isForModSpec) {
         if (!isForModSpec && hasPaintjobEngineEffects(ship)) {
-            tooltip.addPara("Inactive while PFID or Carina Sentinel is selected. Your trail mode is preserved.", 10f);
+            tooltip.addPara("Inactive while Recompilers or Carina Sentinel is selected. Your trail mode is preserved.", 10f);
         }
     }
 

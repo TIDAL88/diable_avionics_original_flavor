@@ -18,6 +18,9 @@ import java.util.Set;
 public final class DAPaintjobMissileSprites {
     private static final String LOADED_KEY = "diableavionics_carina_loaded_missiles";
     private static final String MISSILES = "graphics/carinasentinel/missiles/";
+    private static final String BOOSTER = "diableavionics_booster_proj";
+    private static final String STOCK_BOOSTER = "graphics/da/ships/arbitrator/diableavionics_arbitratorBoosterB.png";
+    private static final String ARCTIC_BOOSTER = "graphics/arctic/ships/arbitrator/diableavionics_arbitratorBooster.png";
     private static final String PFID_BOOSTER = "graphics/PFID/ships/arbitrator/diableavionics_arbitratorBoosterB.png";
     private static final String PFID_DEEP_STRIKE = "graphics/PFID/ships/station/diableavionics_deepStrikeM.png";
     private static final Map<String, String> SPRITES = Map.ofEntries(
@@ -31,24 +34,33 @@ public final class DAPaintjobMissileSprites {
             Map.entry("diableavionics_plover", MISSILES + "diableavionics_plover.png"),
             Map.entry("diableavionics_thrushmirv", MISSILES + "diableavionics_thrush.png"),
             Map.entry("diableavionics_thunderbolt", MISSILES + "diableavionics_thunderbolt.png"),
-            Map.entry("diableavionics_booster_proj",
+            Map.entry(BOOSTER,
                     "graphics/carinasentinel/ships/arbitrator/diableavionics_arbitratorBoosterB.png")
     );
 
     private DAPaintjobMissileSprites() {}
+
+    private static String missileFamily(ShipAPI ship, boolean carina) {
+        if (carina) return "carinasentinel";
+        if (DAPFIDEngineVisuals.isPFID(ship)) return "PFID";
+        if (ship != null && ship.isFighter() && ship.getHullSpec() != null
+                && "diableavionics_arbitrator".equals(ship.getHullSpec().getHullId())
+                && DACarinaSentinelVisuals.hasPaintjob(ship, "arctic")) return "arctic";
+        return null;
+    }
+
     public static void apply(MissileAPI missile, ShipAPI launchingShip) {
         if (missile == null || missile.getProjectileSpecId() == null) return;
         ShipAPI source = missile.getSource();
         if (source == null) source = launchingShip;
-        String family = DACarinaSentinelVisuals.isCarina(source) ? "carinasentinel"
-                : DAPFIDEngineVisuals.isPFID(source) ? "PFID" : null;
+        String family = missileFamily(source, DACarinaSentinelVisuals.isCarina(source));
         String texture = texture(missile.getProjectileSpecId(), family);
         if (texture == null) return;
         missile.getSpriteAPI().setTexture(texture);
     }
     public static void updateLoaded(ShipAPI ship, boolean carina) {
         LoadedState state = (LoadedState) ship.getCustomData().get(LOADED_KEY);
-        String family = carina ? "carinasentinel" : DAPFIDEngineVisuals.isPFID(ship) ? "PFID" : null;
+        String family = missileFamily(ship, carina);
         if (state != null && !state.family.equals(family)) {
             for (LoadedSprite original : state.originals) original.sprite.setTexture(original.texture);
             ship.removeCustomData(LOADED_KEY);
@@ -71,7 +83,7 @@ public final class DAPaintjobMissileSprites {
                 String texture = texture(id, family);
                 if (texture == null) continue;
                 SpriteAPI sprite = data.getSprite();
-                state.originals.add(new LoadedSprite(sprite,
+                state.originals.add(new LoadedSprite(sprite, BOOSTER.equals(id) ? STOCK_BOOSTER :
                         texture.replace("graphics/" + family + "/", "graphics/da/")));
                 sprite.setTexture(texture);
             }
@@ -82,9 +94,10 @@ public final class DAPaintjobMissileSprites {
         if (projectileId == null) return null;
         if ("carinasentinel".equals(family)) return SPRITES.get(projectileId);
         if ("PFID".equals(family)) {
-            if ("diableavionics_booster_proj".equals(projectileId)) return PFID_BOOSTER;
+            if (BOOSTER.equals(projectileId)) return PFID_BOOSTER;
             if ("diableavionics_deepStrikeM".equals(projectileId)) return PFID_DEEP_STRIKE;
         }
+        if ("arctic".equals(family) && BOOSTER.equals(projectileId)) return ARCTIC_BOOSTER;
         return null;
     }
 
