@@ -43,13 +43,17 @@ Wanzers
 
 Weapons
 * State Support Beam: cooldown reduced from 5s to 4.133s. Firing flux reduced from 1,300 to 1,118 per second. The nocturne was a little too dominant among the higher range diable beams.
-* SRAB partial nerf revert: Restored ECCM's projectile speed bonus
+* SRAB: Partially reverted the 3.0.7 nerf. ECCM once again increases projectile speed. It still improves maneuverability and flare resistance without increasing range.
+    * Updated the Target Tracking tooltip to clarify that SRAB benefits from ECCM but receives no bonuses from Missile Specialization.
 
 Paintjobs
 * New paintjob : Carina Sentinel. From the Navarchy of Tania with love: A complete makeover that leaves nothing out: ships, Wanzers, weapons, and missile projectile and effects, with custom shields, engine exhaust and ship system vfx to match. Thanks to Spectros !
 * New paintjob : Recompilers, including a custom engine effect, will keep being updated in the future, thanks to Yisic !
 * New Virtuous paintjob : Stripeless
 * New Virtuous paintjob : Arctic
+* Arctic, DRA, Lilium, Royal Blue, Snowblast and Sunrise now use their custom missile sprites both on the launcher and in flight.
+* The Arbitrator's booster now matches its DRA, Lilium, Ornate, Royal Blue, Snowblast and Sunrise paintjobs, even after it drops off.
+* Arctic Deep Strike pods now have matching launchers, doors and Wanzers.
 * Fixed the Arbitrator's Arctic paintjob missing the Artassault cannon and drop booster.
 
 For submod makers

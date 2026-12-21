@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Per-instance textures for both loaded and launched missiles. */
+//paint each missile on the rack and again at launch
 public final class DAPaintjobMissileSprites {
     private static final String LOADED_KEY = "diableavionics_carina_loaded_missiles";
     private static final String BOOSTER = "ships/arbitrator/diableavionics_arbitratorBooster";

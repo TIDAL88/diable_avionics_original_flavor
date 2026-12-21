@@ -14,8 +14,8 @@ final class DAPaintjobFamily {
     static final List<String> SUPPORTED = List.of("carinasentinel", "PFID", "arctic", "DRA",
             "lilium", "royalblue", "snowblast", "sunrise", "ornate");
 
-    // MagicLib can paint fighters without tagging their shared variant. Cache by
-    // hull and current texture so a later swap is detected without retaining ships.
+    //MagicLib can paint a fighter without tagging the shared variant
+    //cache by hull and texture so we catch swaps without keeping the fighter around
     private static final Map<String, Map<Integer, String>> fighterFamilies = new HashMap<>();
 
     private DAPaintjobFamily() {}
