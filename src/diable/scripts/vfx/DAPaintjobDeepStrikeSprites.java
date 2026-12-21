@@ -22,17 +22,20 @@ public final class DAPaintjobDeepStrikeSprites {
         return "PFID".equals(podFamily(ship));
     }
 
-    private static String podFamily(ShipAPI ship) {
+    static String podFamily(ShipAPI ship) {
         if (ship == null || ship.getCustomData() == null) return null;
         Object family = ship.getCustomData().get(POD_KEY);
-        return "carinasentinel".equals(family) || "PFID".equals(family) ? (String) family : null;
+        return family instanceof String id && supports(id) ? id : null;
+    }
+
+    private static boolean supports(String family) {
+        return "carinasentinel".equals(family) || "PFID".equals(family) || "arctic".equals(family);
     }
 
     public static void inherit(ShipAPI source, ShipAPI pod) {
         if (pod == null) return;
-        String family = DACarinaSentinelVisuals.isCarina(source) ? "carinasentinel"
-                : DAPFIDEngineVisuals.isPFID(source) ? "PFID" : null;
-        if (family == null) return;
+        String family = DAPaintjobFamily.of(source);
+        if (!supports(family)) return;
         MagicPaintjobSpec paintjob = MagicPaintjobManager.getPaintjob("diableavionics_" + family + "_deepStrike");
         if (paintjob == null) return;
         //pods share variants, only paint this one

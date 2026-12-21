@@ -32,6 +32,11 @@
       "thunderbolt": "graphics/carinasentinel/missiles/diableavionics_thunderbolt.png",
       "booster": "graphics/carinasentinel/ships/arbitrator/diableavionics_arbitratorBoosterB.png"
     },
+    "diableavionics_arctic_deep_strike": {
+      "doorUp": "graphics/arctic/ships/station/diableavionics_deepStrikeDoorUp.png",
+      "doorLeft": "graphics/arctic/ships/station/diableavionics_deepStrikeDoorLeft.png",
+      "doorRight": "graphics/arctic/ships/station/diableavionics_deepStrikeDoorRight.png"
+    },
     "pfid_deep_strike": {
       "missile": "graphics/PFID/ships/station/diableavionics_deepStrikeM.png",
       "doorUp": "graphics/PFID/ships/station/diableavionics_deepStrikeDoorUp.png",

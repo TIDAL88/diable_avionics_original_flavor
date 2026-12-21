@@ -3,15 +3,11 @@ package diable.scripts.vfx;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.combat.ShipEngineControllerAPI.ShipEngineAPI;
-import com.fs.starfarer.api.graphics.SpriteAPI;
 import com.fs.starfarer.api.input.InputEventAPI;
 import diable.scripts.systems.Diableavionics_shieldStats;
-import org.magiclib.paintjobs.MagicPaintjobManager;
-import org.magiclib.paintjobs.MagicPaintjobSpec;
 
 import java.awt.Color;
 import java.util.EnumSet;
-import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
@@ -22,39 +18,14 @@ public class DACarinaSentinelVisuals extends BaseEveryFrameCombatPlugin {
     static final String FX = "graphics/carinasentinel/fx/";
     static final Color SHIELD_INNER = new Color(171, 226, 255, 75);
     private CombatEngineAPI engine;
-    //cache the hull data, never the ships
-    private static final Map<String, List<MagicPaintjobSpec>> fighterPaintjobs = new HashMap<>();
-    public static boolean isCarina(ShipAPI ship) {
-        if (ship == null) return false;
-        if (DAPaintjobDeepStrikeSprites.isCarinaPod(ship)) return true;
-        if (DAPaintjobDroneSprites.isCarinaDrone(ship)) return true;
-        return hasPaintjob(ship, FAMILY);
-    }
 
-    static boolean hasPaintjob(ShipAPI ship, String family) {
-        if (ship.getVariant() != null) {
-            MagicPaintjobSpec paintjob = MagicPaintjobManager.getCurrentShipPaintjob(ship.getVariant());
-            if (paintjob != null && family.equals(paintjob.getPaintjobFamily())) return true;
-        }
-        //MagicLib paints the fighter without tagging its variant
-        if (!ship.isFighter() || ship.getHullSpec() == null) return false;
-        SpriteAPI sprite = ship.getSpriteAPI();
-        if (sprite == null || sprite.getTextureId() == 0) return false;
-        String hullId = ship.getHullSpec().getHullId();
-        if (hullId == null) return false;
-        List<MagicPaintjobSpec> candidates = fighterPaintjobs.computeIfAbsent(hullId,
-                id -> MagicPaintjobManager.getPaintjobsForHull(id, true, true));
-        for (MagicPaintjobSpec candidate : candidates) {
-            if (!family.equals(candidate.getPaintjobFamily())) continue;
-            SpriteAPI painted = Global.getSettings().getSprite(candidate.getSpriteId());
-            if (painted != null && painted.getTextureId() == sprite.getTextureId()) return true;
-        }
-        return false;
+    public static boolean isCarina(ShipAPI ship) {
+        return FAMILY.equals(DAPaintjobFamily.of(ship));
     }
 
     @Override
     public void init(CombatEngineAPI engine) {
-        fighterPaintjobs.clear();
+        DAPaintjobFamily.reset();
         this.engine = engine;
     }
 
@@ -64,9 +35,9 @@ public class DACarinaSentinelVisuals extends BaseEveryFrameCombatPlugin {
         for (ShipAPI ship : engine.getShips()) {
             DAPaintjobDroneSprites.update(ship);
             //give the carrier a chance to paint its fighters
-            boolean carina = ship.isAlive() && isCarina(ship);
-            DAPaintjobMissileSprites.updateLoaded(ship, carina);
-            if (!carina) continue;
+            String family = ship.isAlive() ? DAPaintjobFamily.of(ship) : null;
+            DAPaintjobMissileSprites.updateLoaded(ship, family);
+            if (!FAMILY.equals(family)) continue;
             State state = (State) ship.getCustomData().get(STATE_KEY);
             if (state == null) {
                 state = new State(ship);
@@ -174,7 +145,7 @@ public class DACarinaSentinelVisuals extends BaseEveryFrameCombatPlugin {
 
         @Override
         public void cleanup() {
-            DAPaintjobMissileSprites.updateLoaded(ship, false);
+            DAPaintjobMissileSprites.updateLoaded(ship, ship.isAlive() ? DAPaintjobFamily.of(ship) : null);
             originalGlow.forEach(EngineSlotAPI::setGlowSizeMult);
             ship.removeCustomData(STATE_KEY);
         }

@@ -1,72 +1,99 @@
 package diable.scripts.vfx;
 
+import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.MissileAPI;
 import com.fs.starfarer.api.combat.MissileRenderDataAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.WeaponAPI;
 import com.fs.starfarer.api.graphics.SpriteAPI;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** handles sprites for paintjob missiles**/
-//public instead of package private in accordance with the package restructuring
+/** Per-instance textures for both loaded and launched missiles. */
 public final class DAPaintjobMissileSprites {
     private static final String LOADED_KEY = "diableavionics_carina_loaded_missiles";
-    private static final String MISSILES = "graphics/carinasentinel/missiles/";
-    private static final String BOOSTER = "diableavionics_booster_proj";
-    private static final String STOCK_BOOSTER = "graphics/da/ships/arbitrator/diableavionics_arbitratorBoosterB.png";
-    private static final String ARCTIC_BOOSTER = "graphics/arctic/ships/arbitrator/diableavionics_arbitratorBooster.png";
-    private static final String PFID_BOOSTER = "graphics/PFID/ships/arbitrator/diableavionics_arbitratorBoosterB.png";
-    private static final String PFID_DEEP_STRIKE = "graphics/PFID/ships/station/diableavionics_deepStrikeM.png";
-    private static final Map<String, String> SPRITES = Map.ofEntries(
-            Map.entry("diableavionics_deepStrikeM",
-                    "graphics/carinasentinel/ships/station/diableavionics_deepStrikeM.png"),
-            Map.entry("diableavionics_banishmirv", MISSILES + "diableavionics_banishmirv.png"),
-            Map.entry("diableavionics_magicmissile", MISSILES + "diableavionics_magicmissile.png"),
-            Map.entry("diableavionics_micromissile", MISSILES + "diableavionics_micromissile.png"),
-            Map.entry("diableavionics_itanomissile", MISSILES + "diableavionics_micromissile.png"),
-            Map.entry("diableavionics_virtuousmissile", MISSILES + "diableavionics_micromissile.png"),
-            Map.entry("diableavionics_plover", MISSILES + "diableavionics_plover.png"),
-            Map.entry("diableavionics_thrushmirv", MISSILES + "diableavionics_thrush.png"),
-            Map.entry("diableavionics_thunderbolt", MISSILES + "diableavionics_thunderbolt.png"),
-            Map.entry(BOOSTER,
-                    "graphics/carinasentinel/ships/arbitrator/diableavionics_arbitratorBoosterB.png")
-    );
+    private static final String BOOSTER = "ships/arbitrator/diableavionics_arbitratorBooster";
+    private static final String DEEP_STRIKE = "ships/station/diableavionics_deepStrikeM";
+    private static final String MISSILE = "missiles/diableavionics_";
+    private static final Map<String, Map<String, Texture>> SPRITES = new HashMap<>();
+
+    private record Texture(String stock, String painted) {}
 
     private DAPaintjobMissileSprites() {}
 
-    private static String missileFamily(ShipAPI ship, boolean carina) {
-        if (carina) return "carinasentinel";
-        if (DAPFIDEngineVisuals.isPFID(ship)) return "PFID";
-        if (ship != null && ship.isFighter() && ship.getHullSpec() != null
-                && "diableavionics_arbitrator".equals(ship.getHullSpec().getHullId())
-                && DACarinaSentinelVisuals.hasPaintjob(ship, "arctic")) return "arctic";
-        return null;
+    public static void loadTextures() {
+        SPRITES.clear();
+        for (String family : DAPaintjobFamily.SUPPORTED) {
+            SPRITES.put(family, new HashMap<>());
+            boolean boosterB = family.equals("carinasentinel") || family.equals("PFID");
+            register(family, BOOSTER + "B", boosterB ? BOOSTER + "B" : BOOSTER, "booster_proj");
+            if (boosterB || family.equals("arctic")) {
+                register(family, DEEP_STRIKE, DEEP_STRIKE, "deepStrikeM");
+            }
+            if (family.equals("PFID") || family.equals("ornate")) continue;
+
+            missile(family, "banishmirv", "banishmirv");
+            missile(family, "magicmissile", "magicmissile");
+            missile(family, "micromissile", "micromissile", "itanomissile", "virtuousmissile");
+            missile(family, "plover", "plover");
+            missile(family, "thrush", "thrushmirv");
+            missile(family, "thunderbolt", "thunderbolt");
+            if (!family.equals("snowblast") && !family.equals("carinasentinel")) {
+                missile(family, "banishwarhead", "banishwarhead", "cicada_shot", "virtuousGrenade_shot");
+            }
+            if (family.equals("DRA")) {
+                missile(family, "lazyhornhole", "lazyhorn_shot");
+                missile(family, "srabmissile", "srab_shot");
+            }
+        }
+    }
+
+    private static void missile(String family, String name, String... ids) {
+        register(family, MISSILE + name, MISSILE + name, ids);
+    }
+
+    private static void register(String family, String original, String replacement, String... ids) {
+        String path = "graphics/" + family + "/" + replacement + ".png";
+        try {
+            Global.getSettings().loadTexture(path);
+        } catch (IOException ex) {
+            Global.getLogger(DAPaintjobMissileSprites.class).warn("Keeping stock missile for " + path, ex);
+            return;
+        }
+        Texture texture = new Texture("graphics/da/" + original + ".png", path);
+        for (String id : ids) SPRITES.get(family).put("diableavionics_" + id, texture);
     }
 
     public static void apply(MissileAPI missile, ShipAPI launchingShip) {
-        if (missile == null || missile.getProjectileSpecId() == null) return;
+        if (missile == null) return;
+        String id = missile.getProjectileSpecId();
+        if (id == null || !id.startsWith("diableavionics_")) return;
         ShipAPI source = missile.getSource();
         if (source == null) source = launchingShip;
-        String family = missileFamily(source, DACarinaSentinelVisuals.isCarina(source));
-        String texture = texture(missile.getProjectileSpecId(), family);
+        Map<String, Texture> sprites = SPRITES.get(DAPaintjobFamily.of(source));
+        if (sprites == null) return;
+        Texture texture = sprites.get(id);
         if (texture == null) return;
-        missile.getSpriteAPI().setTexture(texture);
+        SpriteAPI sprite = missile.getSpriteAPI();
+        if (sprite != null) sprite.setTexture(texture.painted);
     }
-    public static void updateLoaded(ShipAPI ship, boolean carina) {
+
+    static void updateLoaded(ShipAPI ship, String family) {
         LoadedState state = (LoadedState) ship.getCustomData().get(LOADED_KEY);
-        String family = missileFamily(ship, carina);
         if (state != null && !state.family.equals(family)) {
             for (LoadedSprite original : state.originals) original.sprite.setTexture(original.texture);
             ship.removeCustomData(LOADED_KEY);
             state = null;
         }
-        if (family == null) return;
+        Map<String, Texture> sprites = SPRITES.get(family);
+        if (sprites == null) return;
         List<WeaponAPI> weapons = ship.getAllWeapons();
         if (weapons == null || weapons.isEmpty()) return;
         if (state == null) {
@@ -79,26 +106,14 @@ public final class DAPaintjobMissileSprites {
             List<MissileRenderDataAPI> loaded = weapon.getMissileRenderData();
             if (loaded == null) continue;
             for (MissileRenderDataAPI data : loaded) {
-                String id = data.getMissileSpecId();
-                String texture = texture(id, family);
+                Texture texture = sprites.get(data.getMissileSpecId());
                 if (texture == null) continue;
                 SpriteAPI sprite = data.getSprite();
-                state.originals.add(new LoadedSprite(sprite, BOOSTER.equals(id) ? STOCK_BOOSTER :
-                        texture.replace("graphics/" + family + "/", "graphics/da/")));
-                sprite.setTexture(texture);
+                if (sprite == null) continue;
+                state.originals.add(new LoadedSprite(sprite, texture.stock));
+                sprite.setTexture(texture.painted);
             }
         }
-    }
-
-    private static String texture(String projectileId, String family) {
-        if (projectileId == null) return null;
-        if ("carinasentinel".equals(family)) return SPRITES.get(projectileId);
-        if ("PFID".equals(family)) {
-            if (BOOSTER.equals(projectileId)) return PFID_BOOSTER;
-            if ("diableavionics_deepStrikeM".equals(projectileId)) return PFID_DEEP_STRIKE;
-        }
-        if ("arctic".equals(family) && BOOSTER.equals(projectileId)) return ARCTIC_BOOSTER;
-        return null;
     }
 
     private record LoadedSprite(SpriteAPI sprite, String texture) {}

@@ -70,6 +70,7 @@ public class DAModPlugin extends BaseModPlugin {
         } catch (ClassNotFoundException ignored) {
         }
 
+        DAPaintjobMissileSprites.loadTextures();
         //modSettings loading:
         DERECHO_RESIST = MagicSettings.getList("diableavionics", "missile_resist_derecho");
         DERECHO_IMMUNE = MagicSettings.getList("diableavionics", "missile_immune_derecho");
