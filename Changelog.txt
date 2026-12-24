@@ -10,10 +10,19 @@ Bounties
 * Added SIGNAL LOST, a Diable Avionics bounty that makes you fight The Answer, an Unknown fleet that rocks a unique doctrine and glean a few hints about the Unknowns' origin.
     * If you've accepted the IBB or standalone Gulf bounty, the suspicious agent returns with another job from level 13 onward. Look for him in bars on Diable worlds or your own colonies.
 * Added Rise Of The Damned (opt-in crossmod bounty), will have a unique Tania-armed fleet when Navarchy of Tania is enabled, and Diable loadouts otherwise.
+* Enemy fleets in Signal Lost and Rise of the Damned now try to use all available deployment points when calling in reinforcements.
+* The Answer's Safety Overrides Hazes now fire all four small Banish launchers together.
+* The Answer's SRAB Hazes now fire four Micro Missile Launchers alongside their SRABs. Vents reduced from 26 to 22.
+* The Answer's Maelstroms traded Advanced Turret Gyros and two capacitors for four Micro Missile Launchers. The launchers and both IBIS guns are linked to the Micro Missile Array.
 * Fixed a crash when accepting "Save the Children" from the bounty board
 * A representative of Brighter Future For Everyone now offers "Save the Children" in Tri-Tachyon bars once your fleet reaches 200 fleet points. If you turn her down, you can find her at the same bar later. The magicbounty board is unchanged, this is just an extra way to access the bounty, or a reminder.
 
+Achievements
+* Added "No Answer" for completing SIGNAL LOST.
+* Added "Dead Men Tell No Tales" for completing either version of Rise of the Damned.
+
 General Bugfixing
+* Removed a bounty lookup that could crash fleet battles when MagicBounties was disabled.
 * Fixed a crash when previewing blueprint you shouldn't have access to in cargo
 * Fixed a crash when viewing ships in the Codex
 * Fixed the Virtuous's left-hand Excision recoil to swing opposite to the right-hand rifle
@@ -28,22 +37,22 @@ QOL
 * new ship names for Dead frequency boss fight
 
 Ships
+* Gust and Pocket Gust (balance test). Assume Wing Control now speeds up the wing by 25% even with Systems Expertise. The skill still shortens the cooldown.
 * Gave the Vapor's Evasive Maneuver its own custom AI. It now anticipates incoming fire, takes shield flux into account and can use spare charges to close the gap on fleeing targets. Good luck catching the little bastard.
 * Monthly supply upkeep now matches base deployment and recovery costs for six hulls
     * Shear 5 → 7, Haze 25 → 24, Storm 23 → 25, Gulf 30 → 35, Daze 22 → 24, and Maelstrom 40 → 43 supplies per month
 
 Wanzers
 * Tweaked some refit times
-    * Frost 10 → 11.25s, Strife 13 → 14s, Hoar 13 → 14s, Valiant 16 → 17s, Avalanche and Blizzaia 20 → 22.5s
-* Avalanche's Berserker no longer boosts Snow Ball pellet damage by +12%. a slight reduction to hit strenght vs high armor.
-* Reduced Blizzaia's Grave LAC kinetic damage from 45 to 40 per shot.
+    * Frost 10 → 11.25s, Blizzaia 20 → 22.5s
 * Blizzaia's Cicada Grenade launcher minimum spread increased from 4° to 5° and the delay between grenades from 0.1s to 0.2s. Just a feel adjustment.
 
 * Strife's Grom Gatling Gun now qualifies for point-defense skill and hullmod bonuses, no behavior change, it was a hybrid PD weapon already, nothing changed targeting wise.
 
 Weapons
 * State Support Beam: cooldown reduced from 5s to 4.133s. Firing flux reduced from 1,300 to 1,118 per second. The nocturne was a little too dominant among the higher range diable beams.
-* SRAB: Partially reverted the 3.0.7 nerf. ECCM once again increases projectile speed. It still improves maneuverability and flare resistance without increasing range.
+* SRAB game-feel polish pass: ECCM once again increases projectile speed. It still improves maneuverability and flare resistance. Targeting range stays the same.
+    * Shots can once again chase retreating targets beyond the range circle until their flight time runs out. With ECCM they get there faster and travel the same maximum distance, just like a vanilla missile. Friendly ships still block them.
     * Updated the Target Tracking tooltip to clarify that SRAB benefits from ECCM but receives no bonuses from Missile Specialization.
 
 Paintjobs

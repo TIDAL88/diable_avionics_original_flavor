@@ -40,7 +40,8 @@ public class Diableavionics_banishAI implements MissileAIPlugin, GuidedMissileAI
     private CombatEngineAPI engine;
     private final MissileAPI MISSILE;
     private CombatEntityAPI target;
-    private final static Vector2f lead = new Vector2f();
+    private static final float DAMPING = 0.1f;
+    private final Vector2f lead = new Vector2f();
     private final IntervalUtil timer = new IntervalUtil(0.1f, 0.15f);
 
     //////////////////////
@@ -83,7 +84,7 @@ public class Diableavionics_banishAI implements MissileAIPlugin, GuidedMissileAI
         )
         ) {
             setTarget(MagicTargeting.pickTarget(MISSILE, MagicTargeting.targetSeeking.NO_RANDOM, MAX_RANGE, 360, 0, 0, 1, 1, 1, false));
-            //forced acceleration by default
+            //slow down while looking for a target
             MISSILE.giveCommand(ShipCommand.DECELERATE);
             timer.forceIntervalElapsed();
             return;
@@ -104,15 +105,23 @@ public class Diableavionics_banishAI implements MissileAIPlugin, GuidedMissileAI
             else lead.set(point);
         }
 
-        if (MISSILE.getElapsed() > DELAY && Math.abs(MathUtils.getShortestRotation(MISSILE.getFacing(), VectorUtils.getAngle(MISSILE.getLocation(), lead))) < 1) {
+        float heading = VectorUtils.getAngle(MISSILE.getLocation(), lead);
+        float aimAngle = MathUtils.getShortestRotation(MISSILE.getFacing(), heading);
+        if (MISSILE.getElapsed() > DELAY && Math.abs(aimAngle) < 1f) {
             engine.spawnProjectile(MISSILE.getSource(), MISSILE.getWeapon(), "diableavionics_banishWarhead", MISSILE.getLocation(), MISSILE.getFacing(), MISSILE.getVelocity());
             engine.addHitParticle(MISSILE.getLocation(), MISSILE.getVelocity(), 50, 0.5f, 0.5f, Color.cyan);
             engine.addHitParticle(MISSILE.getLocation(), MISSILE.getVelocity(), 100, 0.5f, 0.1f, Color.white);
             Global.getSoundPlayer().playSound("diableavionics_banish_stage", 1, 1, MISSILE.getLocation(), MISSILE.getVelocity());
             engine.removeEntity(MISSILE);
 
-        } else {
-            MISSILE.giveCommand(ShipCommand.DECELERATE);
+            return;
+        }
+
+        MISSILE.giveCommand(ShipCommand.DECELERATE);
+        MISSILE.giveCommand(aimAngle < 0f ? ShipCommand.TURN_RIGHT : ShipCommand.TURN_LEFT);
+        //ease off before we swing past the target
+        if (Math.abs(aimAngle) < Math.abs(MISSILE.getAngularVelocity()) * DAMPING) {
+            MISSILE.setAngularVelocity(aimAngle / DAMPING);
         }
     }
 

@@ -9,14 +9,13 @@
 	"collisionClass":"MISSILE_FF",
 	"explosionColor":[182,36,243,100],
 	"explosionRadius":100,
-	"maxFlightTime":3,
-	"fizzleOnReachingWeaponRange":true,
+	"maxFlightTime":2.8,
 	"fadeTime":0.1,
 	"noEngineGlowTime":0,
 	"engineSpec":{"turnAcc":2000,
                         "turnRate":30, 
                         "acc":500,
-                        "dec":300},			  
+                        "dec":300},
 	"engineSlots":[ 
                 {
                 "id":"ES1",

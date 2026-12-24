@@ -38,8 +38,8 @@ public class Diableavionics_deepStrikeAI implements MissileAIPlugin, GuidedMissi
     private final MissileAPI missile;
     private final ShipAPI launchingShip;
     private ShipAPI target;
-    private static final Vector2f lead = new Vector2f();
-    private static final Vector2f offset = new Vector2f();
+    private final Vector2f lead = new Vector2f();
+    private final Vector2f offset = new Vector2f();
     private boolean launch=true, rushing=false;
     private float timer=0, check=0f, lastDist=0;
     private final float MAX_SPEED;
@@ -268,7 +268,9 @@ public class Diableavionics_deepStrikeAI implements MissileAIPlugin, GuidedMissi
         DAPaintjobDeepStrikeSprites.inherit(
                 missile.getSource() != null ? missile.getSource() : launchingShip, dropPod);
 
-        dropPod.getVelocity().set(missile.getVelocity().x+=0.5f,missile.getVelocity().y+=0.5f);
+        Vector2f podVelocity = dropPod.getVelocity();
+        podVelocity.x += missile.getVelocity().x * 0.5f;
+        podVelocity.y += missile.getVelocity().y * 0.5f;
         dropPod.setAngularVelocity(missile.getAngularVelocity()*0.5f);
         
         dropPod.setOwner(missile.getOwner());

@@ -1,7 +1,7 @@
 {
     "displayName": "Timeworn",
     "fluxCapacitors": 0,
-    "fluxVents": 26,
+    "fluxVents": 22,
     "goalVariant": false,
     "hullId": "diableavionics_haze",
     "hullMods": [
@@ -34,7 +34,11 @@
                 "WS0002": "diableavionics_srab",
                 "WS0003": "diableavionics_srab",
                 "WS0004": "diableavionics_srab",
-                "WS0014": "diableavionics_burchel"
+                "WS0014": "diableavionics_burchel",
+                "WS0016": "diableavionics_micromissile",
+                "WS0017": "diableavionics_micromissile",
+                "WS0020": "diableavionics_micromissile",
+                "WS0021": "diableavionics_micromissile"
             }
         },
         {
@@ -43,16 +47,6 @@
             "weapons": {
                 "WS0005": "diableavionics_thrush",
                 "WS0006": "diableavionics_thrush"
-            }
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {
-                "WS0021": "diableavionics_banishsmall",
-                "WS0020": "diableavionics_banishsmall",
-                "WS0016": "diableavionics_banishsmall",
-                "WS0017": "diableavionics_banishsmall"
             }
         },
         {

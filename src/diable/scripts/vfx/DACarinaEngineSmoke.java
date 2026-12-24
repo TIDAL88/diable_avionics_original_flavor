@@ -63,7 +63,6 @@ final class DACarinaEngineSmoke {
         private static final Vector2f loc = new Vector2f();
         private static final Vector2f rad = new Vector2f();
         private static final Vector2f vecSize = new Vector2f();
-        private static final Vector2f vecGrowth = new Vector2f();
         void advance(float amount, CombatEngineAPI engine, ShipAPI ship) {
             if (engine == null || engine.isPaused() || !ship.isAlive() || !isVirtuous(ship)) return;
             String systemId = ship.getHullSpec().getShipSystemId();
@@ -142,9 +141,9 @@ final class DACarinaEngineSmoke {
                 float fadeIn = duration * (wisp ? 0.08f : 0.025f);
                 float peakUntil = Math.max(fadeIn, duration * (wisp ? 0f : 0.08f));
                 vecSize.set(size,size);
-                vecGrowth.set(growth,growth);
+                //MagicRender keeps this vector for the life of the puff
                 MagicRender.battlespace(sprite, loc, vel, vecSize,
-                        vecGrowth, (float) Math.random() * 360f, 0f,
+                        new Vector2f(growth, growth), (float) Math.random() * 360f, 0f,
                         wisp ? SKIRMISHER_WISP : SKIRMISHER_SMOKE, true,
                         0f, 0f, 0f, 0f, 0f,
                         fadeIn, peakUntil - fadeIn, duration - peakUntil,

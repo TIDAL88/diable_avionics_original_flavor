@@ -17,6 +17,9 @@ import com.fs.starfarer.combat.entities.Missile;
 //strip missile bonuses except ECCM's speed, maneuverability and flare resistance
 public final class Diableavionics_SrabStats implements WeaponRangeModifier {
     private static final String WEAPON_ID = "diableavionics_srab";
+    //Tart's SRAB with ECCM took 0.32s to go from 100 to 500, losing 64 units to acceleration.
+    private static final float REFERENCE_SPEED = 500f;
+    private static final float REFERENCE_ACCEL_LOSS = 64f;
 
     public static void install(ShipAPI ship) {
         if (ship != null && !ship.hasListenerOfClass(Diableavionics_SrabStats.class)) {
@@ -45,20 +48,35 @@ public final class Diableavionics_SrabStats implements WeaponRangeModifier {
         ShipAPI ship = missile.getSource();
         if (weapon != null && ship != null) {
             install(ship);
-            //use energy range bonuses for flight time
-            //the launcher speed correction would cut the flight short
+            //scale the old shot's travel with energy range bonuses, then time this shot to match
             StatBonus range = ship.getMutableStats().getEnergyWeaponRangeBonus();
             float mult = range.getMult() * otherRangeMult(ship, weapon);
             float percent = range.getPercentMod()
                     + CombatListenerUtil.getWeaponRangePercentMod(ship, weapon);
             float flat = range.getFlatBonus()
                     + CombatListenerUtil.getWeaponRangeFlatMod(ship, weapon);
-            missile.setMaxFlightTime(missile.getSpec().getMaxFlightTime()
-                    * (1f + percent / 100f) * mult
-                    + flat * mult / Math.max(1f, missile.getMaxSpeed()));
+            float referenceTravel = REFERENCE_SPEED * missile.getSpec().getMaxFlightTime();
+            float distance = (referenceTravel * (1f + percent / 100f) + flat) * mult
+                    - REFERENCE_ACCEL_LOSS;
+            missile.setMaxFlightTime(flightTime(distance, missile.getSpec().getLaunchSpeed(),
+                    missile.getMaxSpeed(), engines.getAcceleration().getModifiedValue()));
             missile.setMaxRange(weapon.getRange());
         }
         //leave guidance alone so flares and ECCM still work
+    }
+
+    private static float flightTime(float distance, float launch, float speed, float acceleration) {
+        if (distance <= 0f) return 0f;
+        if (acceleration <= 0f || launch >= speed) return distance / Math.max(1f, launch);
+
+        float accelerating = (speed - launch) / acceleration;
+        float covered = (launch + speed) * 0.5f * accelerating;
+        if (distance < covered) {
+            //a short shot can run out of time before reaching top speed
+            return (float) ((Math.sqrt(launch * launch + 2f * acceleration * distance) - launch)
+                    / acceleration);
+        }
+        return accelerating + (distance - covered) / speed;
     }
 
     private static void retainEccmModifier(MutableStat stat) {

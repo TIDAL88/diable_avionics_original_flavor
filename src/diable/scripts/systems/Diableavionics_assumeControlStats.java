@@ -60,6 +60,8 @@ public class Diableavionics_assumeControlStats extends BaseShipSystemScript {
             return;
         }
 
+        float shipTimeMult = 1f + (MAX_TIME_MULT - 1f) * effectLevel;
+
         for (ShipAPI fighter : getFighters(ship)) {
             if (fighter.isHulk()) continue;
             if (!fighter.hasListenerOfClass(AfterimageVisualTracker.class)) {
@@ -67,8 +69,6 @@ public class Diableavionics_assumeControlStats extends BaseShipSystemScript {
             }
 
             //accelerate fighters
-            float mult = stats.getSystemRangeBonus().getBonusMult();
-            float shipTimeMult = 1f + (MAX_TIME_MULT + mult - 2f) * effectLevel;
             fighter.getMutableStats().getTimeMult().modifyMult(SYSTEM_ID, shipTimeMult);
             updatePlayerControlDamageReduction(fighter);
 

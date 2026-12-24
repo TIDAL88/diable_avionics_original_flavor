@@ -7,6 +7,7 @@ import com.fs.starfarer.api.campaign.BattleCreationPlugin;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.InteractionDialogPlugin;
 import com.fs.starfarer.api.campaign.SectorEntityToken;
+import diable.plugins.combat.DABountyBattleCreationPlugin;
 import diable.plugins.combat.DASignalLostBattleCreationPlugin;
 import diable.plugins.combat.DASubject71BattleCreationPlugin;
 import diable.plugins.combat.DiableGulfPart2BattleCreationPlugin;
@@ -47,6 +48,10 @@ public class DACampaignPlugin extends BaseCampaignPlugin {
                         PickPriority.HIGHEST
                 );
             }
+            //both versions of Rise of the Damned share this MagicBounty key
+            if (fleet.getMemoryWithoutUpdate().getBoolean("$diable_lost_and_found")) {
+                return new PluginPick<>(new DABountyBattleCreationPlugin(), PickPriority.HIGHEST);
+            }
         }
         return super.pickBattleCreationPlugin(opponent);
     }
@@ -58,6 +63,9 @@ public class DACampaignPlugin extends BaseCampaignPlugin {
                     new DiableBlacksiteGateInteractionPlugin(),
                     PickPriority.MOD_SPECIFIC
             );
+        }
+        if (interactionTarget instanceof CampaignFleetAPI fleet && DASignalLostBattleCreationPlugin.isBountyFleet(fleet)) {
+            return new PluginPick<>(new DAAnswerInteraction(fleet), PickPriority.HIGHEST);
         }
         boolean isLastLineInteraction = interactionTarget
                 .getMemoryWithoutUpdate().contains("$virtuous")

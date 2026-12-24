@@ -392,6 +392,8 @@ public class DiableavionicsGen implements SectorGeneratorPlugin {
     }
 
     private static void guardRupturedGate(CampaignFleetAPI fleet, SectorEntityToken gate) {
+        //sync the fleet size before the bounty checks the flagship
+        fleet.getFleetData().syncIfNeeded();
         var assignment = fleet.getCurrentAssignment();
         if (assignment != null && assignment.getAssignment() == FleetAssignment.ORBIT_PASSIVE
                 && assignment.getTarget() == gate) return;

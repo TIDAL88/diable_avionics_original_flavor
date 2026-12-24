@@ -1,2 +1,4 @@
 id,name,description,tooltip,script,image,spoilerLevel,rarity
 diableavionics_duelist,Duelist,Won a fleet duel against The Last Line on equal terms... Not bad.,,org.magiclib.achievements.MagicAchievement,graphics/da/portraits/diableavionics_thelastline.png,VISIBLE,RARE
+diableavionics_signal_lost,No Answer,Completed SIGNAL LOST. The receipt still says unidentified.,,diable.campaign.DABountyAchievement,graphics/da/portraits/scary.png,VISIBLE,RARE
+diableavionics_rise_of_the_damned,Dead Men Tell No Tales,Completed Rise of the Damned. Better get that transponder changed.,,diable.campaign.DABountyAchievement,graphics/da/portraits/tania_portrait_male1.png,VISIBLE,RARE

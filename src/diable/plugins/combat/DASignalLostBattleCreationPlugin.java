@@ -4,37 +4,20 @@ import com.fs.starfarer.api.EveryFrameScript;
 import com.fs.starfarer.api.GameState;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
-import com.fs.starfarer.api.combat.BattleCreationContext;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
-import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
-import com.fs.starfarer.api.impl.combat.BattleCreationPluginImpl;
-import com.fs.starfarer.api.mission.MissionDefinitionAPI;
 import diable.scripts.campaign.signallost.DiableSignalLostFleetFactory;
 import diable.scripts.campaign.gulf.DiableGulfPart2Music;
-import org.magiclib.bounty.ActiveBounty;
-import org.magiclib.bounty.MagicBountyCoordinator;
+import diable.scripts.hullmods.EmergencyTransverseJump;
 
-public final class DASignalLostBattleCreationPlugin extends BattleCreationPluginImpl {
+public final class DASignalLostBattleCreationPlugin extends DABountyBattleCreationPlugin {
     public static boolean isBountyFleet(CampaignFleetAPI fleet) {
-        if (fleet.getMemoryWithoutUpdate().getBoolean(DiableSignalLostFleetFactory.FLEET_KEY)) return true;
-        MagicBountyCoordinator coordinator = MagicBountyCoordinator.getInstance();
-        ActiveBounty bounty = coordinator.getActiveBounty(DiableSignalLostFleetFactory.BOUNTY_ID);
-        return bounty != null && bounty.getStage() == ActiveBounty.Stage.Accepted && bounty.getFleet() == fleet;
-    }
-
-    @Override
-    public void initBattle(BattleCreationContext context, MissionDefinitionAPI loader) {
-        super.initBattle(context, loader);
-        //keep MagicLib's bounty settings
-        if (context.getOtherFleet().getMemoryWithoutUpdate().getBoolean(MemFlags.FLEET_FIGHT_TO_THE_LAST)) {
-            context.aiRetreatAllowed = false;
-            context.fightToTheLast = true;
-        }
+        return fleet.getMemoryWithoutUpdate().getBoolean(DiableSignalLostFleetFactory.FLEET_KEY);
     }
 
     @Override
     public void afterDefinitionLoad(CombatEngineAPI engine) {
         super.afterDefinitionLoad(engine);
+        EmergencyTransverseJump.install(engine);
         //last chance before combat
         Global.getSector().addTransientScript(new RestoreCampaignMusic());
         DiableGulfPart2Music.start();
