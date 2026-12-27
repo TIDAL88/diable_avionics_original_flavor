@@ -11,7 +11,7 @@ import com.fs.starfarer.api.campaign.listeners.FleetEventListener;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.econ.impl.BaseIndustry;
 import diable.campaign.special.Diableavionics_virtuousLoot;
-import diable.scripts.campaign.lastline.DiableLastLineFleetFactory;
+import diable.scripts.campaign.lastline.LastLineGuardian;
 import diable.scripts.world.DiableavionicsGen;
 import org.magiclib.bounty.MagicBountyCoordinator;
 
@@ -231,7 +231,7 @@ public class DALastLineFleetIndustry extends BaseIndustry
     ) {
         playerAttritionStateInitialized = true;
         if (battle != null && battle.isPlayerInvolved()) {
-            if (DiableLastLineFleetFactory.hasMissingAuthoredEscorts(
+            if (LastLineGuardian.hasMissingAuthoredEscorts(
                     reportedFleet
             )) {
                 playerAttritionRestoreDelayDays =
@@ -240,7 +240,7 @@ public class DALastLineFleetIndustry extends BaseIndustry
                 playerAttritionRestoreDelayDays = 0f;
             }
         } else if (playerAttritionRestoreDelayDays <= 0f) {
-            DiableLastLineFleetFactory.restoreMissingAuthoredEscorts(
+            LastLineGuardian.restoreMissingAuthoredEscorts(
                     reportedFleet
             );
         }
@@ -284,7 +284,7 @@ public class DALastLineFleetIndustry extends BaseIndustry
     private void disableForClassicMode() {
         if (fleet != null) {
             queueListenerRemoval(fleet);
-            DiableLastLineFleetFactory.removeManagedStateForClassicFleet(
+            LastLineGuardian.removeManagedStateForClassicFleet(
                     fleet
             );
         }
@@ -313,7 +313,7 @@ public class DALastLineFleetIndustry extends BaseIndustry
         fleet = newFleet;
         respawnDelayDays = 0f;
         playerAttritionRestoreDelayDays =
-                DiableLastLineFleetFactory.hasMissingAuthoredEscorts(newFleet)
+                LastLineGuardian.hasMissingAuthoredEscorts(newFleet)
                         ? PLAYER_ATTRITION_RESTORE_DELAY_DAYS
                         : 0f;
         playerAttritionStateInitialized = true;
@@ -324,7 +324,7 @@ public class DALastLineFleetIndustry extends BaseIndustry
         if (playerAttritionStateInitialized) return;
 
         playerAttritionStateInitialized = true;
-        if (DiableLastLineFleetFactory.hasMissingAuthoredEscorts(fleet)) {
+        if (LastLineGuardian.hasMissingAuthoredEscorts(fleet)) {
             playerAttritionRestoreDelayDays =
                     PLAYER_ATTRITION_RESTORE_DELAY_DAYS;
         }
@@ -338,7 +338,7 @@ public class DALastLineFleetIndustry extends BaseIndustry
         if (playerAttritionRestoreDelayDays > 0f) return;
 
         playerAttritionRestoreDelayDays = 0f;
-        DiableLastLineFleetFactory.restoreMissingAuthoredEscorts(fleet);
+        LastLineGuardian.restoreMissingAuthoredEscorts(fleet);
     }
 
     private void ensureListener(CampaignFleetAPI targetFleet) {
@@ -419,15 +419,15 @@ public class DALastLineFleetIndustry extends BaseIndustry
         }
 
         boolean managedGuardian = candidate.getMemoryWithoutUpdate()
-                .getBoolean(DiableLastLineFleetFactory.GUARDIAN_FLEET_MEMKEY)
-                || DiableLastLineFleetFactory.FLEET_ID.equals(candidate.getId())
+                .getBoolean(LastLineGuardian.GUARDIAN_FLEET_MEMKEY)
+                || LastLineGuardian.FLEET_ID.equals(candidate.getId())
                 || candidate.getMemoryWithoutUpdate().getInt(
-                DiableLastLineFleetFactory.FLEET_VERSION_MEMKEY
+                LastLineGuardian.FLEET_VERSION_MEMKEY
         ) > 0;
         if (!managedGuardian) return false;
 
         candidate.getMemoryWithoutUpdate().set(
-                DiableLastLineFleetFactory.GUARDIAN_FLEET_MEMKEY,
+                LastLineGuardian.GUARDIAN_FLEET_MEMKEY,
                 true
         );
 

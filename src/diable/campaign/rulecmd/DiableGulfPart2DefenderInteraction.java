@@ -13,7 +13,7 @@ import com.fs.starfarer.api.impl.campaign.FleetInteractionDialogPluginImpl;
 import com.fs.starfarer.api.impl.campaign.rulecmd.BaseCommandPlugin;
 import com.fs.starfarer.api.impl.campaign.rulecmd.FireBest;
 import com.fs.starfarer.api.util.Misc;
-import diable.scripts.campaign.gulf.DiableGulfPart2FleetFactory;
+import diable.scripts.campaign.gulf.DiableGulfPart2Encounter;
 import diable.scripts.campaign.gulf.DiableGulfPart2Music;
 
 import java.util.List;
@@ -37,13 +37,13 @@ public class DiableGulfPart2DefenderInteraction extends BaseCommandPlugin {
 
         final SectorEntityToken station = dialog.getInteractionTarget();
         final CampaignFleetAPI enemyFleet =
-                DiableGulfPart2FleetFactory.getOrCreateFleet(station);
+                DiableGulfPart2Encounter.getOrCreateFleet(station);
         if (enemyFleet == null) {
             DiableGulfPart2Music.stopAndRestoreCampaignMusic();
             return false;
         }
 
-        DiableGulfPart2FleetFactory.prepareForDialog(enemyFleet);
+        DiableGulfPart2Encounter.prepareForDialog(enemyFleet);
         enemyFleet.getMemoryWithoutUpdate().set(FLEET_DESC_SHOWN_KEY, true);
 
         final InteractionDialogPlugin originalPlugin = dialog.getPlugin();
@@ -65,12 +65,12 @@ public class DiableGulfPart2DefenderInteraction extends BaseCommandPlugin {
                 DiableGulfPart2Music.stopAndRestoreCampaignMusic();
 
                 if (!playerWon) {
-                    DiableGulfPart2FleetFactory.resumeIntercept(enemyFleet);
+                    DiableGulfPart2Encounter.resumeIntercept(enemyFleet);
                     encounterDialog.dismiss();
                     return;
                 }
 
-                DiableGulfPart2FleetFactory.removeFleet(station);
+                DiableGulfPart2Encounter.removeFleet(station);
                 encounterDialog.setPlugin(originalPlugin);
                 encounterDialog.setInteractionTarget(station);
 

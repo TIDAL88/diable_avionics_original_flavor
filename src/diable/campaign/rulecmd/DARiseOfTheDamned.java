@@ -8,10 +8,8 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.impl.campaign.rulecmd.BaseCommandPlugin;
 import com.fs.starfarer.api.util.Misc;
-import diable.scripts.campaign.fleets.DAFleetConfigurator;
-import diable.scripts.campaign.fleets.DAFleetValidator;
+import diable.scripts.campaign.fleets.DAFleetBuilder;
 import org.json.JSONException;
-import org.json.JSONObject;
 import org.magiclib.bounty.ActiveBounty;
 import org.magiclib.bounty.MagicBountyCoordinator;
 
@@ -45,19 +43,12 @@ public class DARiseOfTheDamned extends BaseCommandPlugin {
     }
 
     public static void configureFleet(ActiveBounty bounty) throws IOException, JSONException {
-        JSONObject crews = DAFleetValidator.load("damned");
         String edition = bounty.getKey().endsWith("_tania") ? "tania" : "diable";
         String variantPrefix = "diableavionics_damned_" + edition + "_";
         CampaignFleetAPI fleet = bounty.getFleet();
-        var assignments = new JSONObject();
-        for (var it = crews.keys(); it.hasNext();) {
-            String fit = (String) it.next();
-            assignments.put(variantPrefix + fit, crews.getJSONArray(fit));
-        }
-
         var spec = bounty.getSpec();
-        var plan = DAFleetConfigurator.prepare(fleet, bounty.getKey(), null, assignments, false);
-        plan.install(bounty.getCaptain(), fleet.getFlagship(), spec.target_level, spec.target_skills);
+        DAFleetBuilder.configure(fleet, bounty.getCaptain(), "damned", variantPrefix,
+                spec.target_level, spec.target_skills);
 
         for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {
             var variant = member.getVariant();

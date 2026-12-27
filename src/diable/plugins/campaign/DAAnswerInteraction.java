@@ -10,9 +10,9 @@ import com.fs.starfarer.api.impl.campaign.FleetInteractionDialogPluginImpl;
 import com.fs.starfarer.api.impl.campaign.ids.Items;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.impl.campaign.rulecmd.AddRemoveCommodity;
+import diable.campaign.ids.Diableavionics_ids;
 import diable.scripts.campaign.gulf.DiableGulfPart2Intel;
 import diable.scripts.campaign.signallost.AnswerDeparture;
-import diable.scripts.campaign.signallost.DiableSignalLostFleetFactory;
 import diable.scripts.hullmods.TransverseFailsafe;
 import org.lwjgl.input.Keyboard;
 import org.magiclib.bounty.ActiveBounty;
@@ -156,7 +156,7 @@ public final class DAAnswerInteraction extends FleetInteractionDialogPluginImpl 
 
     private boolean settleContract() {
         var coordinator = MagicBountyCoordinator.getInstance();
-        var bounty = coordinator == null ? null : coordinator.getActiveBounty(DiableSignalLostFleetFactory.BOUNTY_ID);
+        var bounty = coordinator == null ? null : coordinator.getActiveBounty(Diableavionics_ids.SIGNAL_LOST);
         if (bounty == null || bounty.getFleet() != answer) return false;
         if (bounty.getStage() == ActiveBounty.Stage.NotAccepted) {
             bounty.endBounty(new ActiveBounty.BountyResult.EndedWithoutPlayerInvolvement());

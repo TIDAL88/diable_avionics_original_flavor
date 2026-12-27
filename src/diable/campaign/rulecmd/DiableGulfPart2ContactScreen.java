@@ -6,7 +6,7 @@ import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.impl.campaign.rulecmd.BaseCommandPlugin;
 import com.fs.starfarer.api.util.Misc;
-import diable.scripts.campaign.gulf.DiableGulfPart2FleetFactory;
+import diable.scripts.campaign.gulf.DiableGulfPart2Encounter;
 import diable.scripts.campaign.gulf.DiableGulfPart2Intel;
 import diable.scripts.campaign.gulf.DiableGulfPart2Music;
 
@@ -28,7 +28,7 @@ public class DiableGulfPart2ContactScreen extends BaseCommandPlugin {
         if (dialog == null) return false;
 
         CampaignFleetAPI defenderFleet =
-                DiableGulfPart2FleetFactory.getOrCreateFleet(dialog.getInteractionTarget());
+                DiableGulfPart2Encounter.getOrCreateFleet(dialog.getInteractionTarget());
 
         if (defenderFleet == null) {
             //let the player leave if the fleet failed to spawn
@@ -44,7 +44,7 @@ public class DiableGulfPart2ContactScreen extends BaseCommandPlugin {
 
         PersonAPI contact = defenderFleet.getCommander();
         if (contact == null) {
-            contact = DiableGulfPart2FleetFactory.createStationCommander();
+            contact = DiableGulfPart2Encounter.createStationCommander();
             defenderFleet.setCommander(contact);
         }
         //stay in the station dialog for the portrait and scarydacrest

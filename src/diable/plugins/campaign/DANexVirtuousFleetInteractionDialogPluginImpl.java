@@ -12,7 +12,7 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import diable.plugins.combat.DASubject71BattleCreationPlugin;
 import diable.plugins.combat.DASubject71CombatMusic;
 import diable.campaign.special.Diableavionics_virtuousLoot;
-import diable.scripts.campaign.lastline.DiableLastLineFleetFactory;
+import diable.scripts.campaign.lastline.LastLineGuardian;
 import diable.scripts.world.DiableavionicsGen;
 import exerelin.campaign.battle.NexFleetInteractionDialogPluginImpl;
 import org.magiclib.achievements.MagicAchievementManager;
@@ -27,7 +27,7 @@ public class DANexVirtuousFleetInteractionDialogPluginImpl extends NexFleetInter
 
     @Override
     public void init(InteractionDialogAPI dialog) {
-        DiableLastLineFleetFactory.ensureEncounterCommander(dialog.getInteractionTarget());
+        LastLineGuardian.ensureEncounterCommander(dialog.getInteractionTarget());
         super.init(dialog);
         if (DACampaignPlugin.hasMemoryInFleet(otherFleet, "$virtuous")) {
             DASubject71DialogMusic.start();
@@ -37,7 +37,7 @@ public class DANexVirtuousFleetInteractionDialogPluginImpl extends NexFleetInter
     @Override
     public void optionSelected(String text, Object optionData) {
         if (optionData == OptionId.OPEN_COMM) {
-            DiableLastLineFleetFactory.ensureEncounterCommander(dialog.getInteractionTarget());
+            LastLineGuardian.ensureEncounterCommander(dialog.getInteractionTarget());
         }
         super.optionSelected(text, optionData);
     }
@@ -62,13 +62,13 @@ public class DANexVirtuousFleetInteractionDialogPluginImpl extends NexFleetInter
             if (result.didPlayerWin()) {
                 if (!DiableavionicsGen.useClassicLastLineFleet()
                         && otherFleet.getMemoryWithoutUpdate().getInt(
-                        DiableLastLineFleetFactory.FLEET_VERSION_MEMKEY
+                        LastLineGuardian.FLEET_VERSION_MEMKEY
                 ) > 0) {
                     MagicAchievementManager.getInstance().completeAchievement(
                             DUELIST_ACHIEVEMENT_ID
                     );
                 }
-                DiableLastLineFleetFactory.convertSubject71ToD1(otherFleet);
+                LastLineGuardian.convertSubject71ToD1(otherFleet);
             }
             Global.getCombatEngine().removePlugin(new DASubject71CombatMusic());
             result.setLastCombatDamageData(new CombatDamageData());

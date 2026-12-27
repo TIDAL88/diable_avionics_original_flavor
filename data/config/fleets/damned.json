@@ -1,6 +1,7 @@
 {
-    "pandemonium": [
+    "ships": [
         {
+            "variant": "pandemonium",
             "ship_name": "NTS Flying Dutchman",
             "officer": {
                 "first_name": "Megas",
@@ -18,10 +19,9 @@
                     "point_defense": 2
                 }
             }
-        }
-    ],
-    "fractus": [
+        },
         {
+            "variant": "fractus",
             "ship_name": "NTS Hope of Carina",
             "officer": {
                 "first_name": "Grant",
@@ -41,6 +41,7 @@
             }
         },
         {
+            "variant": "fractus",
             "ship_name": "NTS Verdict of Carina",
             "officer": {
                 "first_name": "Arinna",
@@ -58,10 +59,9 @@
                     "polarized_armor": 1
                 }
             }
-        }
-    ],
-    "vapor": [
+        },
         {
+            "variant": "vapor",
             "ship_name": "NTS Calypso",
             "officer": {
                 "first_name": "Buck",
@@ -81,6 +81,7 @@
             }
         },
         {
+            "variant": "vapor",
             "ship_name": "NTS Midnight Star",
             "officer": {
                 "first_name": "Lina",
@@ -100,6 +101,7 @@
             }
         },
         {
+            "variant": "vapor",
             "ship_name": "NTS Silver Run",
             "officer": {
                 "first_name": "Fauzi",
@@ -117,10 +119,9 @@
                     "point_defense": 2
                 }
             }
-        }
-    ],
-    "draft": [
+        },
         {
+            "variant": "draft",
             "ship_name": "NTS Escudo",
             "officer": {
                 "first_name": "Vela",
@@ -140,6 +141,7 @@
             }
         },
         {
+            "variant": "draft",
             "ship_name": "NTS Agulha Negra",
             "officer": {
                 "first_name": "Kelly",
@@ -159,6 +161,7 @@
             }
         },
         {
+            "variant": "draft",
             "ship_name": "NTS Broken Arrow",
             "officer": {
                 "first_name": "Ryan",
@@ -176,88 +179,104 @@
                     "point_defense": 2
                 }
             }
-        }
-    ],
-    "coanda_strife": [
+        },
         {
+            "variant": "coanda_strife",
             "ship_name": "NTS Hardcase",
             "officer": null
         },
         {
+            "variant": "coanda_strife",
             "ship_name": "NTS Breacher",
             "officer": null
         },
         {
+            "variant": "coanda_strife",
             "ship_name": "NTS Deadbolt",
             "officer": null
         },
         {
+            "variant": "coanda_strife",
             "ship_name": "NTS Ramrod",
             "officer": null
         },
         {
+            "variant": "coanda_strife",
             "ship_name": "NTS Hell on Engines",
             "officer": null
-        }
-    ],
-    "coanda_frost": [
+        },
         {
+            "variant": "coanda_frost",
             "ship_name": "NTS 182 Overcome",
             "officer": null
         },
         {
+            "variant": "coanda_frost",
             "ship_name": "NTS Benevolente",
             "officer": null
         },
         {
+            "variant": "coanda_frost",
             "ship_name": "NTS Basilisk",
             "officer": null
         },
         {
+            "variant": "coanda_frost",
             "ship_name": "NTS Caboose",
             "officer": null
         },
         {
+            "variant": "coanda_frost",
             "ship_name": "NTS Needle",
             "officer": null
         },
         {
+            "variant": "coanda_frost",
             "ship_name": "NTS Rush",
             "officer": null
         },
         {
+            "variant": "coanda_frost",
             "ship_name": "NTS Vanguard",
             "officer": null
         },
         {
+            "variant": "coanda_frost",
             "ship_name": "NTS Merlin",
             "officer": null
         },
         {
+            "variant": "coanda_frost",
             "ship_name": "NTS Long Reach",
             "officer": null
         },
         {
+            "variant": "coanda_frost",
             "ship_name": "NTS Jaguar",
             "officer": null
         },
         {
+            "variant": "coanda_frost",
             "ship_name": "NTS Pracinha",
             "officer": null
         },
         {
+            "variant": "coanda_frost",
             "ship_name": "NTS Warlock",
             "officer": null
         },
         {
+            "variant": "coanda_frost",
             "ship_name": "NTS Maverick",
             "officer": null
         },
         {
+            "variant": "coanda_frost",
             "ship_name": "NTS Velocity",
             "officer": null
         },
         {
+            "variant": "coanda_frost",
             "ship_name": "NTS Herald of Hope",
             "officer": null
         }

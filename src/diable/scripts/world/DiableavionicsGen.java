@@ -19,13 +19,17 @@ import diable.campaign.special.Diableavionics_gulfLoot;
 import diable.campaign.special.Diableavionics_virtuousLoot;
 import diable.DAOptionalLunaSettings;
 import diable.scripts.campaign.gulf.DiableGulfBountyFleetFactory;
-import diable.scripts.campaign.lastline.DiableLastLineFleetFactory;
+import diable.scripts.campaign.lastline.LastLineGuardian;
 import diable.scripts.world.systems.Diableavionics_blackSite;
 import diable.scripts.world.systems.Diableavionics_fob;
 import diable.scripts.world.systems.Diableavionics_outerTerminus;
 import diable.scripts.world.systems.Diableavionics_stagging;
-import diable.scripts.campaign.signallost.DiableSignalLostFleetFactory;
+import diable.scripts.campaign.fleets.DAFleetBuilder;
+import org.json.JSONException;
+import org.magiclib.bounty.MagicBountyLoader;
 import org.magiclib.util.MagicCampaign;
+
+import java.io.IOException;
 
 import static diable.scripts.util.Diableavionics_stringsManager.txt;
 
@@ -192,7 +196,7 @@ public class DiableavionicsGen implements SectorGeneratorPlugin {
         boolean useClassicFleet = useClassicLastLineFleet();
         String variant = useClassicFleet
                 ? VIRTUOUS.pick()
-                : DiableLastLineFleetFactory.VIRTUOUS_VARIANT_ID;
+                : LastLineGuardian.virtuousVariant();
         virtuousVariant = variant;
         CampaignFleetAPI virtuous;
         if (useClassicFleet) {
@@ -202,14 +206,14 @@ public class DiableavionicsGen implements SectorGeneratorPlugin {
                     variant
             );
         } else {
-            virtuous = createHandmadeLastLineFleet(
+            virtuous = LastLineGuardian.spawn(
                     target,
                     virtuousCaptain
             );
         }
 
         if (virtuousClaimed && !useClassicFleet) {
-            DiableLastLineFleetFactory.convertToGuardianFleet(virtuous);
+            LastLineGuardian.convertToGuardianFleet(virtuous);
         } else {
             configureVirtuousEncounter(virtuous, virtuousCaptain);
         }
@@ -273,7 +277,7 @@ public class DiableavionicsGen implements SectorGeneratorPlugin {
         virtuous.getMemoryWithoutUpdate().set("$virtuous", true);
         if (!useClassicLastLineFleet()) {
             virtuous.getMemoryWithoutUpdate().set(
-                    DiableLastLineFleetFactory.GUARDIAN_FLEET_MEMKEY,
+                    LastLineGuardian.GUARDIAN_FLEET_MEMKEY,
                     true
             );
         }
@@ -304,13 +308,6 @@ public class DiableavionicsGen implements SectorGeneratorPlugin {
                     .create();
     }
 
-    private static CampaignFleetAPI createHandmadeLastLineFleet(
-            SectorEntityToken target,
-            PersonAPI virtuousCaptain
-    ) {
-        return DiableLastLineFleetFactory.createFleet(target, virtuousCaptain);
-    }
-
     public static boolean useClassicLastLineFleet() {
         if (!Global.getSettings().getModManager().isModEnabled(LUNALIB_ID)) {
             return false;
@@ -324,6 +321,16 @@ public class DiableavionicsGen implements SectorGeneratorPlugin {
         }
     }
 
+    public static CampaignFleetAPI createSignalLostFleet() {
+        if (MagicBountyLoader.BOUNTIES.get(Diableavionics_ids.SIGNAL_LOST) == null) return null;
+        try {
+            return DAFleetBuilder.create("signal_lost");
+        } catch (IOException | JSONException ex) {
+            Global.getLogger(DiableavionicsGen.class).error("Unable to create SIGNAL LOST fleet", ex);
+            return null;
+        }
+    }
+
     public static void spawnSignalLost() {
         StarSystemAPI system = Global.getSector().getStarSystem(Diableavionics_blackSite.SYSTEM_ID);
         MemoryAPI memory = Global.getSector().getMemoryWithoutUpdate();
@@ -332,7 +339,7 @@ public class DiableavionicsGen implements SectorGeneratorPlugin {
         if (gate == null) return;
         if (memory.getBoolean(SIGNAL_LOST_SPAWNED)) {
             for (CampaignFleetAPI fleet : system.getFleets()) {
-                if (fleet.getMemoryWithoutUpdate().getBoolean(DiableSignalLostFleetFactory.FLEET_KEY)) {
+                if (fleet.getMemoryWithoutUpdate().getBoolean(Diableavionics_ids.SIGNAL_LOST_FLEET)) {
                     guardRupturedGate(fleet, gate);
                     return;
                 }
@@ -340,11 +347,11 @@ public class DiableavionicsGen implements SectorGeneratorPlugin {
             return;
         }
 
-        CampaignFleetAPI fleet = DiableSignalLostFleetFactory.createFleet();
+        CampaignFleetAPI fleet = createSignalLostFleet();
         if (fleet == null) return;
 
         MemoryAPI flags = fleet.getMemoryWithoutUpdate();
-        flags.set(DiableSignalLostFleetFactory.FLEET_KEY, true);
+        flags.set(Diableavionics_ids.SIGNAL_LOST_FLEET, true);
         flags.unset(MemFlags.MEMORY_KEY_MAKE_AGGRESSIVE);
         flags.unset(MemFlags.MEMORY_KEY_MAKE_HOSTILE);
         flags.unset(MemFlags.MEMORY_KEY_IGNORE_PLAYER_COMMS);

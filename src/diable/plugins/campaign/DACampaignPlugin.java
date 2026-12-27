@@ -12,7 +12,7 @@ import diable.plugins.combat.DASignalLostBattleCreationPlugin;
 import diable.plugins.combat.DASubject71BattleCreationPlugin;
 import diable.plugins.combat.DiableGulfPart2BattleCreationPlugin;
 import diable.scripts.campaign.gulf.DiableGulfPart2Intel;
-import diable.scripts.campaign.lastline.DiableLastLineFleetFactory;
+import diable.scripts.campaign.lastline.LastLineGuardian;
 import diable.scripts.world.systems.Diableavionics_blackSite;
 
 public class DACampaignPlugin extends BaseCampaignPlugin {
@@ -34,7 +34,7 @@ public class DACampaignPlugin extends BaseCampaignPlugin {
                     hasMemoryInFleet(fleet, "$virtuous")
                     && (DASubject71BattleCreationPlugin.isSimulationBattleActive(fleet)
                         || fleet.getMemoryWithoutUpdate().contains(
-                            DiableLastLineFleetFactory.FLEET_VERSION_MEMKEY
+                            LastLineGuardian.FLEET_VERSION_MEMKEY
                     ));
             if (isLastLineEncounter) {
                 return new PluginPick<>(
@@ -70,7 +70,7 @@ public class DACampaignPlugin extends BaseCampaignPlugin {
         boolean isLastLineInteraction = interactionTarget
                 .getMemoryWithoutUpdate().contains("$virtuous")
                 || interactionTarget.getMemoryWithoutUpdate().getBoolean(
-                DiableLastLineFleetFactory.GUARDIAN_FLEET_MEMKEY
+                LastLineGuardian.GUARDIAN_FLEET_MEMKEY
         );
         if (isLastLineInteraction) {
             //MagicLib also uses MOD_SPECIFIC for bounties

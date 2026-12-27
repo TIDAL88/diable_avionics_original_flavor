@@ -6,7 +6,7 @@ import com.fs.starfarer.api.campaign.InteractionDialogAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.impl.campaign.rulecmd.BaseCommandPlugin;
 import com.fs.starfarer.api.util.Misc;
-import diable.scripts.campaign.fleets.DAFleetConfigurator;
+import diable.scripts.campaign.fleets.DAFleetBuilder;
 import org.json.JSONException;
 import org.magiclib.bounty.MagicBountyCoordinator;
 import org.magiclib.bounty.MagicBountySpec;
@@ -27,12 +27,7 @@ public final class DAConfigureBounty extends BaseCommandPlugin {
             throw new JSONException("Expected a generated DAFleetPicked job for " + id);
         }
 
-        if (spec.target_skills == null || spec.target_skills.isEmpty()) {
-            DAFleetConfigurator.apply(fleet, id);
-        } else {
-            DAFleetConfigurator.apply(fleet, id, spec.target_level, spec.target_skills);
-        }
-        DAFleetConfigurator.finish(fleet);
+        DAFleetBuilder.configure(fleet, fleet.getCommander(), id, "", spec.target_level, spec.target_skills);
     }
 
     @Override

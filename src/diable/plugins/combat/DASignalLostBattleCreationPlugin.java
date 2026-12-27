@@ -5,13 +5,13 @@ import com.fs.starfarer.api.GameState;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
-import diable.scripts.campaign.signallost.DiableSignalLostFleetFactory;
+import diable.campaign.ids.Diableavionics_ids;
 import diable.scripts.campaign.gulf.DiableGulfPart2Music;
 import diable.scripts.hullmods.TransverseFailsafe;
 
 public final class DASignalLostBattleCreationPlugin extends DABountyBattleCreationPlugin {
     public static boolean isBountyFleet(CampaignFleetAPI fleet) {
-        return fleet.getMemoryWithoutUpdate().getBoolean(DiableSignalLostFleetFactory.FLEET_KEY);
+        return fleet.getMemoryWithoutUpdate().getBoolean(Diableavionics_ids.SIGNAL_LOST_FLEET);
     }
 
     @Override

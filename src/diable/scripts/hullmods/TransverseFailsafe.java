@@ -12,9 +12,9 @@ import com.fs.starfarer.api.combat.listeners.AdvanceableListener;
 import com.fs.starfarer.api.combat.listeners.FleetMemberDeploymentListener;
 import com.fs.starfarer.api.combat.listeners.HullDamageAboutToBeTakenListener;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
+import diable.campaign.ids.Diableavionics_ids;
 import diable.scripts.campaign.DiasporaWithdrawal;
 import diable.scripts.campaign.gulf.DiableGulfPart2Intel;
-import diable.scripts.campaign.signallost.DiableSignalLostFleetFactory;
 import org.lwjgl.util.vector.Vector2f;
 
 import java.awt.Color;
@@ -43,7 +43,7 @@ public final class TransverseFailsafe extends BaseHullMod implements FleetMember
         if (source == null || source.isPlayerFleet() || battle.isOnPlayerSide(source)) return;
         var flags = source.getMemoryWithoutUpdate();
         boolean gulf = flags.getBoolean(DiableGulfPart2Intel.DEFENDER_MEMKEY);
-        if (gulf || flags.getBoolean(DiableSignalLostFleetFactory.FLEET_KEY)) {
+        if (gulf || flags.getBoolean(Diableavionics_ids.SIGNAL_LOST_FLEET)) {
             ship.addListener(new Jump(gulf ? source : null));
         }
     }

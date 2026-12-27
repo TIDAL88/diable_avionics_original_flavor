@@ -1,75 +1,175 @@
 {
+    "fleet_name": "Unknown",
+    "faction": "diableavionics_unknown",
+    "transponder": true,
     "identity": {
         "first_name": "REDACTED",
         "portrait": "graphics/da/portraits/scary.png"
     },
-    "diableavionics_coanda": {
-        "officer_personality": "reckless",
-        "officer_faction": "diableavionics_unknown",
-        "officer_level": 6,
-        "officer_skills": {
-            "missile_specialization": 2,
-            "gunnery_implants": 1,
-            "systems_expertise": 2,
-            "ordnance_expert": 1,
-            "helmsmanship": 2,
-            "field_modulation": 1
-        }
-    },
-    "diableavionics_miniGust": {
-        "officer_personality": "reckless",
-        "officer_faction": "diableavionics_unknown",
-        "officer_level": 6,
-        "officer_skills": {
-            "missile_specialization": 2,
-            "target_analysis": 1,
-            "gunnery_implants": 1,
-            "systems_expertise": 2,
-            "helmsmanship": 2,
-            "field_modulation": 1
-        }
-    },
-    "diableavionics_vapor": {
-        "officer_personality": "reckless",
-        "officer_faction": "diableavionics_unknown",
-        "officer_level": 6,
-        "officer_skills": {
-            "energy_weapon_mastery": 2,
-            "target_analysis": 1,
-            "gunnery_implants": 1,
-            "systems_expertise": 2,
-            "helmsmanship": 2,
-            "field_modulation": 1
-        }
-    },
-    "station": {
-        "officer_personality": "reckless",
-        "officer_faction": "diableavionics_unknown",
-        "officer_level": 6,
-        "officer_skills": {
+    "commander": {
+        "personality": "reckless",
+        "level": 6,
+        "skills": {
             "missile_specialization": 2,
             "target_analysis": 1,
             "ordnance_expert": 2,
             "impact_mitigation": 2,
             "point_defense": 1,
-            "field_modulation": 1
+            "field_modulation": 1,
+            "best_of_the_best": 1,
+            "cybernetic_augmentation": 1,
+            "carrier_group": 1,
+            "wolfpack_tactics": 1,
+            "navigation": 1,
+            "tactical_drills": 1,
+            "officer_training": 1,
+            "officer_management": 1,
+            "support_doctrine": 1,
+            "crew_training": 1,
+            "flux_regulation": 1,
+            "fighter_uplink": 1,
+            "sensors": 1,
+            "electronic_warfare": 1,
+            "coordinated_maneuvers": 1
+        },
+        "keep_faction_skills": true
+    },
+    "officers": {
+        "coanda": {
+            "personality": "reckless",
+            "level": 6,
+            "skills": {
+                "missile_specialization": 2,
+                "gunnery_implants": 1,
+                "systems_expertise": 2,
+                "ordnance_expert": 1,
+                "helmsmanship": 2,
+                "field_modulation": 1
+            },
+            "keep_faction_skills": true
+        },
+        "minigust": {
+            "personality": "reckless",
+            "level": 6,
+            "skills": {
+                "missile_specialization": 2,
+                "target_analysis": 1,
+                "gunnery_implants": 1,
+                "systems_expertise": 2,
+                "helmsmanship": 2,
+                "field_modulation": 1
+            },
+            "keep_faction_skills": true
+        },
+        "vapor": {
+            "personality": "reckless",
+            "level": 6,
+            "skills": {
+                "energy_weapon_mastery": 2,
+                "target_analysis": 1,
+                "gunnery_implants": 1,
+                "systems_expertise": 2,
+                "helmsmanship": 2,
+                "field_modulation": 1
+            },
+            "keep_faction_skills": true
         }
     },
-    "fleet_commander_skills": {
-        "best_of_the_best": 1,
-        "cybernetic_augmentation": 1,
-        "carrier_group": 1,
-        "wolfpack_tactics": 1,
-        "navigation": 1,
-        "tactical_drills": 1,
-        "officer_training": 1,
-        "officer_management": 1,
-        "support_doctrine": 1,
-        "crew_training": 1,
-        "flux_regulation": 1,
-        "fighter_uplink": 1,
-        "sensors": 1,
-        "electronic_warfare": 1,
-        "coordinated_maneuvers": 1
-    }
+    "flagship": {
+        "variant": "diableavionics_gulf2_coanda",
+        "ship_name": "Advanced Escort Alpha",
+        "officer": "coanda"
+    },
+    "ships": [
+        {
+            "variant": "diableavionics_gulf2_coanda",
+            "ship_name": "Advanced Escort Beta",
+            "officer": "coanda"
+        },
+        {
+            "variant": "diableavionics_gulf2_coanda",
+            "ship_name": "Advanced Escort Gamma",
+            "officer": "coanda"
+        },
+        {
+            "variant": "diableavionics_gulf2_coanda",
+            "ship_name": "Advanced Escort Delta",
+            "officer": "coanda"
+        },
+        {
+            "variant": "diableavionics_gulf2_minigust_valiant",
+            "ship_name": "Advanced Escort Epsilon",
+            "officer": "minigust"
+        },
+        {
+            "variant": "diableavionics_gulf2_minigust_valiant",
+            "ship_name": "Advanced Escort Zeta",
+            "officer": "minigust"
+        },
+        {
+            "variant": "diableavionics_gulf2_minigust_valiant",
+            "ship_name": "Advanced Escort Eta",
+            "officer": "minigust"
+        },
+        {
+            "variant": "diableavionics_gulf2_minigust_valiant",
+            "ship_name": "Advanced Escort Theta",
+            "officer": "minigust"
+        },
+        {
+            "variant": "diableavionics_gulf2_minigust_strife",
+            "ship_name": "Advanced Escort Iota",
+            "officer": "minigust"
+        },
+        {
+            "variant": "diableavionics_gulf2_vapor",
+            "ship_name": "Advanced Escort Kappa",
+            "officer": "vapor"
+        },
+        {
+            "variant": "diableavionics_gulf2_vapor",
+            "ship_name": "Advanced Escort Lambda",
+            "officer": "vapor"
+        },
+        {
+            "variant": "diableavionics_gulf2_vapor",
+            "ship_name": "Advanced Escort Mu",
+            "officer": "vapor"
+        }
+    ],
+    "second_in_command": [
+        {
+            "aptitude": "sc_technology",
+            "skills": [
+                "sc_technology_flux_regulation",
+                "sc_technology_unlocked_engines",
+                "sc_technology_advanced_weaponry",
+                "sc_technology_reinforced_grid",
+                "sc_technology_optimised_shields",
+                "sc_technology_focused_lenses"
+            ]
+        },
+        {
+            "aptitude": "sc_warfare",
+            "skills": [
+                "sc_warfare_iron_sight",
+                "sc_warfare_reserve_thrusters",
+                "sc_warfare_stabilised_targeting",
+                "sc_warfare_surefire_impact",
+                "sc_warfare_tenacity",
+                "sc_warfare_overwhelming_force"
+            ]
+        },
+        {
+            "aptitude": "sc_smallcraft",
+            "skills": [
+                "sc_smallcraft_wolfpack_tactics",
+                "sc_smallcraft_safe_recovery",
+                "sc_smallcraft_coordinated_maneuvers",
+                "sc_smallcraft_jumpstart",
+                "sc_smallcraft_leader_of_the_pack",
+                "sc_smallcraft_quick_as_the_wind"
+            ]
+        }
+    ]
 }

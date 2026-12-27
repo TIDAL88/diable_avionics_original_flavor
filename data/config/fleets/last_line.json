@@ -1,0 +1,299 @@
+{
+    "fleet_name_key": "virtuousFleet",
+    "faction": "diableavionics",
+    "fleet_type": "taskForce",
+    "transponder": true,
+    "retain_smods": false,
+    "commander": {
+        "personality": "aggressive",
+        "level": 8,
+        "skills": {
+            "missile_specialization": 2,
+            "target_analysis": 2,
+            "ballistic_mastery": 2,
+            "gunnery_implants": 2,
+            "systems_expertise": 2,
+            "helmsmanship": 2,
+            "field_modulation": 2,
+            "point_defense": 2,
+            "crew_training": 1,
+            "flux_regulation": 1,
+            "fighter_uplink": 1,
+            "officer_training": 1,
+            "electronic_warfare": 1,
+            "carrier_group": 1,
+            "wolfpack_tactics": 1,
+            "coordinated_maneuvers": 1,
+            "officer_management": 1
+        }
+    },
+    "identity": {
+        "portrait": "graphics/da/portraits/diableavionics_thelastline.png"
+    },
+    "officers": {
+        "maelstrom": {
+            "personality": "aggressive",
+            "level": 6,
+            "skills": {
+                "ballistic_mastery": 2,
+                "gunnery_implants": 1,
+                "systems_expertise": 1,
+                "helmsmanship": 2,
+                "target_analysis": 1,
+                "field_modulation": 1
+            },
+            "keep_faction_skills": true
+        },
+        "storm": {
+            "personality": "steady",
+            "level": 6,
+            "skills": {
+                "missile_specialization": 2,
+                "target_analysis": 1,
+                "point_defense": 2,
+                "gunnery_implants": 1,
+                "helmsmanship": 1,
+                "field_modulation": 1
+            },
+            "keep_faction_skills": true
+        },
+        "gust": {
+            "personality": "steady",
+            "level": 6,
+            "skills": {
+                "target_analysis": 1,
+                "ballistic_mastery": 2,
+                "gunnery_implants": 1,
+                "systems_expertise": 1,
+                "helmsmanship": 2,
+                "field_modulation": 1
+            },
+            "keep_faction_skills": true
+        },
+        "coanda": {
+            "personality": "aggressive",
+            "level": 6,
+            "skills": {
+                "ballistic_mastery": 2,
+                "missile_specialization": 2,
+                "target_analysis": 1,
+                "systems_expertise": 1,
+                "helmsmanship": 1,
+                "field_modulation": 1
+            },
+            "keep_faction_skills": true
+        },
+        "vapor": {
+            "personality": "steady",
+            "level": 6,
+            "skills": {
+                "target_analysis": 2,
+                "ballistic_mastery": 2,
+                "gunnery_implants": 1,
+                "systems_expertise": 1,
+                "helmsmanship": 1,
+                "field_modulation": 1
+            },
+            "keep_faction_skills": true
+        },
+        "daze": {
+            "personality": "steady",
+            "level": 6,
+            "skills": {
+                "energy_weapon_mastery": 2,
+                "target_analysis": 1,
+                "gunnery_implants": 1,
+                "systems_expertise": 1,
+                "helmsmanship": 2,
+                "field_modulation": 1
+            },
+            "keep_faction_skills": true
+        },
+        "rime_m": {
+            "personality": "aggressive",
+            "level": 6,
+            "skills": {
+                "missile_specialization": 2,
+                "target_analysis": 1,
+                "point_defense": 1,
+                "helmsmanship": 1,
+                "field_modulation": 1
+            },
+            "keep_faction_skills": true
+        },
+        "draft": {
+            "personality": "aggressive",
+            "level": 6,
+            "skills": {
+                "helmsmanship": 1,
+                "target_analysis": 1,
+                "gunnery_implants": 2,
+                "point_defense": 1,
+                "systems_expertise": 1,
+                "missile_specialization": 2
+            },
+            "keep_faction_skills": true
+        },
+        "minigust": {
+            "personality": "aggressive",
+            "level": 6,
+            "skills": {
+                "missile_specialization": 2,
+                "target_analysis": 1,
+                "point_defense": 1,
+                "helmsmanship": 1,
+                "field_modulation": 1
+            },
+            "keep_faction_skills": true
+        }
+    },
+    "flagship": {
+        "variant": "diableavionics_lastline_virtuous",
+        "ship_name_key": "virtuousShip"
+    },
+    "ships": [
+        {
+            "variant": "diableavionics_lastline_maelstrom",
+            "ship_name": "DSF Last Line-01",
+            "officer": {
+                "profile": "maelstrom",
+                "first_name": "D1"
+            }
+        },
+        {
+            "variant": "diableavionics_lastline_storm",
+            "ship_name": "DSF Last Line-02",
+            "officer": {
+                "profile": "storm",
+                "first_name": "D2"
+            }
+        },
+        {
+            "variant": "diableavionics_lastline_storm",
+            "ship_name": "DSF Last Line-03",
+            "officer": {
+                "profile": "storm",
+                "first_name": "D3"
+            }
+        },
+        {
+            "variant": "diableavionics_lastline_gust_blizzaia",
+            "ship_name": "DSF Last Line-04",
+            "officer": {
+                "profile": "gust",
+                "first_name": "D4"
+            }
+        },
+        {
+            "variant": "diableavionics_lastline_gust_blizzaia",
+            "ship_name": "DSF Last Line-05",
+            "officer": {
+                "profile": "gust",
+                "first_name": "D5"
+            }
+        },
+        {
+            "variant": "diableavionics_lastline_gust_blizzaia",
+            "ship_name": "DSF Last Line-06",
+            "officer": {
+                "profile": "gust",
+                "first_name": "D6"
+            }
+        },
+        {
+            "variant": "diableavionics_lastline_gust_blizzaia",
+            "ship_name": "DSF Last Line-07",
+            "officer": {
+                "profile": "gust",
+                "first_name": "D7"
+            }
+        },
+        {
+            "variant": "diableavionics_lastline_vapor",
+            "ship_name": "DSF Last Line-08",
+            "officer": {
+                "profile": "vapor",
+                "first_name": "D8"
+            }
+        },
+        {
+            "variant": "diableavionics_lastline_vapor",
+            "ship_name": "DSF Last Line-09",
+            "officer": {
+                "profile": "vapor",
+                "first_name": "D9"
+            }
+        },
+        {
+            "variant": "diableavionics_lastline_coanda",
+            "ship_name": "DSF Last Line-10",
+            "officer": {
+                "profile": "coanda",
+                "first_name": "D10"
+            }
+        },
+        {
+            "variant": "diableavionics_lastline_coanda",
+            "ship_name": "DSF Last Line-11",
+            "officer": {
+                "profile": "coanda",
+                "first_name": "D11"
+            }
+        },
+        {
+            "variant": "diableavionics_lastline_coanda",
+            "ship_name": "DSF Last Line-12",
+            "officer": {
+                "profile": "coanda",
+                "first_name": "D12"
+            }
+        }
+    ],
+    "guardian_flagship": "DSF Last Line-01",
+    "guardian_ships": [
+        {
+            "variant": "diableavionics_lastline_storm",
+            "ship_name": "DSF Last Line-13",
+            "officer": {
+                "profile": "storm",
+                "first_name": "D13"
+            }
+        }
+    ],
+    "second_in_command": [
+        {
+            "aptitude": "sc_technology",
+            "skills": [
+                "sc_technology_flux_regulation",
+                "sc_technology_unlocked_engines",
+                "sc_technology_advanced_weaponry",
+                "sc_technology_reinforced_grid",
+                "sc_technology_optimised_shields",
+                "sc_technology_focused_lenses"
+            ]
+        },
+        {
+            "aptitude": "sc_warfare",
+            "skills": [
+                "sc_warfare_iron_sight",
+                "sc_warfare_reserve_thrusters",
+                "sc_warfare_stabilised_targeting",
+                "sc_warfare_surefire_impact",
+                "sc_warfare_tenacity",
+                "sc_warfare_overwhelming_force"
+            ]
+        },
+        {
+            "aptitude": "sc_strikecraft",
+            "skills": [
+                "sc_strikecraft_fighter_uplink",
+                "sc_strikecraft_mobile_defenses",
+                "sc_strikecraft_carrier_group",
+                "sc_strikecraft_system_proficiency",
+                "sc_strikecraft_advanced_maneuvers",
+                "sc_strikecraft_barrage"
+            ]
+        }
+    ],
+    "second_in_command_portrait": "graphics/da/portraits/diableavionics_thelastline.png"
+}

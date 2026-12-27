@@ -6,6 +6,7 @@ import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Abilities;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
+import diable.campaign.ids.Diableavionics_ids;
 
 public final class AnswerDeparture implements EveryFrameScript {
     public static final String SURVIVORS = "diableavionics_signal_lost_survivors";
@@ -16,7 +17,7 @@ public final class AnswerDeparture implements EveryFrameScript {
 
     public AnswerDeparture(CampaignFleetAPI fleet) {
         this.fleet = fleet;
-        fleet.getMemoryWithoutUpdate().unset(DiableSignalLostFleetFactory.FLEET_KEY);
+        fleet.getMemoryWithoutUpdate().unset(Diableavionics_ids.SIGNAL_LOST_FLEET);
         fleet.getMemoryWithoutUpdate().unset(MemFlags.MEMORY_KEY_NO_JUMP);
         fleet.setNoEngaging(30f);
         fleet.setAIMode(true);

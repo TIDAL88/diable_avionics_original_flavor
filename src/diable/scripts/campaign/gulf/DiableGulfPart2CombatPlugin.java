@@ -128,7 +128,7 @@ public class DiableGulfPart2CombatPlugin extends BaseEveryFrameCombatPlugin {
                 DiableGulfPart2Intel.STATION_VARIANT
         );
         member.setShipName("Diable Classic Station");
-        member.setCaptain(commander != null ? commander : DiableGulfPart2FleetFactory.createStationCommander());
+        member.setCaptain(commander != null ? commander : DiableGulfPart2Encounter.createStationCommander());
         member.getRepairTracker().setCR(member.getRepairTracker().getMaxCR());
         member.setOwner(1);
 

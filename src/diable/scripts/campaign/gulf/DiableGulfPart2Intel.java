@@ -101,7 +101,7 @@ public class DiableGulfPart2Intel extends BaseIntelPlugin {
             station.addTag(Tags.HAS_INTERACTION_DIALOG);
             station.getMemoryWithoutUpdate().unset(SITE_MEMKEY);
             station.getMemoryWithoutUpdate().unset(MemFlags.ENTITY_MISSION_IMPORTANT);
-            DiableGulfPart2FleetFactory.removeFleet(station);
+            DiableGulfPart2Encounter.removeFleet(station);
         }
     }
 
@@ -119,7 +119,7 @@ public class DiableGulfPart2Intel extends BaseIntelPlugin {
         site.addTag(Tags.HAS_INTERACTION_DIALOG);
         site.getMemoryWithoutUpdate().unset(SITE_MEMKEY);
         site.getMemoryWithoutUpdate().unset(MemFlags.ENTITY_MISSION_IMPORTANT);
-        DiableGulfPart2FleetFactory.removeFleet(site);
+        DiableGulfPart2Encounter.removeFleet(site);
     }
 
     private static void ensureIntelScriptsRegistered() {

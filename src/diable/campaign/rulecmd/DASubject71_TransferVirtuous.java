@@ -18,7 +18,7 @@ import diable.plugins.campaign.DANexVirtuousFleetInteractionDialogPluginImpl;
 import diable.plugins.campaign.DAVirtuousFleetInteractionDialogPluginImpl;
 import diable.campaign.ids.Diableavionics_ids;
 import diable.DAModPlugin;
-import diable.scripts.campaign.lastline.DiableLastLineFleetFactory;
+import diable.scripts.campaign.lastline.LastLineGuardian;
 import diable.scripts.world.DiableavionicsGen;
 import org.magiclib.bounty.ActiveBounty;
 import org.magiclib.bounty.MagicBountyCoordinator;
@@ -42,7 +42,7 @@ public class DASubject71_TransferVirtuous extends BaseCommandPlugin {
         }
 
         CampaignFleetAPI targetFleet = (CampaignFleetAPI) dialog.getInteractionTarget();
-        FleetMemberAPI virtuousMember = DiableLastLineFleetFactory.findEncounterVirtuous(targetFleet);
+        FleetMemberAPI virtuousMember = LastLineGuardian.findEncounterVirtuous(targetFleet);
         if (virtuousMember == null) {
             return false;
         }
@@ -68,11 +68,11 @@ public class DASubject71_TransferVirtuous extends BaseCommandPlugin {
         playerFleet.getFleetData().addFleetMember(virtuousMember);
         sectorMemory.set(VIRTUOUS_CLAIMED_KEY, true);
         if (DiableavionicsGen.useClassicLastLineFleet()) {
-            DiableLastLineFleetFactory.removeVirtuousEncounterHooks(
+            LastLineGuardian.removeVirtuousEncounterHooks(
                     targetFleet
             );
         } else {
-            DiableLastLineFleetFactory.convertToGuardianFleet(targetFleet);
+            LastLineGuardian.convertToGuardianFleet(targetFleet);
         }
         cancelSaveTheChildrenBounty();
         grantSimulationReward(targetFleet, playerFleet.getCargo());

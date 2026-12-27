@@ -13,7 +13,7 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.input.InputEventAPI;
 import com.fs.starfarer.api.mission.FleetSide;
 import com.fs.starfarer.api.util.IntervalUtil;
-import diable.scripts.campaign.lastline.DiableLastLineFleetFactory;
+import diable.scripts.campaign.lastline.LastLineGuardian;
 
 import java.util.List;
 
@@ -266,7 +266,7 @@ public final class DALastLineOpeningEscortPlugin
 
         ShipVariantAPI variant = member.getVariant();
         if (variant != null
-                && DiableLastLineFleetFactory.VIRTUOUS_VARIANT_ID.equals(
+                && LastLineGuardian.virtuousVariant().equals(
                 variant.getHullVariantId())) {
             return true;
         }

@@ -9,7 +9,7 @@ import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.impl.campaign.intel.bar.PortsideBarEvent;
 import com.fs.starfarer.api.impl.campaign.intel.bar.events.BaseBarEvent;
 import com.fs.starfarer.api.util.Misc;
-import diable.scripts.campaign.signallost.DiableSignalLostFleetFactory;
+import diable.campaign.ids.Diableavionics_ids;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.lwjgl.input.Keyboard;
@@ -74,9 +74,9 @@ public class DAMagicGulfBarEvent extends BaseBarEvent {
     }
 
     static boolean canOfferSignalLost(MarketAPI market) {
-        String id = DiableSignalLostFleetFactory.BOUNTY_ID;
+        String id = Diableavionics_ids.SIGNAL_LOST;
         MagicBountySpec spec = MagicBountyLoader.getBountyData(id);
-        if (spec == null || !DiableSignalLostFleetFactory.FLEET_KEY.equals(spec.existing_target_memkey)
+        if (spec == null || !Diableavionics_ids.SIGNAL_LOST_FLEET.equals(spec.existing_target_memkey)
                 || !DABarBounties.meetsRequirements(market, spec) || !DAGulfBountyState.acceptedGulf()) return false;
         return DABarBounties.hasLiveTarget(id, spec);
     }
@@ -88,7 +88,7 @@ public class DAMagicGulfBarEvent extends BaseBarEvent {
 
     static PortsideBarEvent createSignalLost(MarketAPI market, JSONObject dialogue) {
         if (!canOfferSignalLost(market)) throw new IllegalStateException("SIGNAL LOST is unavailable");
-        return prepare(DiableSignalLostFleetFactory.BOUNTY_ID, dialogue);
+        return prepare(Diableavionics_ids.SIGNAL_LOST, dialogue);
     }
 
     private static PortsideBarEvent prepare(String id, JSONObject dialogue) {
