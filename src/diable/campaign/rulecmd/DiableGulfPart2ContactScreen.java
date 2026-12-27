@@ -1,6 +1,5 @@
 package diable.campaign.rulecmd;
 
-import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.InteractionDialogAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
@@ -45,13 +44,12 @@ public class DiableGulfPart2ContactScreen extends BaseCommandPlugin {
 
         PersonAPI contact = defenderFleet.getCommander();
         if (contact == null) {
-            contact = Global.getFactory().createPerson();
+            contact = DiableGulfPart2FleetFactory.createStationCommander();
             defenderFleet.setCommander(contact);
         }
         //stay in the station dialog for the portrait and scarydacrest
         //otherwise we also get the fleet comparison
         contact.setFaction(DiableGulfPart2Intel.ENEMY_FACTION_ID);
-        contact.setPortraitSprite(DiableGulfPart2Intel.ENEMY_PORTRAIT);
         dialog.showVisualPanel();
         dialog.getVisualPanel().showPersonInfo(contact);
 

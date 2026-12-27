@@ -1,7 +1,7 @@
 {
     "displayName": "Standard",
     "fluxCapacitors": 0,
-    "fluxVents": 25,
+    "fluxVents": 26,
     "goalVariant": true,
     "hullId": "diableavionics_storm",
     "hullMods": ["advancedoptics"],
@@ -26,7 +26,7 @@
             "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS0003": "diableavionics_state",
+                "WS0003": "diableavionics_nocturne",
                 "WS0004": "diableavionics_state"
             }
         },

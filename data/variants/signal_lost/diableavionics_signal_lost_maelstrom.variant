@@ -25,7 +25,7 @@
         "targetingunit"
     ],
     "sModdedBuiltIns": [],
-    "variantId": "diableavionics_wanzerless_maelstrom",
+    "variantId": "diableavionics_signal_lost_maelstrom",
     "weaponGroups": [
         {
             "autofire": false,

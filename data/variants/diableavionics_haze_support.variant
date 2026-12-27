@@ -1,6 +1,6 @@
 {
     "displayName": "Support",
-    "fluxCapacitors": 2,
+    "fluxCapacitors": 5,
     "fluxVents": 30,
     "goalVariant": true,
     "hullId": "diableavionics_haze",
@@ -24,9 +24,9 @@
             "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS0001": "diableavionics_state",
-                "WS0002": "diableavionics_state",
-                "WS0003": "diableavionics_state",
+                "WS0001": "diableavionics_nocturne",
+                "WS0002": "diableavionics_nocturne",
+                "WS0003": "diableavionics_nocturne",
                 "WS0004": "diableavionics_state"
             }
         },

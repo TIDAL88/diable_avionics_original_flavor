@@ -9,6 +9,7 @@ import org.lwjgl.util.vector.Vector2f;
 
 public class Diableavionics_vaporAI implements ShipSystemAIScript {
     private static final float REACTION_MARGIN = 0.15f;
+    private static final float UNSHIELDED_BEAM_LOOKAHEAD = 1f;
     private static final float MIN_UNSHIELDED_DAMAGE = 300f;
     private static final float SHIELD_FLUX_LIMIT = 0.95f;
     private static final float MIN_SHIELD_FLUX = 100f;
@@ -83,13 +84,12 @@ public class Diableavionics_vaporAI implements ShipSystemAIScript {
                     || beam.getSource() == null || beam.getSource().getOwner() == ship.getOwner()) continue;
 
             DamageAPI damage = beam.getDamage();
-            float predictedDamage = damage.getDamage() * lookahead;
             //allow a pixel for beams that stop just inside the shield
             if (shieldUp && beam.getTo() != null && shield.isWithinArc(beam.getTo())
                     && !MathUtils.isWithinRange(shield.getLocation(), beam.getTo(), shield.getRadius() - 1f)) {
-                shieldFlux += predictedDamage * damage.getType().getShieldMult() * shieldCost;
+                shieldFlux += damage.getDamage() * lookahead * damage.getType().getShieldMult() * shieldCost;
             } else {
-                armorDamage += predictedDamage * damage.getType().getArmorMult();
+                armorDamage += damage.getDamage() * UNSHIELDED_BEAM_LOOKAHEAD * damage.getType().getArmorMult();
             }
             if (armorDamage >= MIN_UNSHIELDED_DAMAGE || shieldFlux >= shieldBudget) return true;
         }

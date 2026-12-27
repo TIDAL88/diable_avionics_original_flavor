@@ -1,6 +1,7 @@
 package diable.scripts.campaign.gulf;
 
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.combat.BaseEveryFrameCombatPlugin;
 import com.fs.starfarer.api.combat.CombatEntityAPI;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
@@ -39,6 +40,7 @@ public class DiableGulfPart2CombatPlugin extends BaseEveryFrameCombatPlugin {
     private static final String REDACTED_COMBAT_MESSAGE4 = "CIC-XO : Divide and conquer, that thing is not going anywhere.";
     private static final String COMBAT_MUSIC_SET = "diableavionics_blacksite_combat";
 
+    private final PersonAPI commander;
     private CombatEngineAPI engine;
     private boolean musicStarted;
     private boolean firstMessage;
@@ -46,6 +48,10 @@ public class DiableGulfPart2CombatPlugin extends BaseEveryFrameCombatPlugin {
     private boolean arrivalStarted;
     private boolean stationArrived;
     private float elapsed;
+
+    public DiableGulfPart2CombatPlugin(PersonAPI commander) {
+        this.commander = commander;
+    }
 
     @Override
     public void init(CombatEngineAPI engine) {
@@ -122,7 +128,7 @@ public class DiableGulfPart2CombatPlugin extends BaseEveryFrameCombatPlugin {
                 DiableGulfPart2Intel.STATION_VARIANT
         );
         member.setShipName("Diable Classic Station");
-        member.setCaptain(DiableGulfPart2FleetFactory.createStationCommander());
+        member.setCaptain(commander != null ? commander : DiableGulfPart2FleetFactory.createStationCommander());
         member.getRepairTracker().setCR(member.getRepairTracker().getMaxCR());
         member.setOwner(1);
 

@@ -1,0 +1,62 @@
+{
+    "officers": {
+        "maelstrom": {
+            "first_name": "REDACTED",
+            "personality": "aggressive",
+            "level": 6,
+            "skills": {
+                "ballistic_mastery": 2,
+                "gunnery_implants": 1,
+                "helmsmanship": 2,
+                "point_defense": 2,
+                "systems_expertise": 1,
+                "target_analysis": 1
+            }
+        },
+        "haze": {
+            "first_name": "REDACTED",
+            "personality": "aggressive",
+            "level": 6,
+            "skills": {
+                "gunnery_implants": 1,
+                "helmsmanship": 2,
+                "missile_specialization": 2,
+                "point_defense": 2,
+                "systems_expertise": 1,
+                "target_analysis": 1
+            }
+        }
+    },
+    "assignments": {
+        "diableavionics_signal_lost_maelstrom": "maelstrom",
+        "diableavionics_signal_lost_haze": "haze",
+        "diableavionics_signal_lost_haze_so": null,
+        "diableavionics_signal_lost_coanda": null,
+        "diableavionics_signal_lost_vapor": null
+    },
+    "naming": {
+        "diableavionics_signal_lost_maelstrom": [
+            "First Light",
+            "Distant Light",
+            "Fading Light",
+            "Borrowed Light",
+            "Last Light"
+        ],
+        "diableavionics_signal_lost_haze": {
+            "prefix": "Cold Approach",
+            "numbering": "roman"
+        },
+        "diableavionics_signal_lost_haze_so": {
+            "prefix": "Dead Angle",
+            "numbering": "roman"
+        },
+        "diableavionics_signal_lost_coanda": {
+            "prefix": "Answer Escort",
+            "numbering": "roman"
+        },
+        "diableavionics_signal_lost_vapor": {
+            "prefix": "Answer Recon",
+            "numbering": "roman"
+        }
+    }
+}

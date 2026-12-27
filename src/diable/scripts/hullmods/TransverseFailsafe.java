@@ -11,6 +11,7 @@ import com.fs.starfarer.api.combat.ShipCommand;
 import com.fs.starfarer.api.combat.listeners.AdvanceableListener;
 import com.fs.starfarer.api.combat.listeners.FleetMemberDeploymentListener;
 import com.fs.starfarer.api.combat.listeners.HullDamageAboutToBeTakenListener;
+import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import diable.scripts.campaign.DiasporaWithdrawal;
 import diable.scripts.campaign.gulf.DiableGulfPart2Intel;
 import diable.scripts.campaign.signallost.DiableSignalLostFleetFactory;
@@ -18,56 +19,71 @@ import org.lwjgl.util.vector.Vector2f;
 
 import java.awt.Color;
 
-public final class EmergencyTransverseJump extends BaseHullMod implements FleetMemberDeploymentListener {
-    public static final String ID = "diableavionics_emergency_transverse_jump";
+public final class TransverseFailsafe extends BaseHullMod implements FleetMemberDeploymentListener {
+    public static final String ID = "diableavionics_transverse_failsafe";
     private static final Color JUMP_COLOR = new Color(255, 128, 255);
     private static final float FADE_TIME = 0.5f;
 
     //apply on deployment so salvaged ships don't keep the hullmod
     public static void install(CombatEngineAPI engine) {
-        if (!engine.isInCampaign() || engine.getListenerManager().hasListenerOfClass(EmergencyTransverseJump.class)) return;
+        if (!engine.isInCampaign() || engine.getListenerManager().hasListenerOfClass(TransverseFailsafe.class)) return;
         engine.getListenerManager().addListener(Global.getSettings().getHullModSpec(ID).getEffect());
     }
 
     @Override
     public void reportFleetMemberDeployed(DeployedFleetMemberAPI deployed) {
         if (deployed.isFighterWing()) return;
-        applyEffectsAfterShipCreation(deployed.getShip(), ID);
-    }
-
-    @Override
-    public void applyEffectsAfterShipCreation(ShipAPI ship, String id) {
-        if (ship == null || ship.getOriginalOwner() != 1 || ship.isFighter() || ship.isStation()
-                || ship.isStationModule() || ship.getFleetMember() == null || ship.hasListenerOfClass(Jump.class)) return;
+        ShipAPI ship = deployed.getShip();
+        if (!isApplicableToShip(ship) || ship.getOriginalOwner() != 1
+                || ship.getFleetMember() == null || ship.hasListenerOfClass(Jump.class)) return;
         if (Global.getSector() == null || Global.getSector().getPlayerFleet() == null) return;
         BattleAPI battle = Global.getSector().getPlayerFleet().getBattle();
         if (battle == null) return;
         CampaignFleetAPI source = battle.getSourceFleet(ship.getFleetMember());
         if (source == null || source.isPlayerFleet() || battle.isOnPlayerSide(source)) return;
         var flags = source.getMemoryWithoutUpdate();
-        if (flags.getBoolean(DiableSignalLostFleetFactory.FLEET_KEY)
-                || flags.getBoolean(DiableGulfPart2Intel.DEFENDER_MEMKEY)) {
-            ship.addListener(new Jump(source));
+        boolean gulf = flags.getBoolean(DiableGulfPart2Intel.DEFENDER_MEMKEY);
+        if (gulf || flags.getBoolean(DiableSignalLostFleetFactory.FLEET_KEY)) {
+            ship.addListener(new Jump(gulf ? source : null));
         }
     }
 
     @Override
     public boolean isApplicableToShip(ShipAPI ship) {
-        return false;
+        return ship != null && !ship.isFighter() && !ship.isStation() && !ship.isStationModule();
     }
 
     @Override
-    public boolean showInRefitScreenModPickerFor(ShipAPI ship) {
-        return false;
+    public void applyEffectsAfterShipCreation(ShipAPI ship, String id) {
+        if (isApplicableToShip(ship) && !ship.hasListenerOfClass(Jump.class)) {
+            ship.addListener(new Jump(null));
+        }
+    }
+
+    @Override
+    public String getDescriptionParam(int index, ShipAPI.HullSize hullSize) {
+        return index == 0 ? "Access to the software's remaining functions is restricted." : null;
+    }
+
+    @Override
+    public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship,
+                                          float width, boolean isForModSpec) {
+        tooltip.addPara("\"You will return. The Admiral wills it.\"", 10f).italicize();
+        if (!Global.CODEX_TOOLTIP_MODE) return;
+        tooltip.addPara("The software's revision history contains an entry dated ED 148. "
+                + "An otherwise unremarkable update permanently removed the commanding officer's ability "
+                + "to override the emergency jump sequence. "
+                + "The dating convention bears no resemblance to any in use throughout the Sector, past or present, "
+                + "nor to any known Domain standard.", 10f);
     }
 
     private static final class Jump implements HullDamageAboutToBeTakenListener {
-        private final CampaignFleetAPI fleet;
+        private final CampaignFleetAPI gulfFleet;
         private boolean jumping;
         private float brightness = 1f;
 
-        private Jump(CampaignFleetAPI fleet) {
-            this.fleet = fleet;
+        private Jump(CampaignFleetAPI gulfFleet) {
+            this.gulfFleet = gulfFleet;
         }
 
         @Override
@@ -89,12 +105,12 @@ public final class EmergencyTransverseJump extends BaseHullMod implements FleetM
                 brightness = Math.max(0f, brightness - amount / FADE_TIME);
                 ship.setExtraAlphaMult2(brightness);
                 ship.setJitter(this, JUMP_COLOR, brightness, 20, ship.getCollisionRadius() * 5f * (1f - brightness));
-                if (brightness <= 0f) ship.getLocation().set(0f, 1000000f);
+                if (brightness <= 0f) ship.getLocation().set(0f, ship.getOriginalOwner() == 0 ? -1000000f : 1000000f);
             });
             //only the station's escorts disappear here
-            if (fleet.getMemoryWithoutUpdate().getBoolean(DiableGulfPart2Intel.DEFENDER_MEMKEY)
-                    && Global.getCombatEngine().getCustomData().putIfAbsent(ID + fleet.getId(), true) == null) {
-                Global.getSector().addTransientListener(new DiasporaWithdrawal(fleet));
+            if (gulfFleet != null
+                    && Global.getCombatEngine().getCustomData().putIfAbsent(ID + gulfFleet.getId(), true) == null) {
+                Global.getSector().addTransientListener(new DiasporaWithdrawal(gulfFleet));
             }
             return true;
         }

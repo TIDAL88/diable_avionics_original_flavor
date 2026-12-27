@@ -28,7 +28,7 @@ public final class PursuitIntel extends BaseIntelPlugin {
 
     @Override
     public void createSmallDescription(TooltipMakerAPI info, float width, float height) {
-        info.addPara("Before leaving 88 Ra, the captain of Gauntlet Actual warned you that someone "
+        info.addPara("Before leaving 88 Ra, the captain of Night's Answer warned you that someone "
                 + "might be on your trail.", 0f);
         info.addPara("\"They'll look unassuming.\"", 10f);
         info.addPara("\"Don't let your guard down, Captain.\"", 10f);

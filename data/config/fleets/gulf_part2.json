@@ -1,4 +1,8 @@
 {
+    "identity": {
+        "first_name": "REDACTED",
+        "portrait": "graphics/da/portraits/scary.png"
+    },
     "diableavionics_coanda": {
         "officer_personality": "reckless",
         "officer_faction": "diableavionics_unknown",

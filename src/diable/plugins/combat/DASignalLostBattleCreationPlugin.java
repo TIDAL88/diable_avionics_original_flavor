@@ -7,7 +7,7 @@ import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
 import diable.scripts.campaign.signallost.DiableSignalLostFleetFactory;
 import diable.scripts.campaign.gulf.DiableGulfPart2Music;
-import diable.scripts.hullmods.EmergencyTransverseJump;
+import diable.scripts.hullmods.TransverseFailsafe;
 
 public final class DASignalLostBattleCreationPlugin extends DABountyBattleCreationPlugin {
     public static boolean isBountyFleet(CampaignFleetAPI fleet) {
@@ -17,7 +17,7 @@ public final class DASignalLostBattleCreationPlugin extends DABountyBattleCreati
     @Override
     public void afterDefinitionLoad(CombatEngineAPI engine) {
         super.afterDefinitionLoad(engine);
-        EmergencyTransverseJump.install(engine);
+        TransverseFailsafe.install(engine);
         //last chance before combat
         Global.getSector().addTransientScript(new RestoreCampaignMusic());
         DiableGulfPart2Music.start();

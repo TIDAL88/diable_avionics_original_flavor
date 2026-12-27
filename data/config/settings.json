@@ -12,7 +12,8 @@
   },
   "textGreenColor":[0,255,0,255],
   "designTypeColors": {
-    "Diable Avionics": [ 119,52,47,255 ]
+    "Diable Avionics": [ 119,52,47,255 ],
+    "Unknown\u00A0": [ 150,20,20,255 ]
   },
   "graphics": {
     "carina_sentinel": {
@@ -44,6 +45,7 @@
       "doorRight": "graphics/PFID/ships/station/diableavionics_deepStrikeDoorRight.png"
     },
     "characters": {
+      "da_sunowed": "graphics/da/portraits/diableavionics_sunowed.png",
       "da_bill_turner": "graphics/da/portraits/tania_portrait_male1.png",
       "da_subject71": "graphics/da/portraits/diableavionics_s71.png",
       "da_gulf": "graphics/da/portraits/diableavionics_gulfOwner.png",

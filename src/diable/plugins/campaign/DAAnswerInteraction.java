@@ -13,12 +13,11 @@ import com.fs.starfarer.api.impl.campaign.rulecmd.AddRemoveCommodity;
 import diable.scripts.campaign.gulf.DiableGulfPart2Intel;
 import diable.scripts.campaign.signallost.AnswerDeparture;
 import diable.scripts.campaign.signallost.DiableSignalLostFleetFactory;
-import diable.scripts.campaign.signallost.PursuitIntel;
+import diable.scripts.hullmods.TransverseFailsafe;
 import org.lwjgl.input.Keyboard;
 import org.magiclib.bounty.ActiveBounty;
 import org.magiclib.bounty.MagicBountyBattleListener;
 import org.magiclib.bounty.MagicBountyCoordinator;
-import org.magiclib.bounty.MagicBountyLoader;
 
 import java.util.ArrayList;
 
@@ -26,11 +25,14 @@ public final class DAAnswerInteraction extends FleetInteractionDialogPluginImpl 
     private enum Reply { TRUCE, CONTINUE, RELAY, PURSUIT, CLOSE, END }
 
     private final CampaignFleetAPI answer;
+    private final String flagshipName;
+    private String fleetPortrait;
     private boolean withdrawing;
     private boolean onComms;
 
     public DAAnswerInteraction(CampaignFleetAPI answer) {
         this.answer = answer;
+        this.flagshipName = answer.getFlagship().getShipName();
     }
 
     @Override
@@ -51,7 +53,7 @@ public final class DAAnswerInteraction extends FleetInteractionDialogPluginImpl 
             }
             config.dismissOnLeave = false;
             config.showFleetAttitude = false;
-            config.noSalvageLeaveOptionText = "Answer the hail from Gauntlet Actual";
+            config.noSalvageLeaveOptionText = "Accept the hail from Answer Actual";
             config.delegate = new BaseFIDDelegate() {
                 @Override
                 public void notifyLeave(InteractionDialogAPI dialog) {
@@ -69,9 +71,13 @@ public final class DAAnswerInteraction extends FleetInteractionDialogPluginImpl 
 
     private void openChannel() {
         onComms = true;
-        visual.showPersonInfo(answer.getCommander(), true, false);
-        textPanel.addParagraph("The ships that vanished from your scopes are forming up around Gauntlet Actual. "
-                + "Its captain is already on the line.\n\n"
+        var commander = answer.getCommander();
+        fleetPortrait = commander.getPortraitSprite();
+        commander.setPortraitSprite(Global.getSettings().getSpriteName("characters", "da_sunowed"));
+        visual.showPersonInfo(commander, true, false);
+        textPanel.addParagraph("The ships that vanished from your scopes are forming up around "
+                + flagshipName + ". Its captain, Commander " + commander.getNameString()
+                + ", is already on the line.\n\n"
                 + "\"Good fight, Captain.\" The captain takes a moment to survey the damage reports scrolling across a secondary display.\n\n"
                 + "\"I reckon we could still finish this fight. Though at this point, I suspect you'd take me with you. "
                 + "And I don't plan on dying here.\"");
@@ -81,12 +87,17 @@ public final class DAAnswerInteraction extends FleetInteractionDialogPluginImpl 
 
     private void agreeToTruce() {
         textPanel.addParagraph("A faint smile. \"Then I suppose we're done.\"\n\n"
-                + "A file comes through on the same channel. Your chief engineer recognizes the hull lines of a Haze.\n\n"
+                + "Two files come through on the same channel. Your chief engineer recognizes the hull lines of a Haze "
+                + "in the first. The second contains a set of heavily redacted jump drive schematics.\n\n"
                 + "\"A little something for your trouble.\"");
-        var blueprint = new SpecialItemData(Items.SHIP_BP, "diableavionics_haze");
-        Global.getSector().getPlayerFleet().getCargo().addSpecial(blueprint, 1);
-        AddRemoveCommodity.addItemGainText(blueprint, 1, textPanel);
+        giveReward(new SpecialItemData(Items.SHIP_BP, "diableavionics_haze"));
+        giveReward(new SpecialItemData(Items.MODSPEC, TransverseFailsafe.ID));
         options.addOption("Continue", Reply.CONTINUE);
+    }
+
+    private void giveReward(SpecialItemData item) {
+        Global.getSector().getPlayerFleet().getCargo().addSpecial(item, 1);
+        AddRemoveCommodity.addItemGainText(item, 1, textPanel);
     }
 
     private void warnPlayer() {
@@ -129,13 +140,15 @@ public final class DAAnswerInteraction extends FleetInteractionDialogPluginImpl 
             case RELAY -> textPanel.addParagraph("\"We are not privy to the Admiral's plans. They were not with us.\"");
             case PURSUIT -> signOff();
             case CLOSE, END -> {
-                if (reply == Reply.CLOSE && settleContract()) {
-                    options.addOption("Leave", Reply.END);
-                    options.setShortcut(Reply.END, Keyboard.KEY_ESCAPE, false, false, false, true);
-                    return;
+                if (reply == Reply.CLOSE) {
+                    answer.getCommander().setPortraitSprite(fleetPortrait);
+                    if (settleContract()) {
+                        options.addOption("Leave", Reply.END);
+                        options.setShortcut(Reply.END, Keyboard.KEY_ESCAPE, false, false, false, true);
+                        return;
+                    }
                 }
                 dialog.dismiss();
-                Global.getSector().getIntelManager().addIntel(new PursuitIntel());
                 Global.getSector().addScript(new AnswerDeparture(answer));
             }
         }
@@ -151,9 +164,6 @@ public final class DAAnswerInteraction extends FleetInteractionDialogPluginImpl 
         }
         if (bounty.getStage() != ActiveBounty.Stage.Accepted) return false;
 
-        //older saves have the old receipt
-        var spec = MagicBountyLoader.BOUNTIES.get(DiableSignalLostFleetFactory.BOUNTY_ID);
-        if (spec != null) bounty.getSpec().job_intel_success = spec.job_intel_success;
         bounty.endBounty(new ActiveBounty.BountyResult.Succeeded(true));
         visual.showFleetInfo(null, Global.getSector().getPlayerFleet(), null, answer, null);
         textPanel.addParagraph("Before your comms officer can file a report, an automated receipt arrives from Diable Avionics.\n\n"

@@ -1,7 +1,7 @@
 {
     "displayName": "Timeworn",
-    "fluxCapacitors": 16,
-    "fluxVents": 8,
+    "fluxCapacitors": 19,
+    "fluxVents": 7,
     "goalVariant": false,
     "hullId": "diableavionics_coanda",
     "hullMods": [
@@ -10,7 +10,6 @@
         "targetingunit",
         "abyss_diable_afterimage_suite",
         "abyss_diable_afterimage_mode_blue",
-        "turretgyros",
         "eccm",
         "escort_package",
         "hardenedshieldemitter"
@@ -26,25 +25,11 @@
         "hardenedshieldemitter"
     ],
     "sModdedBuiltIns": [],
-    "variantId": "diableavionics_wanzerless_coanda",
+    "variantId": "diableavionics_signal_lost_coanda",
     "weaponGroups": [
         {
             "autofire": false,
             "mode": "LINKED",
-            "weapons": {
-                "WS0012": "diableavionics_microcluster_left2"
-            }
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {
-                "WS0001": "diableavionics_thrush"
-            }
-        },
-        {
-            "autofire": false,
-            "mode": "ALTERNATING",
             "weapons": {
                 "WS0009": "diableavionics_banishsmall",
                 "WS0008": "diableavionics_banishsmall"
@@ -55,14 +40,8 @@
             "mode": "LINKED",
             "weapons": {
                 "WS0003": "diableavionics_graveac",
-                "WS0004": "diableavionics_artassault"
-            }
-        },
-        {
-            "autofire": true,
-            "mode": "LINKED",
-            "weapons": {
-                "WS0005": "diableavionics_artassault"
+                "WS0004": "diableavionics_graveac",
+                "WS0005": "diableavionics_graveac"
             }
         },
         {
@@ -76,9 +55,17 @@
             "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS0011": "diableavionics_burchel",
+                "WS0012": "diableavionics_microcluster_left2",
                 "WS0002": "diableavionics_burchel",
-                "WS0006": "diableavionics_burchel"
+                "WS0006": "diableavionics_burchel",
+                "WS0011": "diableavionics_burchel"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0001": "diableavionics_thrush"
             }
         }
     ],

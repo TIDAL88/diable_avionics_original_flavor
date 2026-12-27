@@ -25,7 +25,7 @@ public class DACampaignPlugin extends BaseCampaignPlugin {
                     DiableGulfPart2Intel.DEFENDER_MEMKEY
             )) {
                 return new PluginPick<BattleCreationPlugin>(
-                        new DiableGulfPart2BattleCreationPlugin(),
+                        new DiableGulfPart2BattleCreationPlugin(fleet.getCommander()),
                         PickPriority.HIGHEST
                 );
             }
@@ -49,7 +49,7 @@ public class DACampaignPlugin extends BaseCampaignPlugin {
                 );
             }
             //both versions of Rise of the Damned share this MagicBounty key
-            if (fleet.getMemoryWithoutUpdate().getBoolean("$diable_lost_and_found")) {
+            if (fleet.getMemoryWithoutUpdate().getBoolean("$diable_damned")) {
                 return new PluginPick<>(new DABountyBattleCreationPlugin(), PickPriority.HIGHEST);
             }
         }

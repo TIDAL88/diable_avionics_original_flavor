@@ -9,11 +9,9 @@ Save compatibility
 Bounties
 * Added SIGNAL LOST, a Diable Avionics bounty that makes you fight The Answer, an Unknown fleet that rocks a unique doctrine and glean a few hints about the Unknowns' origin.
     * If you've accepted the IBB or standalone Gulf bounty, the suspicious agent returns with another job from level 13 onward. Look for him in bars on Diable worlds or your own colonies.
-* Added Rise Of The Damned (opt-in crossmod bounty), will have a unique Tania-armed fleet when Navarchy of Tania is enabled, and Diable loadouts otherwise.
-* Enemy fleets in Signal Lost and Rise of the Damned now try to use all available deployment points when calling in reinforcements.
-* The Answer's Safety Overrides Hazes now fire all four small Banish launchers together.
-* The Answer's SRAB Hazes now fire four Micro Missile Launchers alongside their SRABs. Vents reduced from 26 to 22.
-* The Answer's Maelstroms traded Advanced Turret Gyros and two capacitors for four Micro Missile Launchers. The launchers and both IBIS guns are linked to the Micro Missile Array.
+    * The Answer's Coandas now carry three linked Grave LACs, 19 capacitors and 7 vents. They fire both Banishes together and keep their Micro Missile Cluster on autofire with the Burchels.
+    * The Answer's Vapors traded their IBIS guns for a pair of Banish launchers that fire in alternation. They now run Stabilized Shields, 10 capacitors and 8 vents.
+* Added Rise of the Damned bounty. Turner's fleet uses Tania weapons when Navarchy of Tania is enabled and Diable loadouts otherwise.
 * Fixed a crash when accepting "Save the Children" from the bounty board
 * A representative of Brighter Future For Everyone now offers "Save the Children" in Tri-Tachyon bars once your fleet reaches 200 fleet points. If you turn her down, you can find her at the same bar later. The magicbounty board is unchanged, this is just an extra way to access the bounty, or a reminder.
 
@@ -29,7 +27,7 @@ General Bugfixing
 * Fixed the Gulf appearing in ship markets and custom production contracts
 
 Performance improvements
-* Reorganized DA's Java code and reduced the number of temporary objects created by the anti-missile, Banish and Deep Strike AIs in combat
+* Reorganized DA's Java code and reduced the number of temporary objects created in combat.
 
 QOL
 * Updated the Unknown's portrait and crest.
@@ -37,10 +35,16 @@ QOL
 * new ship names for Dead frequency boss fight
 
 Ships
-* Gust and Pocket Gust (balance test). Assume Wing Control now speeds up the wing by 25% even with Systems Expertise. The skill still shortens the cooldown.
+* Gust and Pocket Gust: Assume Wing Control now gives the wing +25% time flow with or without Systems Expertise. The skill still shortens the cooldown.
+    * Reasoning: Systems Expertise had a legacy interaction with Assume Wing Control that gave it a +50% bonus, so time-flow became +75%. That’s not how system expertise bonuses work in vanilla, and the extra time-flow stacked with horrifying results with the new carrier skills in 0.98.5. The Gust shouldn't be the strongest cruiser in the faction in every situation, and you shoudn't be forced into one officer skill whenever building it. This will make all the non-sysex builds more attractive.
 * Gave the Vapor's Evasive Maneuver its own custom AI. It now anticipates incoming fire, takes shield flux into account and can use spare charges to close the gap on fleeing targets. Good luck catching the little bastard.
+    * The Vapor now predicts a full second of beam damage when its armor or hull is exposed. It can dodge as soon as the beams hit.
 * Monthly supply upkeep now matches base deployment and recovery costs for six hulls
     * Shear 5 → 7, Haze 25 → 24, Storm 23 → 25, Gulf 30 → 35, Daze 22 → 24, and Maelstrom 40 → 43 supplies per month
+* Updated three faction loadouts that relied on multiple State Support Beams.
+    * Haze (Support) now carries three Nocturnes and one State.
+    * Hayle (Standard) now mounts an SRAB on each side and a Lazyhorn in the center. Removed Advanced Optics and increased capacitors from 9 to 18.
+    * Storm (Standard) now pairs a Nocturne with a State. Vents increased from 25 to 26.
 
 Wanzers
 * Tweaked some refit times
@@ -51,8 +55,8 @@ Wanzers
 
 Weapons
 * State Support Beam: cooldown reduced from 5s to 4.133s. Firing flux reduced from 1,300 to 1,118 per second. The nocturne was a little too dominant among the higher range diable beams.
-* SRAB game-feel polish pass: ECCM once again increases projectile speed. It still improves maneuverability and flare resistance. Targeting range stays the same.
-    * Shots can once again chase retreating targets beyond the range circle until their flight time runs out. With ECCM they get there faster and travel the same maximum distance, just like a vanilla missile. Friendly ships still block them.
+* SRAB: ECCM once again increases projectile speed without increasing targeting range or maximum travel distance. It still improves maneuverability and flare resistance. Friendly ships still block shots.
+    * Reasoning: Last patch, we took the brute-force approach and hard-capped shots at the range circle. Watching a shot disappear just short of a retreating ship felt awful. Shots can now chase targets beyond the circle until their flight time runs out, which should make the SRAB feel much better at max range.
     * Updated the Target Tracking tooltip to clarify that SRAB benefits from ECCM but receives no bonuses from Missile Specialization.
 
 Paintjobs

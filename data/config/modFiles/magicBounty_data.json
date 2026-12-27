@@ -59,7 +59,7 @@
     "fleet_faction": "diableavionics",
     },
 
-    "diable_pressure_check": {
+    "diable_signal_lost": {
         "trigger_marketFaction_any": ["player", "diableavionics"],
         "trigger_player_minLevel": 13,
 
@@ -77,7 +77,9 @@
         "job_difficultyDescription": "auto",
         "existing_target_memkey": "$da_signal_lost_fleet",
 
-        "target_gender": "ANY",
+        "target_first_name": "Berakan",
+        "target_last_name": "Sunowed",
+        "target_gender": "MALE",
         "target_portrait": "graphics/da/portraits/scary.png",
         "target_rank": "spaceCommander",
         "target_post": "fleetCommander",
@@ -103,15 +105,15 @@
 
         "fleet_name": "The Answer",
         "fleet_faction": "diableavionics_unknown",
-        "fleet_flagship_variant": "diableavionics_wanzerless_maelstrom",
-        "fleet_flagship_name": "Gauntlet Actual",
+        "fleet_flagship_variant": "diableavionics_signal_lost_maelstrom",
+        "fleet_flagship_name": "Night's Answer",
         "fleet_flagship_alwaysRecoverable": true,
         "fleet_preset_ships": {
-            "diableavionics_wanzerless_maelstrom": 5,
-            "diableavionics_wanzerless_haze": 7,
-            "diableavionics_wanzerless_haze_so": 8,
-            "diableavionics_wanzerless_coanda": 5,
-            "diableavionics_wanzerless_vapor": 4
+            "diableavionics_signal_lost_maelstrom": 5,
+            "diableavionics_signal_lost_haze": 7,
+            "diableavionics_signal_lost_haze_so": 8,
+            "diableavionics_signal_lost_coanda": 5,
+            "diableavionics_signal_lost_vapor": 4
         },
         "fleet_composition_faction": "hegemony",
         "fleet_composition_quality": 2,
@@ -127,7 +129,7 @@
         "location_themes_blacklist": ["theme_already_occupied", "theme_already_colonized", "theme_hidden", "no_pulsar_blackhole"]
     },
 
-    "diable_lost_and_found_tania": {
+    "diable_damned_tania": {
         "required_mods_id": [
             "navarchy_of_tania"
         ],
@@ -151,8 +153,8 @@
         "job_show_fleet": "vanilla",
         "job_show_distance": "vanilla",
         "job_difficultyDescription": "auto",
-        "job_pick_script": "DALostAndFoundTaniaPicked",
-        "job_memKey": "$diable_lost_and_found",
+        "job_pick_script": "DADamnedTaniaPicked",
+        "job_memKey": "$diable_damned",
         "target_first_name": "Bill",
         "target_last_name": "Turner",
         "target_gender": "MALE",
@@ -181,6 +183,7 @@
         "fleet_name": "Turner's Flotilla",
         "fleet_faction": "navarchy_of_tania",
         "fleet_flagship_variant": "damned_tania/diableavionics_damned_tania_coanda_frost",
+        "fleet_flagship_name": "NTS 181 Endurance",
         "fleet_preset_ships": {
             "damned_tania/diableavionics_damned_tania_pandemonium": 1,
             "damned_tania/diableavionics_damned_tania_fractus": 2,
@@ -203,9 +206,9 @@
             "no_pulsar_blackhole"
         ]
     },
-    "diable_lost_and_found_diable": {
+    "diable_damned_diable": {
         "trigger_memKeys_none": {
-            "$da_lost_and_found_tania_enabled": true
+            "$da_damned_tania_enabled": true
         },
         "trigger_marketFaction_any": [
             "player",
@@ -227,8 +230,8 @@
         "job_show_fleet": "vanilla",
         "job_show_distance": "vanilla",
         "job_difficultyDescription": "auto",
-        "job_pick_script": "DALostAndFoundDiablePicked",
-        "job_memKey": "$diable_lost_and_found",
+        "job_pick_script": "DADamnedDiablePicked",
+        "job_memKey": "$diable_damned",
         "target_first_name": "Bill",
         "target_last_name": "Turner",
         "target_gender": "MALE",
@@ -257,6 +260,7 @@
         "fleet_name": "Turner's Flotilla",
         "fleet_faction": "diableavionics_unknown",
         "fleet_flagship_variant": "diableavionics_damned_diable_coanda_frost",
+        "fleet_flagship_name": "NTS 181 Endurance",
         "fleet_preset_ships": {
             "diableavionics_damned_diable_pandemonium": 1,
             "diableavionics_damned_diable_fractus": 2,

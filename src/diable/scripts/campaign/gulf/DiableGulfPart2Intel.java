@@ -24,7 +24,6 @@ public class DiableGulfPart2Intel extends BaseIntelPlugin {
     public static final String SITE_MEMKEY = "$da_gulf_part2_site";
     public static final String DEFENDER_MEMKEY = "$da_gulf_part2_defenders";
     public static final String ENEMY_FACTION_ID = "diableavionics_unknown";
-    public static final String ENEMY_PORTRAIT = "graphics/da/portraits/scary.png";
     public static final String GULF_BASE_HULL_ID = "diableavionics_IBBgulf";
     public static final String STATION_VARIANT = "diableavionics_station_classic";
     public static final String REWARD_HULLMOD = "gulf_deep_strike";

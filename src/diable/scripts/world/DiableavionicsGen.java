@@ -25,13 +25,7 @@ import diable.scripts.world.systems.Diableavionics_fob;
 import diable.scripts.world.systems.Diableavionics_outerTerminus;
 import diable.scripts.world.systems.Diableavionics_stagging;
 import diable.scripts.campaign.signallost.DiableSignalLostFleetFactory;
-import org.magiclib.bounty.ActiveBounty;
-import org.magiclib.bounty.MagicBountyCoordinator;
-import org.magiclib.bounty.MagicBountySpec;
 import org.magiclib.util.MagicCampaign;
-
-import java.util.ArrayList;
-import java.util.List;
 
 import static diable.scripts.util.Diableavionics_stringsManager.txt;
 
@@ -346,27 +340,8 @@ public class DiableavionicsGen implements SectorGeneratorPlugin {
             return;
         }
 
-        MagicBountyCoordinator coordinator = MagicBountyCoordinator.getInstance();
-        ActiveBounty active = coordinator == null ? null : coordinator.getActiveBounty(DiableSignalLostFleetFactory.BOUNTY_ID);
-        CampaignFleetAPI fleet;
-        if (active != null) {
-            //old saves still have intel pointing at this fleet
-            if (active.getStage() != ActiveBounty.Stage.Accepted
-                    && active.getStage() != ActiveBounty.Stage.NotAccepted) return;
-            fleet = active.getFleet();
-            if (active.getStage() == ActiveBounty.Stage.Accepted && !fleet.isAlive()) return;
-            MagicBountySpec saved = active.getSpec();
-            saved.existing_target_memkey = DiableSignalLostFleetFactory.FLEET_KEY;
-            saved.fleet_memory_flags = new ArrayList<>(List.of("$noRepImpact"));
-            saved.job_pick_script = null;
-            saved.fleet_behavior = FleetAssignment.ORBIT_PASSIVE;
-            if (active.getStage() == ActiveBounty.Stage.NotAccepted
-                    && !DiableSignalLostFleetFactory.configureOfficers(fleet, saved)) return;
-        } else {
-            if (memory.contains("$" + DiableSignalLostFleetFactory.BOUNTY_ID)) return;
-            fleet = DiableSignalLostFleetFactory.createFleet();
-            if (fleet == null) return;
-        }
+        CampaignFleetAPI fleet = DiableSignalLostFleetFactory.createFleet();
+        if (fleet == null) return;
 
         MemoryAPI flags = fleet.getMemoryWithoutUpdate();
         flags.set(DiableSignalLostFleetFactory.FLEET_KEY, true);

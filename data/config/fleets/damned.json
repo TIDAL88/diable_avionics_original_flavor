@@ -180,69 +180,86 @@
     ],
     "coanda_strife": [
         {
-            "ship_name": "NTS Hardcase"
+            "ship_name": "NTS Hardcase",
+            "officer": null
         },
         {
-            "ship_name": "NTS Breacher"
+            "ship_name": "NTS Breacher",
+            "officer": null
         },
         {
-            "ship_name": "NTS Deadbolt"
+            "ship_name": "NTS Deadbolt",
+            "officer": null
         },
         {
-            "ship_name": "NTS Ramrod"
+            "ship_name": "NTS Ramrod",
+            "officer": null
         },
         {
-            "ship_name": "NTS Hell on Engines"
+            "ship_name": "NTS Hell on Engines",
+            "officer": null
         }
     ],
     "coanda_frost": [
         {
-            "ship_name": "NTS 181 Endurance"
+            "ship_name": "NTS 182 Overcome",
+            "officer": null
         },
         {
-            "ship_name": "NTS 182 Overcome"
+            "ship_name": "NTS Benevolente",
+            "officer": null
         },
         {
-            "ship_name": "NTS Benevolente"
+            "ship_name": "NTS Basilisk",
+            "officer": null
         },
         {
-            "ship_name": "NTS Basilisk"
+            "ship_name": "NTS Caboose",
+            "officer": null
         },
         {
-            "ship_name": "NTS Caboose"
+            "ship_name": "NTS Needle",
+            "officer": null
         },
         {
-            "ship_name": "NTS Needle"
+            "ship_name": "NTS Rush",
+            "officer": null
         },
         {
-            "ship_name": "NTS Rush"
+            "ship_name": "NTS Vanguard",
+            "officer": null
         },
         {
-            "ship_name": "NTS Vanguard"
+            "ship_name": "NTS Merlin",
+            "officer": null
         },
         {
-            "ship_name": "NTS Merlin"
+            "ship_name": "NTS Long Reach",
+            "officer": null
         },
         {
-            "ship_name": "NTS Long Reach"
+            "ship_name": "NTS Jaguar",
+            "officer": null
         },
         {
-            "ship_name": "NTS Jaguar"
+            "ship_name": "NTS Pracinha",
+            "officer": null
         },
         {
-            "ship_name": "NTS Pracinha"
+            "ship_name": "NTS Warlock",
+            "officer": null
         },
         {
-            "ship_name": "NTS Warlock"
+            "ship_name": "NTS Maverick",
+            "officer": null
         },
         {
-            "ship_name": "NTS Maverick"
+            "ship_name": "NTS Velocity",
+            "officer": null
         },
         {
-            "ship_name": "NTS Velocity"
-        },
-        {
-            "ship_name": "NTS Herald of Hope"
+            "ship_name": "NTS Herald of Hope",
+            "officer": null
         }
     ]
 }

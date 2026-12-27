@@ -2,11 +2,12 @@ package diable.scripts.campaign.gulf;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.*;
-import com.fs.starfarer.api.characters.FullName;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import com.fs.starfarer.api.impl.campaign.ids.Ranks;
+import diable.scripts.campaign.fleets.DAOfficerFactory;
+import diable.scripts.campaign.fleets.DAFleetValidator;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.lwjgl.util.vector.Vector2f;
@@ -31,14 +32,9 @@ public final class DiableGulfPart2FleetFactory {
     private static final String FLEET_NAME = "Unknown";
 
     private static final float SPAWN_DISTANCE = 850f;
-    private static final String OFFICER_CONFIG =
-            "data/config/modFiles/gulf_part2_officers.json";
     private static final String STATION_CAPTAIN_KEY = "station";
     private static final String FLEET_SKILLS_KEY = "fleet_commander_skills";
 
-    /**
-     * Boss fleet
-     */
     private static final FleetEntry[] FLEET = {
             new FleetEntry(
                     "diableavionics_gulf2_coanda",
@@ -254,70 +250,44 @@ public final class DiableGulfPart2FleetFactory {
         fleet.getMemoryWithoutUpdate().set("$nex_noKeepSMods", true);
     }
 
-    //give the station a copy of the fleet commander when it jumps in
+    //the same commander flies the station
     public static PersonAPI createStationCommander() {
         PersonAPI commander = createOfficer(STATION_CAPTAIN_KEY, true);
-        applySkills(commander, getOfficerConfig().optJSONObject(FLEET_SKILLS_KEY));
+        try {
+            var skills = DAFleetValidator.skills(getOfficerConfig().getJSONObject(FLEET_SKILLS_KEY), "Gulf II command");
+            DAOfficerFactory.applySkills(commander, commander.getStats().getLevel(), skills, false);
+        } catch (JSONException ex) {
+            throw new IllegalStateException("Invalid Gulf II command profile", ex);
+        }
         commander.getMemoryWithoutUpdate().set("$exceptionalSleeperPodOfficer", true);
         return commander;
     }
 
-    //one template per hull, a fresh pilot for each ship
     private static PersonAPI createOfficer(String specKey, boolean fleetCommander) {
-        JSONObject config = getOfficerConfig().optJSONObject(specKey);
-        if (config == null) {
-            throw new IllegalStateException(
-                    "Missing Gulf Part II officer template for " + specKey
-            );
-        }
-
-        String factionId = config.optString(
-                "officer_faction",
-                DiableGulfPart2Intel.ENEMY_FACTION_ID
-        );
-        FactionAPI faction = Global.getSector().getFaction(factionId);
-        if (faction == null) {
-            throw new IllegalStateException(
-                    "Missing Gulf Part II officer faction " + factionId
-            );
-        }
-
-        PersonAPI pilot = faction.createRandomPerson();
-        pilot.setName(new FullName("REDACTED", "", pilot.getGender()));
-        pilot.setFaction(factionId);
-        pilot.setPortraitSprite(DiableGulfPart2Intel.ENEMY_PORTRAIT);
-        pilot.setRankId(
-                fleetCommander ? Ranks.SPACE_COMMANDER : Ranks.SPACE_LIEUTENANT
-        );
-        pilot.setPostId(
-                fleetCommander ? Ranks.POST_FLEET_COMMANDER : Ranks.POST_OFFICER
-        );
-        pilot.setPersonality(config.optString("officer_personality", "steady"));
-
-        pilot.getStats().setSkipRefresh(true);
-        pilot.getStats().setLevel(config.optInt("officer_level", 1));
-        applySkills(pilot, config.optJSONObject("officer_skills"));
-        pilot.getStats().setSkipRefresh(false);
-        return pilot;
-    }
-
-    private static void applySkills(PersonAPI person, JSONObject skills) {
-        if (person == null || skills == null) return;
-
-        boolean restoreRefresh = false;
         try {
-            person.getStats().setSkipRefresh(true);
-            restoreRefresh = true;
-            java.util.Iterator<?> keys = skills.keys();
-            while (keys.hasNext()) {
-                String skillId = String.valueOf(keys.next());
-                person.getStats().setSkillLevel(
-                        skillId,
-                        (float) skills.optDouble(skillId, 0f)
-                );
+            JSONObject officers = getOfficerConfig();
+            JSONObject config = officers.getJSONObject(specKey);
+            String faction = config.optString("officer_faction", DiableGulfPart2Intel.ENEMY_FACTION_ID);
+            JSONObject profile = new JSONObject()
+                    .put("faction", faction)
+                    .put("rank", fleetCommander ? Ranks.SPACE_COMMANDER : Ranks.SPACE_LIEUTENANT)
+                    .put("post", fleetCommander ? Ranks.POST_FLEET_COMMANDER : Ranks.POST_OFFICER)
+                    .put("personality", config.optString("officer_personality", "steady"))
+                    .put("level", config.getInt("officer_level"))
+                    .put("skills", config.getJSONObject("officer_skills"));
+            //leave missing fields to the faction
+            if (officers.has("identity")) {
+                JSONObject identity = officers.getJSONObject("identity");
+                for (String field : List.of("first_name", "last_name", "gender", "portrait")) {
+                    if (identity.has(field)) profile.put(field, identity.get(field));
+                }
             }
-        } finally {
-            if (restoreRefresh) person.getStats().setSkipRefresh(false);
+            //keep the skills they get from their faction
+            var pilot = DAOfficerFactory.create(null, profile, "Gulf II / " + specKey, false);
+            pilot.setFaction(faction);
+            return pilot;
+        } catch (JSONException ex) {
+            throw new IllegalStateException("Invalid Gulf II officer " + specKey, ex);
         }
     }
 
@@ -325,10 +295,7 @@ public final class DiableGulfPart2FleetFactory {
         if (officerConfig != null) return officerConfig;
 
         try {
-            officerConfig = Global.getSettings().loadJSON(
-                    OFFICER_CONFIG,
-                    "diableavionics"
-            );
+            officerConfig = DAFleetValidator.load("gulf_part2");
             return officerConfig;
         } catch (IOException | JSONException ex) {
             throw new IllegalStateException(
