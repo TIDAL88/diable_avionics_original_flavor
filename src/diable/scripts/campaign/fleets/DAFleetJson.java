@@ -156,7 +156,6 @@ public final class DAFleetJson {
     //MagicLib can sort the fleet before the player accepts the job
     static List<Ship> matchEscorts(String id, JSONObject config, String prefix, List<String> variants,
                                    String flagshipName) throws JSONException {
-        if (config.has("assignments")) return assignments(id, config, variants, flagshipName);
         var byVariant = new HashMap<String, ArrayDeque<Ship>>();
         for (var ship : ships(id, config, "ships", flagshipName)) {
             byVariant.computeIfAbsent(prefix + ship.variant, k -> new ArrayDeque<>()).add(ship);
@@ -170,36 +169,6 @@ public final class DAFleetJson {
         }
         if (!byVariant.isEmpty()) throw error(id, "extra assignments for " + byVariant.keySet());
         return seats;
-    }
-
-    //Fleet Trials also exports assignments keyed by the variant MagicLib spawned
-    private static List<Ship> assignments(String id, JSONObject config, List<String> variants, String flagshipName)
-            throws JSONException {
-        var rows = config.getJSONObject("assignments");
-        var counts = new HashMap<String, Integer>();
-        var ships = new ArrayList<Ship>();
-        for (String variant : variants) {
-            int n = counts.merge(variant, 1, Integer::sum);
-            String where = id + " / " + variant + " #" + n;
-            Object seat = rows.opt(variant);
-            if (seat instanceof JSONArray list) seat = list.opt(n - 1);
-            if (seat == null) throw error(where, "missing assignment (use null for an empty seat)");
-            String name = null;
-            if (seat instanceof JSONObject row) {
-                name = name(row, "ship_name", where);
-                seat = row.opt("officer");
-            }
-            ships.add(new Ship(variant, name, profile(config, seat, where)));
-        }
-        for (var it = rows.keys(); it.hasNext();) {
-            String variant = (String) it.next();
-            if (!counts.containsKey(variant)) throw error(id, "no matching ship for " + variant);
-            if (rows.opt(variant) instanceof JSONArray list && list.length() != counts.get(variant)) {
-                throw error(id, "wrong crew count for " + variant);
-            }
-        }
-        nameShips(id, ships, flagshipName, config.opt("naming"));
-        return ships;
     }
 
     private static void nameShips(String id, List<Ship> ships, String flagshipName, Object rules)
